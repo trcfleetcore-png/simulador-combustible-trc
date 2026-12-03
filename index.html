@@ -371,10 +371,34 @@
                 <span id="resumenCalibracionTexto" class="font-mono text-slate-200 font-semibold truncate">750 L · 3,50 km/L</span>
                 <span id="badgeFuenteRendimiento" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-mono whitespace-nowrap">Estándar TRC</span>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" id="btnToggleModoRealScania" onclick="toggleModoRealScania()" class="text-[10px] font-bold bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap" title="Activar/desactivar disponibilidad útil real de estanque Scania (87%–89% sin FOU / 97% SUPER FOU)">⛽ Real Scania: OFF</button>
                 <button type="button" id="btnResetRend35" onclick="restaurarRendimiento35()" class="hidden text-[10px] font-mono bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap" title="Restaurar rendimiento estándar TRC (3.5 km/L)">↺ 3.5 km/L</button>
                 <button type="button" id="btnToggleCalibracion" onclick="toggleCalibracionAvanzada()" class="text-[10px] font-bold bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap">Ajustar ▾</button>
               </div>
+            </div>
+
+            <!-- PANEL ACTIVABLE: DISPONIBILIDAD REAL ESTANQUE SCANIA (87%-89% SIN FOU / 97% FOU) -->
+            <div id="panelModoRealScania" class="hidden bg-amber-950/25 border border-amber-500/35 rounded-xl px-3 py-2 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                  <span class="text-[11px] font-bold text-amber-300 whitespace-nowrap">⛽ Disponibilidad Real Estanque Scania</span>
+                  <span id="badgeResumenCapRealScania" class="text-[10px] font-mono font-bold bg-amber-500/15 border border-amber-500/35 text-amber-200 px-1.5 py-0.5 rounded whitespace-nowrap">750 L → 660 L útiles (-90 L)</span>
+                </div>
+                <div class="flex items-center gap-1 flex-wrap">
+                  <button type="button" id="btnFactorScania87" onclick="setFactorDispScania(87)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap" title="Conservador sin FOU (87%)">87%</button>
+                  <button type="button" id="btnFactorScania88" onclick="setFactorDispScania(88)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-black border border-amber-400 cursor-pointer whitespace-nowrap" title="Estándar convencional sin FOU (88%)">88%</button>
+                  <button type="button" id="btnFactorScania89" onclick="setFactorDispScania(89)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap" title="Óptimo convencional sin FOU (89%)">89%</button>
+                  <button type="button" id="btnFactorScania97" onclick="setFactorDispScania(97)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 cursor-pointer whitespace-nowrap" title="Scania SUPER con Unidad de Optimización de Combustible FOU (97%)">97% FOU</button>
+                  <div class="flex items-center bg-slate-950 border border-amber-500/40 rounded px-1.5 py-0.5 w-14">
+                    <input type="number" id="inputFactorDispScania" value="88" min="75" max="100" step="0.5" oninput="setFactorDispScania(this.value, true)" onchange="setFactorDispScania(this.value, false)" class="w-full bg-transparent text-right text-amber-300 font-mono font-bold text-[11px] focus:outline-none">
+                    <span class="text-[10px] text-amber-400 font-bold ml-0.5">%</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[10px] text-amber-200/80 leading-snug">
+                ℹ️ Descuenta fondo muerto (~9 cm sensor) + expansión térmica (~5%) sin restar 20 L extra de reserva. El % fijado se mantiene manual en todos los camiones.
+              </p>
             </div>
 
             <!-- CONTENEDOR COLAPSABLE DE PARÁMETROS TÉCNICOS (DIÉSEL + ADBLUE SCR) -->
@@ -1118,9 +1142,9 @@
                     <td id="tblConjReqAdblue" class="py-1 text-right text-slate-200">-- L</td>
                   </tr>
                   <tr>
-                    <td class="py-1 text-slate-400 font-sans">Reserva Intocable</td>
-                    <td class="py-1 text-right text-amber-400 font-bold">20 L</td>
-                    <td class="py-1 text-right text-sky-400 font-bold">10 L</td>
+                    <td id="lblConjReservaFila" class="py-1 text-slate-400 font-sans">Reserva Intocable</td>
+                    <td id="tblConjReservaDiesel" class="py-1 text-right text-amber-400 font-bold whitespace-nowrap">20 L</td>
+                    <td class="py-1 text-right text-sky-400 font-bold whitespace-nowrap">10 L</td>
                   </tr>
                   <tr>
                     <td class="py-1 text-slate-400 font-sans">Proyectado Base</td>
@@ -1143,6 +1167,58 @@
             </div>
           </div>
 
+          <!-- COMPARATIVA LADO A LADO: NOMINAL (100%) VS REAL SCANIA (87-89% / 97% FOU) -->
+          <div id="cardComparativaScania" class="hidden bg-[#0f172a] border border-amber-500/40 rounded-2xl p-3.5 shadow-xl space-y-2">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
+              <span class="font-bold uppercase tracking-wider text-[11px] text-amber-300 flex items-center gap-1.5">
+                <span>⚖️</span> Comparativa Nominal vs Real Scania
+              </span>
+              <span id="badgeCompScaniaFactor" class="text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 px-1.5 py-0.5 rounded">88% útil</span>
+            </div>
+            <table class="w-full text-[11px]">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-800 font-mono text-[10px]">
+                  <th class="py-1 text-left font-medium">Métrica Diésel</th>
+                  <th class="py-1 text-right text-slate-300">Nominal 100%</th>
+                  <th class="py-1 text-right text-amber-300 font-bold" id="thCompRealScania">Real 88%</th>
+                  <th class="py-1 text-right text-rose-300">Dif.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 font-mono">
+                <tr>
+                  <td class="py-1 text-slate-400 font-sans">Estanque útil</td>
+                  <td id="cmpNomCap" class="py-1 text-right text-slate-200 whitespace-nowrap">-- L</td>
+                  <td id="cmpRealCap" class="py-1 text-right text-amber-300 font-bold whitespace-nowrap">-- L</td>
+                  <td id="cmpDifCap" class="py-1 text-right text-rose-300 whitespace-nowrap">--</td>
+                </tr>
+                <tr>
+                  <td class="py-1 text-slate-400 font-sans">Litros hoy (%)</td>
+                  <td id="cmpNomLitros" class="py-1 text-right text-slate-200 whitespace-nowrap">-- L</td>
+                  <td id="cmpRealLitros" class="py-1 text-right text-amber-300 font-bold whitespace-nowrap">-- L</td>
+                  <td id="cmpDifLitros" class="py-1 text-right text-rose-300 whitespace-nowrap">--</td>
+                </tr>
+                <tr>
+                  <td class="py-1 text-slate-400 font-sans">Autonomía</td>
+                  <td id="cmpNomAuton" class="py-1 text-right text-slate-200 whitespace-nowrap">-- km</td>
+                  <td id="cmpRealAuton" class="py-1 text-right text-amber-300 font-bold whitespace-nowrap">-- km</td>
+                  <td id="cmpDifAuton" class="py-1 text-right text-rose-300 whitespace-nowrap">--</td>
+                </tr>
+                <tr>
+                  <td class="py-1 text-slate-400 font-sans">Tope carga hoy</td>
+                  <td id="cmpNomTope" class="py-1 text-right text-slate-200 whitespace-nowrap">-- L</td>
+                  <td id="cmpRealTope" class="py-1 text-right text-emerald-300 font-bold whitespace-nowrap">-- L</td>
+                  <td id="cmpDifTope" class="py-1 text-right text-rose-300 whitespace-nowrap">--</td>
+                </tr>
+                <tr>
+                  <td class="py-1 text-slate-400 font-sans">Autorizar ruta</td>
+                  <td id="cmpNomAutorizar" class="py-1 text-right text-slate-200 whitespace-nowrap">--</td>
+                  <td id="cmpRealAutorizar" class="py-1 text-right text-amber-300 font-bold whitespace-nowrap">--</td>
+                  <td id="cmpDifAutorizar" class="py-1 text-right text-cyan-300 whitespace-nowrap">--</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <!-- DOBLE MEDIDOR VISUAL (ALTO CONTRASTE + LEYENDA DE RESERVAS) -->
           <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
             <span class="font-bold uppercase tracking-wider text-xs text-slate-300 flex items-center gap-1.5">
@@ -1152,7 +1228,7 @@
             <!-- BARRA DIÉSEL -->
             <div class="space-y-1">
               <div class="flex justify-between items-center text-[11px] font-mono">
-                <span class="text-cyan-400 font-bold">⛽ Diésel <span class="text-rose-400 font-normal ml-1">· Res 20 L</span></span>
+                <span class="text-cyan-400 font-bold">⛽ Diésel <span id="lblGaugeDieselModo" class="text-rose-400 font-normal ml-1">· Res 20 L</span></span>
                 <div class="flex items-center gap-2">
                   <span id="barraConjuntoDieselPct" class="text-[11px] font-black text-cyan-300 bg-slate-900 border border-slate-700 px-1.5 py-0.5 rounded">--%</span>
                   <span id="gaugeConjuntoDieselText" class="text-slate-400">-- / 750 L</span>
@@ -1160,6 +1236,7 @@
               </div>
               <div class="relative w-full h-7 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden p-0.5 flex items-center">
                 <div id="marcaReservaConjuntoDiesel" class="absolute top-0 bottom-0 left-0 bg-rose-500/25 border-r-2 border-rose-500 z-10 pointer-events-none" style="width: 2.67%;"></div>
+                <div id="marcaZonaMuertaScania" class="hidden absolute top-0 bottom-0 right-0 bg-amber-500/20 border-l-2 border-dashed border-amber-400/80 z-10 pointer-events-none" style="width: 12%;"></div>
                 <div id="marcadorLlegadaConjuntoDiesel" class="absolute top-0 bottom-0 border-r-2 border-dashed border-amber-400 z-20 hidden pointer-events-none" style="left: 0%;"></div>
                 <div id="barraConjuntoDiesel" class="h-full rounded-md transition-all duration-300" style="width: 0%;"></div>
               </div>
@@ -1856,6 +1933,8 @@
         sugDiesel: ex.sugDiesel || "--",
         sugAdblue: ex.sugAdblue || "--",
         rutaMultiTramo: ex.rutaMultiTramo || null,
+        modoRealScania: Boolean(ex.modoRealScania),
+        factorDispScania: ex.factorDispScania !== undefined ? Number(ex.factorDispScania) : 88,
         origen: mapped.origenAccion || "BITACORA",
         archivado: mapped.archivado
       };
@@ -3987,13 +4066,136 @@
 
     // =========================================================================
     // MÓDULO CHEQUEO CONJUNTO (DIÉSEL + ADBLUE SCR EN PARALELO)
+    // + MODO DISPONIBILIDAD REAL ESTANQUE SCANIA (ACTIVABLE / DESACTIVABLE)
     // =========================================================================
+    const STORAGE_KEY_MODO_REAL_SCANIA = 'TRC_MODO_REAL_SCANIA_V1';
+    let modoRealScaniaActivo = false;
+    let factorDispScaniaPct = 88;
 
-    function evaluarDieselCore({ cap, rend, pct, kmBase }) {
+    function obtenerConfigEstanqueDieselReal(capNominalOpt) {
+      const elCapD = document.getElementById('inputConjuntoCapDiesel');
+      const capNominal = Math.max(50, parseFloat(capNominalOpt !== undefined ? capNominalOpt : (elCapD ? elCapD.value : 750)) || 750);
+      const factor = Math.min(100, Math.max(75, parseFloat(factorDispScaniaPct) || 88));
+      const activo = Boolean(modoRealScaniaActivo);
+      const capEfectiva = activo ? (capNominal * factor) / 100 : capNominal;
+      const volumenMuerto = Math.max(0, capNominal - capEfectiva);
+      // En Modo Real Scania el 11%-13% descontado ya cubre fondo muerto (~9 cm) + expansión (~5%), sin restar 20 L extra
+      const reservaEfectiva = activo ? 0 : RESERVA_LITROS;
+      return {
+        activo,
+        factorPct: factor,
+        capNominal,
+        capEfectiva,
+        volumenMuerto,
+        reservaEfectiva
+      };
+    }
+
+    function guardarConfigModoRealScania() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MODO_REAL_SCANIA, JSON.stringify({
+          activo: modoRealScaniaActivo,
+          factorPct: factorDispScaniaPct
+        }));
+      } catch (e) {}
+    }
+
+    function cargarConfigModoRealScania() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MODO_REAL_SCANIA);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          modoRealScaniaActivo = Boolean(parsed.activo);
+          const f = parseFloat(parsed.factorPct);
+          if (!isNaN(f) && f >= 75 && f <= 100) factorDispScaniaPct = f;
+        }
+      } catch (e) {}
+      actualizarUIModoRealScania();
+    }
+
+    function actualizarUIModoRealScania() {
+      const btn = document.getElementById('btnToggleModoRealScania');
+      const panel = document.getElementById('panelModoRealScania');
+      const cardComp = document.getElementById('cardComparativaScania');
+      const inp = document.getElementById('inputFactorDispScania');
+      const badgeCap = document.getElementById('badgeResumenCapRealScania');
+      const cfg = obtenerConfigEstanqueDieselReal();
+
+      if (btn) {
+        if (cfg.activo) {
+          btn.textContent = '⛽ Real Scania: ON (' + cfg.factorPct + '%)';
+          btn.className = 'text-[10px] font-black bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/60 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-sm';
+        } else {
+          btn.textContent = '⛽ Real Scania: OFF';
+          btn.className = 'text-[10px] font-bold bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap';
+        }
+      }
+      if (panel) panel.classList.toggle('hidden', !cfg.activo);
+      if (cardComp) cardComp.classList.toggle('hidden', !cfg.activo);
+      if (inp && document.activeElement !== inp) {
+        inp.value = cfg.factorPct;
+      }
+      if (badgeCap) {
+        const capRealTxt = Math.round(cfg.capNominal * cfg.factorPct / 100);
+        const muertoTxt = Math.round(cfg.capNominal - capRealTxt);
+        badgeCap.textContent = Math.round(cfg.capNominal) + ' L → ' + capRealTxt + ' L útiles (-' + muertoTxt + ' L)';
+      }
+
+      const presets = [
+        ['btnFactorScania87', 87, false],
+        ['btnFactorScania88', 88, false],
+        ['btnFactorScania89', 89, false],
+        ['btnFactorScania97', 97, true]
+      ];
+      presets.forEach(([id, val, esFou]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        const on = Math.abs(cfg.factorPct - val) < 0.05;
+        if (on) {
+          b.className = esFou
+            ? 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500 text-white font-black border border-indigo-400 cursor-pointer whitespace-nowrap'
+            : 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-black border border-amber-400 cursor-pointer whitespace-nowrap';
+        } else {
+          b.className = esFou
+            ? 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 cursor-pointer whitespace-nowrap'
+            : 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap';
+        }
+      });
+    }
+
+    function toggleModoRealScania(forzarEstado) {
+      modoRealScaniaActivo = (typeof forzarEstado === 'boolean') ? forzarEstado : !modoRealScaniaActivo;
+      guardarConfigModoRealScania();
+      actualizarUIModoRealScania();
+      recalcularConjunto();
+      if (typeof forzarEstado !== 'boolean') {
+        const cfg = obtenerConfigEstanqueDieselReal();
+        mostrarToast(
+          cfg.activo
+            ? ('⛽ Modo Estanque Real Scania activado (' + cfg.factorPct + '% = ' + Math.round(cfg.capEfectiva) + ' L útiles, sin restar 20 L extra).')
+            : '⚙️ Modo Estándar TRC restaurado (100% nominal + reserva 20 L).',
+          'info'
+        );
+      }
+    }
+
+    function setFactorDispScania(val, desdeInput = false) {
+      const n = parseFloat(String(val ?? '').replace(',', '.'));
+      if (isNaN(n)) return;
+      if (desdeInput && (n < 75 || n > 100)) return;
+      factorDispScaniaPct = Math.min(100, Math.max(75, Math.round(n * 10) / 10));
+      guardarConfigModoRealScania();
+      actualizarUIModoRealScania();
+      recalcularConjunto();
+    }
+
+    function evaluarDieselCore({ cap, rend, pct, kmBase, reserva = RESERVA_LITROS }) {
+      const resL = Math.max(0, Number(reserva) || 0);
       const litrosActuales = (cap * pct) / 100;
-      const litrosUtiles = Math.max(0, litrosActuales - RESERVA_LITROS);
+      const litrosUtiles = Math.max(0, litrosActuales - resL);
       const autonomiaSeguraKm = litrosUtiles * rend;
       const autonomiaBrutaKm = litrosActuales * rend;
+      const espacioDisponible = Math.floor(Math.max(0, cap - litrosActuales));
       if (!kmBase || kmBase <= 0) {
         return {
           status: 'LIBRE',
@@ -4004,6 +4206,9 @@
           litrosRequeridos: 0,
           litrosLlegada: litrosActuales,
           litrosAutorizar: 0,
+          litrosFaltantesTotal: 0,
+          espacioDisponible,
+          reservaAplicada: resL,
           excedeCapacidad: false,
           kmFaltan: 0,
           badgeText: 'ℹ️ Autonomía Libre',
@@ -4012,7 +4217,7 @@
       }
       const litrosRequeridos = kmBase / rend;
       const litrosLlegada = litrosActuales - litrosRequeridos;
-      if (litrosLlegada >= RESERVA_LITROS) {
+      if (litrosLlegada >= resL) {
         return {
           status: 'VERDE',
           litrosActuales,
@@ -4022,6 +4227,9 @@
           litrosRequeridos,
           litrosLlegada,
           litrosAutorizar: 0,
+          litrosFaltantesTotal: 0,
+          espacioDisponible,
+          reservaAplicada: resL,
           excedeCapacidad: false,
           kmFaltan: 0,
           badgeText: '✅ Retorno Seguro',
@@ -4029,7 +4237,7 @@
         };
       }
       if (litrosLlegada >= 0) {
-        const sugerido = Math.min(Math.ceil(RESERVA_LITROS - litrosLlegada), Math.floor(Math.max(0, cap - litrosActuales)));
+        const sugerido = Math.min(Math.ceil(resL - litrosLlegada), espacioDisponible);
         return {
           status: 'AMARILLO',
           litrosActuales,
@@ -4039,13 +4247,16 @@
           litrosRequeridos,
           litrosLlegada,
           litrosAutorizar: sugerido,
+          litrosFaltantesTotal: Math.max(0, Math.ceil(resL - litrosLlegada)),
+          espacioDisponible,
+          reservaAplicada: resL,
           excedeCapacidad: false,
           kmFaltan: 0,
-          badgeText: '⚠️ En Reserva (20 L)',
+          badgeText: '⚠️ En Reserva (' + resL + ' L)',
           sugerenciaTxt: sugerido + ' L (Prev.)'
         };
       }
-      const faltantes = (litrosRequeridos + RESERVA_LITROS) - litrosActuales;
+      const faltantes = (litrosRequeridos + resL) - litrosActuales;
       const faltantesTotal = Math.max(0, Math.ceil(faltantes));
       const espacio = Math.max(0, cap - litrosActuales);
       const excedeCapacidad = faltantes > espacio;
@@ -4060,6 +4271,8 @@
         litrosLlegada,
         litrosAutorizar: autorizar,
         litrosFaltantesTotal: faltantesTotal,
+        espacioDisponible,
+        reservaAplicada: resL,
         excedeCapacidad,
         kmFaltan: Math.max(0, Math.round(kmBase - autonomiaBrutaKm)),
         badgeText: '🚨 Déficit Diésel',
@@ -4220,10 +4433,73 @@
       });
     });
 
+    function actualizarTablaComparativaScania({ cfgReal, rendD, pctD, kmBase, dNom, dReal }) {
+      const thReal = document.getElementById('thCompRealScania');
+      const badgeFac = document.getElementById('badgeCompScaniaFactor');
+      if (thReal) thReal.textContent = 'Real ' + cfgReal.factorPct + '%';
+      if (badgeFac) badgeFac.textContent = cfgReal.factorPct + '% útil · 0 L res. extra';
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const capReal = cfgReal.capNominal * (cfgReal.factorPct / 100);
+      const difCap = Math.round(capReal - cfgReal.capNominal);
+
+      setTxt('cmpNomCap', Math.round(cfgReal.capNominal) + ' L');
+      setTxt('cmpRealCap', Math.round(capReal) + ' L');
+      setTxt('cmpDifCap', (difCap >= 0 ? '+' : '') + difCap + ' L');
+
+      if (!dNom || !dReal) {
+        setTxt('cmpNomLitros', '-- L');
+        setTxt('cmpRealLitros', '-- L');
+        setTxt('cmpDifLitros', '--');
+        setTxt('cmpNomAuton', '-- km');
+        setTxt('cmpRealAuton', '-- km');
+        setTxt('cmpDifAuton', '--');
+        setTxt('cmpNomTope', '-- L');
+        setTxt('cmpRealTope', '-- L');
+        setTxt('cmpDifTope', '--');
+        setTxt('cmpNomAutorizar', '--');
+        setTxt('cmpRealAutorizar', '--');
+        setTxt('cmpDifAutorizar', '--');
+        return;
+      }
+
+      const difLit = dReal.litrosActuales - dNom.litrosActuales;
+      const difAut = Math.round(dReal.autonomiaSeguraKm - dNom.autonomiaSeguraKm);
+      const difTope = dReal.espacioDisponible - dNom.espacioDisponible;
+
+      setTxt('cmpNomLitros', dNom.litrosActuales.toFixed(1) + ' L');
+      setTxt('cmpRealLitros', dReal.litrosActuales.toFixed(1) + ' L');
+      setTxt('cmpDifLitros', (difLit >= 0 ? '+' : '') + difLit.toFixed(1) + ' L');
+
+      setTxt('cmpNomAuton', Math.round(dNom.autonomiaSeguraKm).toLocaleString('es-CL') + ' km');
+      setTxt('cmpRealAuton', Math.round(dReal.autonomiaSeguraKm).toLocaleString('es-CL') + ' km');
+      setTxt('cmpDifAuton', (difAut >= 0 ? '+' : '') + difAut.toLocaleString('es-CL') + ' km');
+
+      setTxt('cmpNomTope', dNom.espacioDisponible + ' L');
+      setTxt('cmpRealTope', dReal.espacioDisponible + ' L');
+      setTxt('cmpDifTope', (difTope >= 0 ? '+' : '') + difTope + ' L');
+
+      if (!kmBase || kmBase <= 0) {
+        setTxt('cmpNomAutorizar', 'Sin ruta');
+        setTxt('cmpRealAutorizar', 'Sin ruta');
+        setTxt('cmpDifAutorizar', '--');
+      } else {
+        const nomReq = dNom.excedeCapacidad ? dNom.litrosFaltantesTotal : dNom.litrosAutorizar;
+        const realReq = dReal.excedeCapacidad ? dReal.litrosFaltantesTotal : dReal.litrosAutorizar;
+        const difAutz = realReq - nomReq;
+        setTxt('cmpNomAutorizar', dNom.sugerenciaTxt);
+        setTxt('cmpRealAutorizar', dReal.sugerenciaTxt);
+        setTxt('cmpDifAutorizar', (difAutz >= 0 ? '+' : '') + difAutz + ' L');
+      }
+    }
+
     function recalcularConjunto() {
       const elCapD = document.getElementById('inputConjuntoCapDiesel');
       if (!elCapD) return;
-      const capD = Math.max(50, parseFloat(elCapD.value) || 750);
+      const capNomD = Math.max(50, parseFloat(elCapD.value) || 750);
+      const cfgReal = obtenerConfigEstanqueDieselReal(capNomD);
+      const capD = cfgReal.capEfectiva;
+      const reservaD = cfgReal.reservaEfectiva;
       const rendD = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoRendDiesel').value) || 3.5);
       const capA = Math.max(15, parseFloat(document.getElementById('inputConjuntoCapAdblue').value) || 70);
       const rBase = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoRBase').value) || 6.0);
@@ -4235,22 +4511,33 @@
 
       const tasaEfectiva = (rBase / 100) * fCarga * fNox;
       const cAdblue = (1 / rendD) * tasaEfectiva;
-      const d = pctD !== null ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctD, kmBase }) : null;
+      const d = pctD !== null ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctD, kmBase, reserva: reservaD }) : null;
+      const dNomComp = pctD !== null ? evaluarDieselCore({ cap: capNomD, rend: rendD, pct: pctD, kmBase, reserva: RESERVA_LITROS }) : null;
+      const capRealParaComp = (capNomD * cfgReal.factorPct) / 100;
+      const dRealComp = pctD !== null ? evaluarDieselCore({ cap: capRealParaComp, rend: rendD, pct: pctD, kmBase, reserva: 0 }) : null;
       const a = pctA !== null ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase }) : null;
+
+      actualizarUIModoRealScania();
+      actualizarTablaComparativaScania({ cfgReal, rendD, pctD, kmBase, dNom: dNomComp, dReal: dRealComp });
 
       const u = obtenerUnidadActiva();
       const pillConj = document.getElementById('pillConjuntoUnidad');
       if (pillConj) {
-        pillConj.textContent = (u.patente !== 'MANUAL' ? u.patente + ' (' + generacionScrActiva + ')' : 'Estándar TRC') + ' · ' + capD + ' L / ' + capA + ' L (' + (tasaEfectiva * 100).toFixed(1) + '%)';
+        const capTag = cfgReal.activo
+          ? (Math.round(capD) + '/' + Math.round(capNomD) + ' L Real ' + cfgReal.factorPct + '%')
+          : (Math.round(capNomD) + ' L');
+        pillConj.textContent = (u.patente !== 'MANUAL' ? u.patente + ' (' + generacionScrActiva + ')' : 'Estándar TRC') + ' · ' + capTag + ' / ' + capA + ' L (' + (tasaEfectiva * 100).toFixed(1) + '%)';
       }
       const pillCap = document.getElementById('pillCapacidad');
       if (pillCap && modoSimuladorActivo === 'conjunto') {
-        pillCap.textContent = capD + ' L · SCR ' + capA + ' L';
-        pillCap.className = 'bg-indigo-950/60 border border-indigo-400/35 text-indigo-300 px-2 py-0.5 rounded-md font-mono font-bold';
+        pillCap.textContent = (cfgReal.activo ? (Math.round(capD) + ' L Real (' + cfgReal.factorPct + '%)') : (Math.round(capNomD) + ' L')) + ' · SCR ' + capA + ' L';
+        pillCap.className = cfgReal.activo
+          ? 'bg-amber-950/60 border border-amber-400/45 text-amber-300 px-2 py-0.5 rounded-md font-mono font-bold'
+          : 'bg-indigo-950/60 border border-indigo-400/35 text-indigo-300 px-2 py-0.5 rounded-md font-mono font-bold';
       }
       const badgeStat = document.getElementById('badgeStatusConjunto');
       if (badgeStat) {
-        badgeStat.innerHTML = '<span class="w-2 h-2 rounded-full bg-indigo-400"></span><span>Diésel ' + rendD.toFixed(2) + ' km/L · SCR ' + (tasaEfectiva * 100).toFixed(2) + '%</span>';
+        badgeStat.innerHTML = '<span class="w-2 h-2 rounded-full ' + (cfgReal.activo ? 'bg-amber-400' : 'bg-indigo-400') + '"></span><span>Diésel ' + rendD.toFixed(2) + ' km/L' + (cfgReal.activo ? (' · Real ' + cfgReal.factorPct + '%') : '') + ' · SCR ' + (tasaEfectiva * 100).toFixed(2) + '%</span>';
       }
 
       // Live chips
@@ -4258,17 +4545,20 @@
       const elAutD = document.getElementById('conjuntoDieselAutonLive');
       const elLitA = document.getElementById('conjuntoAdblueLitrosLive');
       const elAutA = document.getElementById('conjuntoAdblueAutonLive');
-      if (elLitD) elLitD.textContent = d ? (d.litrosActuales.toFixed(1) + ' L') : '-- L';
+      if (elLitD) elLitD.textContent = d ? (d.litrosActuales.toFixed(1) + ' L' + (cfgReal.activo ? (' / ' + Math.round(capD) + ' L') : '')) : '-- L';
       if (elAutD) {
         if (!d) {
           elAutD.textContent = 'Pendiente %';
           elAutD.className = 'text-cyan-400 font-bold';
-        } else if (d.litrosActuales <= RESERVA_LITROS) {
+        } else if (reservaD > 0 && d.litrosActuales <= reservaD) {
           elAutD.textContent = '0 km útiles (En reserva 20 L)';
           elAutD.className = 'text-rose-400 font-bold';
+        } else if (cfgReal.activo && d.litrosActuales <= 0) {
+          elAutD.textContent = '0 km (Fondo muerto ' + Math.round(cfgReal.volumenMuerto) + ' L)';
+          elAutD.className = 'text-rose-400 font-bold';
         } else {
-          elAutD.textContent = Math.round(d.autonomiaSeguraKm).toLocaleString('es-CL') + ' km útiles';
-          elAutD.className = 'text-cyan-400 font-bold';
+          elAutD.textContent = Math.round(d.autonomiaSeguraKm).toLocaleString('es-CL') + (cfgReal.activo ? ' km reales' : ' km útiles');
+          elAutD.className = cfgReal.activo ? 'text-amber-300 font-bold' : 'text-cyan-400 font-bold';
         }
       }
       if (elLitA) elLitA.textContent = a ? (a.litrosActuales.toFixed(1) + ' L') : '-- L';
@@ -4303,28 +4593,64 @@
           txtLim.innerHTML = '<strong class="text-sky-300">Factor Limitante: AdBlue SCR</strong> — La urea entra en reserva/derate <strong class="text-white font-mono">' + diffKm.toLocaleString('es-CL') + ' km antes</strong> que el Diésel.';
         } else {
           alertaLim.className = 'bg-cyan-950/40 border border-cyan-500/40 rounded-xl px-3.5 py-2.5 text-xs flex items-center gap-2.5';
-          txtLim.innerHTML = '<strong class="text-cyan-300">Factor Limitante: Diésel</strong> — El combustible toca reserva <strong class="text-white font-mono">' + Math.abs(diffKm).toLocaleString('es-CL') + ' km antes</strong> que el AdBlue.';
+          txtLim.innerHTML = '<strong class="text-cyan-300">Factor Limitante: Diésel</strong> — El combustible toca límite <strong class="text-white font-mono">' + Math.abs(diffKm).toLocaleString('es-CL') + ' km antes</strong> que el AdBlue.';
         }
       }
 
       // Dual gauges
       actualizarResumenCalibracion();
-      document.getElementById('gaugeConjuntoDieselText').textContent = d ? (d.litrosActuales.toFixed(1) + ' / ' + capD + ' L') : ('-- / ' + capD + ' L');
+      const lblGaugeD = document.getElementById('lblGaugeDieselModo');
+      if (lblGaugeD) {
+        if (cfgReal.activo) {
+          lblGaugeD.textContent = '· Real ' + cfgReal.factorPct + '% (-' + Math.round(cfgReal.volumenMuerto) + ' L fondo/exp.)';
+          lblGaugeD.className = 'text-amber-300 font-normal ml-1';
+        } else {
+          lblGaugeD.textContent = '· Res 20 L';
+          lblGaugeD.className = 'text-rose-400 font-normal ml-1';
+        }
+      }
+      document.getElementById('gaugeConjuntoDieselText').textContent = d
+        ? (d.litrosActuales.toFixed(1) + ' / ' + Math.round(capD) + ' L' + (cfgReal.activo ? (' (' + Math.round(capNomD) + ' nom.)') : ''))
+        : ('-- / ' + Math.round(capD) + ' L');
       document.getElementById('gaugeConjuntoAdblueText').textContent = a ? (a.litrosActuales.toFixed(1) + ' / ' + capA + ' L') : ('-- / ' + capA + ' L');
-      document.getElementById('marcaReservaConjuntoDiesel').style.width = Math.min(100, (RESERVA_LITROS / capD) * 100) + '%';
+
+      const marcaResD = document.getElementById('marcaReservaConjuntoDiesel');
+      const marcaMuertoD = document.getElementById('marcaZonaMuertaScania');
+      if (marcaResD) {
+        if (reservaD > 0) {
+          marcaResD.classList.remove('hidden');
+          marcaResD.style.width = Math.min(100, (reservaD / capNomD) * 100) + '%';
+        } else {
+          marcaResD.classList.add('hidden');
+        }
+      }
+      if (marcaMuertoD) {
+        if (cfgReal.activo && cfgReal.volumenMuerto > 0) {
+          marcaMuertoD.classList.remove('hidden');
+          marcaMuertoD.style.width = Math.min(30, (cfgReal.volumenMuerto / capNomD) * 100) + '%';
+        } else {
+          marcaMuertoD.classList.add('hidden');
+        }
+      }
       document.getElementById('marcaReservaConjuntoAdblue').style.width = Math.min(100, (ADBLUE_RESERVA_LITROS / capA) * 100) + '%';
 
       const bD = document.getElementById('barraConjuntoDiesel');
       const bDPct = document.getElementById('barraConjuntoDieselPct');
       if (d) {
-        bD.style.width = pctD + '%';
+        const anchoBarraD = cfgReal.activo ? ((d.litrosActuales / capNomD) * 100) : pctD;
+        bD.style.width = Math.min(100, Math.max(0, anchoBarraD)) + '%';
         bDPct.textContent = pctD + '%';
-        bD.className = d.litrosActuales <= RESERVA_LITROS
+        const enCriticoD = reservaD > 0 ? (d.litrosActuales <= reservaD) : (pctD <= 5);
+        bD.className = enCriticoD
           ? 'h-full rounded-md transition-all duration-300 bg-rose-600 alerta-peligro'
-          : 'h-full rounded-md transition-all duration-300 bg-gradient-to-r from-cyan-500 to-emerald-400';
-        bDPct.className = d.litrosActuales <= RESERVA_LITROS
+          : (cfgReal.activo
+              ? 'h-full rounded-md transition-all duration-300 bg-gradient-to-r from-amber-500 to-cyan-400'
+              : 'h-full rounded-md transition-all duration-300 bg-gradient-to-r from-cyan-500 to-emerald-400');
+        bDPct.className = enCriticoD
           ? 'text-[11px] font-black font-mono text-rose-300 bg-rose-950/80 border border-rose-500/40 px-1.5 py-0.5 rounded'
-          : 'text-[11px] font-black font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-500/35 px-1.5 py-0.5 rounded';
+          : (cfgReal.activo
+              ? 'text-[11px] font-black font-mono text-amber-300 bg-amber-950/70 border border-amber-500/35 px-1.5 py-0.5 rounded'
+              : 'text-[11px] font-black font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-500/35 px-1.5 py-0.5 rounded');
       } else {
         bD.style.width = '0%';
         bDPct.textContent = '--%';
@@ -4354,7 +4680,7 @@
       const mLA = document.getElementById('marcadorLlegadaConjuntoAdblue');
       if (d && kmBase > 0 && d.litrosLlegada > 0 && d.litrosLlegada <= capD) {
         mLD.classList.remove('hidden');
-        mLD.style.left = ((d.litrosLlegada / capD) * 100) + '%';
+        mLD.style.left = ((d.litrosLlegada / (cfgReal.activo ? capNomD : capD)) * 100) + '%';
       } else mLD.classList.add('hidden');
       if (a && kmBase > 0 && a.litrosLlegada > 0 && a.litrosLlegada <= capA) {
         mLA.classList.remove('hidden');
@@ -4368,6 +4694,12 @@
       const elBrutaA = document.getElementById('tblConjAutonBrutaAdblue');
       if (elBrutaD) elBrutaD.textContent = d ? (Math.round(d.autonomiaBrutaKm).toLocaleString('es-CL') + ' km') : '--';
       if (elBrutaA) elBrutaA.textContent = a ? (Math.round(a.autonomiaBrutaKm).toLocaleString('es-CL') + ' km') : '--';
+      const elResD = document.getElementById('tblConjReservaDiesel');
+      if (elResD) {
+        elResD.textContent = cfgReal.activo
+          ? ('0 L (Fondo ' + Math.round(cfgReal.volumenMuerto) + ' L)')
+          : '20 L';
+      }
 
       const lblD = document.getElementById('lblSugConjuntoDiesel');
       const lblA = document.getElementById('lblSugConjuntoAdblue');
@@ -4602,7 +4934,9 @@
       }
 
       const u = obtenerUnidadActiva();
-      const capD = parseFloat(document.getElementById('inputConjuntoCapDiesel').value) || 750;
+      const capNomD = parseFloat(document.getElementById('inputConjuntoCapDiesel').value) || 750;
+      const cfgReal = obtenerConfigEstanqueDieselReal(capNomD);
+      const capD = cfgReal.capEfectiva;
       const rendD = parseFloat(document.getElementById('inputConjuntoRendDiesel').value) || 3.5;
       const capA = parseFloat(document.getElementById('inputConjuntoCapAdblue').value) || 70;
       const rBase = parseFloat(document.getElementById('inputConjuntoRBase').value) || 6.0;
@@ -4612,7 +4946,8 @@
       const destinoTxt = obtenerNombreDestinoActual();
       const genTag = generacionScrActiva !== 'GENERICO' ? ' · Gen. ' + generacionScrActiva : '';
 
-      const d = pctD !== null ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctD, kmBase }) : null;
+      const d = pctD !== null ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctD, kmBase, reserva: cfgReal.reservaEfectiva }) : null;
+      const dNom = pctD !== null ? evaluarDieselCore({ cap: capNomD, rend: rendD, pct: pctD, kmBase, reserva: RESERVA_LITROS }) : null;
       const a = pctA !== null ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase }) : null;
 
       guardarEnBitacoraConjunto('WHATSAPP', true);
@@ -4623,10 +4958,16 @@
 
       const bloques = [];
       if (d) {
+        const capInfoWa = cfgReal.activo
+          ? (Math.round(capD) + ' L útiles [' + cfgReal.factorPct + '% de ' + Math.round(capNomD) + ' L]')
+          : (Math.round(capNomD) + ' L');
+        const lineaRealWa = cfgReal.activo
+          ? ('\n➜ Tope físico carga hoy: *' + d.espacioDisponible + ' L* (Nominal 100%: ' + Math.round(dNom.autonomiaSeguraKm).toLocaleString('es-CL') + ' km · ' + dNom.sugerenciaTxt + ')')
+          : '';
         bloques.push(
-          '⛽ *DIÉSEL:* ' + pctD + '% (' + d.litrosActuales.toFixed(1) + ' / ' + capD + ' L | ' + rendD + ' km/L)\n' +
+          '⛽ *DIÉSEL:* ' + pctD + '% (' + d.litrosActuales.toFixed(1) + ' / ' + capInfoWa + ' | ' + rendD + ' km/L)\n' +
           '➜ Estado: ' + d.badgeText + '\n' +
-          '➜ *' + (d.status === 'LIBRE' ? 'Autonomía Útil Diésel' : 'Autorizar Diésel') + ':* *' + d.sugerenciaTxt + '*' + (d.excedeCapacidad ? ' (⚠️ Tope estanque: requiere +1 parada)' : '')
+          '➜ *' + (d.status === 'LIBRE' ? 'Autonomía Útil Diésel' : 'Autorizar Diésel') + ':* *' + d.sugerenciaTxt + '*' + (d.excedeCapacidad ? ' (⚠️ Tope estanque: requiere +1 parada)' : '') + lineaRealWa
         );
       }
       if (a) {
@@ -4691,6 +5032,7 @@
       const now = new Date();
       const u = obtenerUnidadActiva();
       const capD = parseFloat(document.getElementById('inputConjuntoCapDiesel').value) || 750;
+      const cfgReal = obtenerConfigEstanqueDieselReal(capD);
       const rendD = parseFloat(document.getElementById('inputConjuntoRendDiesel').value) || 3.5;
       const capA = parseFloat(document.getElementById('inputConjuntoCapAdblue').value) || 70;
       const rBase = parseFloat(document.getElementById('inputConjuntoRBase').value) || 6.0;
@@ -4701,7 +5043,7 @@
       const destinoValue = (selectDestino && selectDestino.value && !kmBaseTxt.includes('(Manual)')) ? selectDestino.value : '';
       const marcaModelo = ((u.marca || 'SCANIA') + ' ' + (u.modelo || '') + (u.ano ? ' (' + u.ano + ')' : '')).trim();
 
-      const d = pctD !== null ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctD, kmBase }) : null;
+      const d = pctD !== null ? evaluarDieselCore({ cap: cfgReal.capEfectiva, rend: rendD, pct: pctD, kmBase, reserva: cfgReal.reservaEfectiva }) : null;
       const a = pctA !== null ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase }) : null;
       const badgeText = document.getElementById('badgeEstadoConjunto').textContent.trim();
 
@@ -4734,6 +5076,8 @@
         sugDiesel: d ? d.sugerenciaTxt : '--',
         sugAdblue: a ? a.sugerenciaTxt : '--',
         rutaMultiTramo: rutaMultiSnap,
+        modoRealScania: cfgReal.activo,
+        factorDispScania: cfgReal.factorPct,
         origen,
         archivado: false
       };
@@ -4766,7 +5110,10 @@
           litrosA: registro.litrosA,
           sugDiesel: registro.sugDiesel,
           sugAdblue: registro.sugAdblue,
-          rutaMultiTramo: rutaMultiSnap
+          rutaMultiTramo: rutaMultiSnap,
+          modoRealScania: cfgReal.activo,
+          factorDispScania: cfgReal.factorPct,
+          capEfectivaD: Math.round(cfgReal.capEfectiva)
         },
         fecha: registro.fecha,
         hora: registro.hora,
@@ -4959,6 +5306,12 @@ lineaD + lineaA +
       setFNoxAdblue(item.fNox);
       inputPorcentajeAdblue.value = (item.pctA !== null && item.pctA !== undefined) ? item.pctA : '';
       sincronizarCamposAConjunto();
+      if (typeof item.modoRealScania === 'boolean') {
+        if (item.factorDispScania >= 75 && item.factorDispScania <= 100) {
+          factorDispScaniaPct = Number(item.factorDispScania);
+        }
+        toggleModoRealScania(item.modoRealScania);
+      }
       if (item.modoTrayecto === 'multi' && item.rutaMultiTramo && typeof restaurarEstadoRutaMulti === 'function') {
         restaurarEstadoRutaMulti(item.rutaMultiTramo);
         setModoTrayecto('multi');
@@ -5478,7 +5831,10 @@ lineaD + lineaA +
     }
 
     function simularRutaMultiTramo() {
-      const capD = parseFloat(document.getElementById('inputConjuntoCapDiesel')?.value) || 750;
+      const capNomD = parseFloat(document.getElementById('inputConjuntoCapDiesel')?.value) || 750;
+      const cfgReal = obtenerConfigEstanqueDieselReal(capNomD);
+      const capD = cfgReal.capEfectiva;
+      const reservaD = cfgReal.reservaEfectiva;
       const rendD = parseFloat(document.getElementById('inputConjuntoRendDiesel')?.value) || 3.5;
       const capA = parseFloat(document.getElementById('inputConjuntoCapAdblue')?.value) || 70;
       const rBase = parseFloat(document.getElementById('inputConjuntoRBase')?.value) || 6.0;
@@ -5525,7 +5881,7 @@ lineaD + lineaA +
           dieselAntesDeRecarga = saldoD;
           dieselSalida = Math.min(capD, saldoD + recD);
           dieselLlegada = dieselSalida - consD;
-          if (dieselLlegada >= RESERVA_LITROS) {
+          if (dieselLlegada >= reservaD) {
             estadoD = 'VERDE';
           } else if (dieselLlegada >= 0) {
             estadoD = 'AMARILLO';
@@ -5536,7 +5892,7 @@ lineaD + lineaA +
                 destinoNombre,
                 tipo: 'RESERVA',
                 llegada: dieselLlegada,
-                faltanteMin: Math.ceil(RESERVA_LITROS - dieselLlegada)
+                faltanteMin: Math.ceil(reservaD - dieselLlegada)
               };
             }
           } else {
@@ -5548,7 +5904,7 @@ lineaD + lineaA +
                 destinoNombre,
                 tipo: 'DEFICIT',
                 llegada: dieselLlegada,
-                faltanteMin: Math.ceil(RESERVA_LITROS - dieselLlegada)
+                faltanteMin: Math.ceil(reservaD - dieselLlegada)
               };
             }
           }
@@ -5598,14 +5954,18 @@ lineaD + lineaA +
 
       const litrosInicialesD = pctD !== null ? (capD * pctD) / 100 : null;
       const recargaMinimaTotalD = litrosInicialesD !== null
-        ? Math.max(0, Math.ceil((totalDiesel + RESERVA_LITROS) - litrosInicialesD))
+        ? Math.max(0, Math.ceil((totalDiesel + reservaD) - litrosInicialesD))
         : null;
       const recargaPendienteD = saldoD !== null
-        ? Math.max(0, Math.ceil(RESERVA_LITROS - saldoD))
+        ? Math.max(0, Math.ceil(reservaD - saldoD))
         : null;
 
       return {
         capD,
+        capNomD,
+        reservaD,
+        modoRealScania: cfgReal.activo,
+        factorDispScania: cfgReal.factorPct,
         rendD,
         capA,
         tasaEfectiva,
@@ -5677,9 +6037,9 @@ lineaD + lineaA +
       if (kpiTramos) kpiTramos.textContent = rutaTramos.length + (rutaTramos.length === 1 ? ' tramo' : ' tramos');
       if (kpiDiesel) kpiDiesel.textContent = sim.totalDiesel.toFixed(1).replace('.', ',') + ' L';
       if (kpiEst) {
-        const capUtil = Math.max(1, sim.capD - RESERVA_LITROS);
+        const capUtil = Math.max(1, sim.capD - sim.reservaD);
         const estNecesarios = sim.totalDiesel / capUtil;
-        kpiEst.textContent = '@ ' + sim.rendD + ' km/L · ' + estNecesarios.toFixed(2).replace('.', ',') + ' est.';
+        kpiEst.textContent = '@ ' + sim.rendD + ' km/L · ' + estNecesarios.toFixed(2).replace('.', ',') + ' est.' + (sim.modoRealScania ? (' (' + sim.factorDispScania + '%)') : '');
       }
       if (kpiAdblue) kpiAdblue.textContent = sim.totalAdblue.toFixed(1).replace('.', ',') + ' L';
       if (kpiScr) kpiScr.textContent = 'Tasa ' + (sim.tasaEfectiva * 100).toFixed(1).replace('.', ',') + '%';
@@ -5690,10 +6050,10 @@ lineaD + lineaA +
           kpiRecarga.className = 'text-sm sm:text-base font-black font-mono text-slate-400';
           kpiSaldo.textContent = 'Sin tramos aún';
         } else if (!sim.tienePctDiesel) {
-          const minFull = Math.max(0, Math.ceil((sim.totalDiesel + RESERVA_LITROS) - sim.capD));
+          const minFull = Math.max(0, Math.ceil((sim.totalDiesel + sim.reservaD) - sim.capD));
           kpiRecarga.textContent = minFull > 0 ? ('+' + minFull + ' L') : '0 L';
           kpiRecarga.className = 'text-sm sm:text-base font-black font-mono ' + (minFull > 0 ? 'text-amber-300' : 'text-emerald-400');
-          kpiSaldo.textContent = 'Si sale al 100% (' + sim.capD + ' L)';
+          kpiSaldo.textContent = 'Si sale al 100% (' + Math.round(sim.capD) + ' L)';
         } else if (sim.totalRecargaSimuladaD > 0) {
           if (sim.recargaPendienteD === 0 && !sim.primerTramoCriticoD) {
             kpiRecarga.textContent = '+' + Math.round(sim.totalRecargaSimuladaD) + ' L OK';
@@ -5712,7 +6072,7 @@ lineaD + lineaA +
           } else {
             kpiRecarga.textContent = '+' + sim.recargaMinimaTotalD + ' L';
             kpiRecarga.className = 'text-sm sm:text-base font-black font-mono text-rose-400';
-            kpiSaldo.textContent = 'Mín. en ruta (res. 20 L)';
+            kpiSaldo.textContent = sim.modoRealScania ? ('Mín. ruta (Real ' + sim.factorDispScania + '%)') : 'Mín. en ruta (res. 20 L)';
           }
         }
       }
@@ -5796,6 +6156,7 @@ lineaD + lineaA +
         '• *Consumo Total Ruta:* ' + sim.totalDiesel.toFixed(1) + ' L Diésel · ' + sim.totalAdblue.toFixed(1) + ' L AdBlue';
     }
 
+    cargarConfigModoRealScania();
     inicializarPlanificadorRuta();
     sincronizarCamposAConjunto();
     cambiarModoSimulador('conjunto');
