@@ -714,6 +714,7 @@
                     <option value="690" data-iv="1380">Temuco — 690 km (Retorno) / 1.380 km (I/V)</option>
                     <option value="850" data-iv="1700">Valdivia — 850 km (Retorno) / 1.700 km (I/V)</option>
                     <option value="930" data-iv="1860">Osorno — 930 km (Retorno) / 1.860 km (I/V)</option>
+                    <option value="955" data-iv="1910">Cancura (Osorno) — 955 km (Retorno) / 1.910 km (I/V)</option>
                     <option value="1030" data-iv="2060">Puerto Montt — 1.030 km (Retorno) / 2.060 km (I/V)</option>
                     <option value="1200" data-iv="2400">Castro (Chiloé) — 1.200 km (Retorno) / 2.400 km (I/V)</option>
                   </optgroup>
@@ -1142,7 +1143,7 @@
           <img id="imgIconoRutaModal" src="" alt="Icono Ruta" class="w-10 h-10 rounded-full object-cover border border-cyan-400/50 shadow-md shrink-0">
           <div>
             <h3 class="text-sm sm:text-base font-black text-white uppercase tracking-wider">Cuadro de Distancias <span class="text-amber-400">Para Conductores</span></h3>
-            <p class="text-[11px] text-slate-300 font-medium uppercase tracking-widest">Referencial desde Santiago — Transportes Ricardo Concha</p>
+            <p class="text-[11px] text-slate-300 font-medium uppercase tracking-widest">Referencial desde Base TRC (Av. Aeropuerto 9631, Cerrillos) — Transportes Ricardo Concha</p>
           </div>
         </div>
         <button onclick="toggleModalCuadro()" class="text-slate-400 hover:text-white text-xl p-1.5 font-mono cursor-pointer">✕</button>
@@ -1197,6 +1198,7 @@
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Temuco</td><td class="py-2 px-3 text-right font-mono font-bold text-white">690</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.380</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(690)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Valdivia</td><td class="py-2 px-3 text-right font-mono font-bold text-white">850</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.700</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(850)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Osorno</td><td class="py-2 px-3 text-right font-mono font-bold text-white">930</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.860</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(930)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
+            <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Cancura (Osorno)</td><td class="py-2 px-3 text-right font-mono font-bold text-white">955</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.910</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(955)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3 font-semibold text-white">Puerto Montt</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.030</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.060</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1030)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Castro (Chiloé)</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.200</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.400</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1200)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
 
@@ -3792,7 +3794,7 @@ lineaD + lineaA +
 
     const CIUDADES_RUTA_TRC = [
       // Base
-      { id: 'santiago', nombre: 'Santiago (Base)', corto: 'Santiago', zona: 'BASE TRC', eje: 0, distRamal: 0 },
+      { id: 'santiago', nombre: 'Santiago (Base Cerrillos)', corto: 'Santiago', zona: 'BASE TRC', eje: 0, distRamal: 0 },
       // Zona Centro y Puertos
       { id: 'rancagua', nombre: 'Rancagua', corto: 'Rancagua', zona: 'ZONA CENTRO Y PUERTOS', eje: 85, distRamal: 0 },
       { id: 'san_antonio', nombre: 'Puerto San Antonio', corto: 'San Antonio', zona: 'ZONA CENTRO Y PUERTOS', eje: 0, distRamal: 115 },
@@ -3810,6 +3812,7 @@ lineaD + lineaA +
       { id: 'temuco', nombre: 'Temuco', corto: 'Temuco', zona: 'ZONA SUR', eje: 690, distRamal: 0 },
       { id: 'valdivia', nombre: 'Valdivia', corto: 'Valdivia', zona: 'ZONA SUR', eje: 820, distRamal: 30 },
       { id: 'osorno', nombre: 'Osorno', corto: 'Osorno', zona: 'ZONA SUR', eje: 930, distRamal: 0 },
+      { id: 'cancura', nombre: 'Cancura (Osorno)', corto: 'Cancura', zona: 'ZONA SUR', eje: 930, distRamal: 25 },
       { id: 'puerto_montt', nombre: 'Puerto Montt', corto: 'Pto. Montt', zona: 'ZONA SUR', eje: 1030, distRamal: 0 },
       { id: 'castro', nombre: 'Castro (Chiloé)', corto: 'Castro', zona: 'ZONA SUR', eje: 1200, distRamal: 0 },
       // Zona Norte
@@ -3855,8 +3858,14 @@ lineaD + lineaA +
       'valdivia|temuco': 170,
       'valdivia|los_angeles': 335,
       'valdivia|osorno': 110,
+      'valdivia|cancura': 135,
       'valdivia|puerto_montt': 210,
       'valdivia|castro': 380,
+      'santiago|cancura': 955,
+      'osorno|cancura': 25,
+      'concepcion|cancura': 555,
+      'puerto_montt|cancura': 100,
+      'castro|cancura': 270,
       'antofagasta|mejillones': 65,
       'antofagasta|calama': 215,
       'mejillones|calama': 225,
