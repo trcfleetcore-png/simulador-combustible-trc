@@ -159,10 +159,17 @@
                   <span id="pillPatente" class="font-mono font-black text-slate-400 bg-slate-900 border border-slate-700 px-2 py-0.5 rounded-md">SIN PATENTE</span>
                   <span id="pillModelo" class="text-slate-400 font-medium truncate">Selecciona un tracto o ingresa patente arriba</span>
                 </div>
-                <div class="flex items-center gap-2 text-[11px]">
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span id="pillSistemaFou" class="hidden px-2 py-0.5 rounded-md font-mono font-bold whitespace-nowrap"></span>
                   <span id="pillCentroCosto" class="bg-slate-900 border border-slate-700 text-slate-400 px-2 py-0.5 rounded-md font-medium">CC: --</span>
                   <span id="pillCapacidad" class="bg-blue-950/60 border border-blue-500/30 text-blue-300 px-2 py-0.5 rounded-md font-mono font-bold">750 L</span>
                 </div>
+              </div>
+
+              <!-- RECORDATORIO VISUAL DE ESTANQUE ADICIONAL MOCHILA (+600 L) -->
+              <div id="avisoMochilaUnidad" class="hidden mt-1.5 bg-amber-950/35 border border-amber-500/40 rounded-xl px-2.5 py-1.5 text-[11px] text-amber-200 flex items-start gap-2 leading-snug">
+                <span class="shrink-0">🎒</span>
+                <span id="textoAvisoMochilaUnidad"></span>
               </div>
 
             </div>
@@ -202,6 +209,7 @@
               <p class="text-[10px] text-amber-200/80 leading-snug">
                 ℹ️ Descuenta fondo muerto (~9 cm sensor) + expansión térmica (~5%) sin restar 20 L extra de reserva. El % fijado se mantiene manual en todos los camiones.
               </p>
+              <div id="sugerenciaFouUnidad" class="hidden flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 border border-indigo-500/35 rounded-lg px-2.5 py-1.5 text-[10px]"></div>
             </div>
 
             <!-- CONTENEDOR COLAPSABLE DE PARÁMETROS TÉCNICOS (DIÉSEL + ADBLUE SCR) -->
@@ -1475,22 +1483,30 @@
         const scrPerf = typeof obtenerPerfilScrUnidad === "function" ? obtenerPerfilScrUnidad(u) : null;
         const esAdblueMode = typeof modoSimuladorActivo !== "undefined" && (modoSimuladorActivo === "adblue" || modoSimuladorActivo === "conjunto");
         const enTaller = /TALLER/i.test(u.chofer || "");
+        const esFou = typeof esUnidadScaniaSuperFou === "function" && esUnidadScaniaSuperFou(u);
+        const conMochila = typeof tieneMochila600L === "function" && tieneMochila600L(u);
         const badgeTallerHtml = enTaller
           ? '<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">🔧 TALLER</span>'
           : "";
-        const badgeGenHtml = scrPerf && scrPerf.calibradoScania
-          ? '<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">' + scrPerf.gen + "</span>"
+        const badgeGenHtml = esFou
+          ? '<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-200 border border-indigo-400/45 shrink-0">⚡ SUPER · FOU</span>'
+          : (scrPerf && scrPerf.calibradoScania
+              ? '<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">' + scrPerf.gen + " · Sin FOU</span>"
+              : "");
+        const badgeMochilaHtml = conMochila
+          ? '<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">🎒 Mochila +600L</span>'
           : "";
         const capBadgeHtml = esAdblueMode && scrPerf
           ? '<span class="font-mono font-bold text-[11px] px-2 py-1 rounded-lg bg-sky-950/70 border border-sky-500/35 text-sky-300">' + scrPerf.capAdblue + " L · " + scrPerf.rBase + "%</span>"
           : '<span class="font-mono font-bold text-xs px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300">' + u.capacidad + " L</span>";
         return '<div onclick="seleccionarUnidadTracto(\'' + u.patente + '\')" data-idx="' + idx + '" class="px-3.5 py-2.5 cursor-pointer transition-colors flex items-center justify-between gap-2 ' + bgClass + '">' +
           '<div class="min-w-0 flex-1">' +
-            '<div class="flex items-center gap-2">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
               '<span class="font-mono font-black text-xs text-cyan-400 bg-slate-950 border border-slate-700 px-2 py-0.5 rounded-md shrink-0">' + patHtml + "</span>" +
               '<span class="text-xs font-bold truncate ' + (tieneChofer ? "text-white" : "text-slate-500 italic") + '">👤 ' + choferHtml + "</span>" +
               badgeTallerHtml +
               badgeGenHtml +
+              badgeMochilaHtml +
             "</div>" +
             '<div class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2">' +
               "<span>" + u.marca + " " + u.modelo + " (" + u.ano + ")</span>" +
@@ -1548,6 +1564,7 @@
 
       setCapacidad(unidad.capacidad);
       aplicarPerfilAdblueUnidad(unidad);
+      actualizarBadgesFouYMochilaUnidad(unidad);
       recalcularConjunto();
 
       if (!opciones.preservarDatos) {
@@ -1580,6 +1597,7 @@
         pillMod.className = "text-slate-400 font-medium truncate";
       }
       restaurarEstandarTrcAdblue();
+      actualizarBadgesFouYMochilaUnidad(null);
       if (pillCc) {
         pillCc.textContent = "CC: --";
         pillCc.className = "bg-slate-900 border border-slate-700 text-slate-400 px-2 py-0.5 rounded-md font-medium";
@@ -1769,6 +1787,79 @@
     }
 
     // =========================================================================
+    // CUADRATURA FLOTA TRC: SCANIA SUPER CON SISTEMA FOU (97%) Y MOCHILAS +600 L
+    // =========================================================================
+    // 31 unidades Scania R500A SUPER con sistema FOU (lotes TBHC, VYSP y VHTC-77; TTLX-96 confirmado NTG sin FOU)
+    const PATENTES_SCANIA_SUPER_FOU = new Set([
+      'VHTC-77',
+      'TBHC-83', 'TBHC-84', 'TBHC-85', 'TBHC-86', 'TBHC-87', 'TBHC-88', 'TBHC-89', 'TBHC-90',
+      'TBHC-91', 'TBHC-92', 'TBHC-93', 'TBHC-94', 'TBHC-95', 'TBHC-96', 'TBHC-97', 'TBHC-98',
+      'VYSP-74', 'VYSP-75', 'VYSP-76', 'VYSP-77', 'VYSP-78', 'VYSP-79', 'VYSP-80',
+      'VYSP-81', 'VYSP-82', 'VYSP-83', 'VYSP-84', 'VYSP-85', 'VYSP-86', 'VYSP-92'
+    ]);
+
+    // 36 unidades con tercer estanque auxiliar "Mochila" (+600 L por llave de paso, no medido en % tablero)
+    const PATENTES_CON_MOCHILA_600L = new Set([
+      // 27 Scania R500A / S500A con mochila confirmada (Matriz Cerrillos + OTs taller)
+      'VHTC-77',
+      'LDSY-83', 'LDSY-96', 'LDSY-97',
+      'RFJR-30', 'RKLF-72', 'RKLF-73',
+      'RLLR-34', 'RLLR-36', 'RLLR-70', 'RLLR-72',
+      'SGPX-32', 'SGPX-33', 'SGPX-34', 'SGPX-35', 'SGPX-39',
+      'SHCV-17', 'SHCV-18', 'SHCV-19',
+      'SLYC-27', 'SLYC-30', 'SLYC-31',
+      'TBSV-43', 'TBSV-44',
+      'TBSW-14', 'TBSW-34', 'TBSW-37',
+      // 9 tractos no-R500 con mochila activa confirmada
+      'LJKX-63', 'LJKX-65', 'LJKV-67', 'LJJC-34',
+      'JHBF-38', 'JHBF-41', 'KGXR-79', 'KGXR-87', 'HSHF-10'
+    ]);
+
+    function esUnidadScaniaSuperFou(u) {
+      return Boolean(u && u.patente && PATENTES_SCANIA_SUPER_FOU.has(u.patente));
+    }
+
+    function tieneMochila600L(u) {
+      return Boolean(u && u.patente && PATENTES_CON_MOCHILA_600L.has(u.patente));
+    }
+
+    function actualizarBadgesFouYMochilaUnidad(unidad) {
+      const pillFou = document.getElementById('pillSistemaFou');
+      const avisoMoch = document.getElementById('avisoMochilaUnidad');
+      const txtMoch = document.getElementById('textoAvisoMochilaUnidad');
+
+      if (!unidad || !unidad.patente || unidad.patente === 'MANUAL') {
+        if (pillFou) pillFou.classList.add('hidden');
+        if (avisoMoch) avisoMoch.classList.add('hidden');
+        return;
+      }
+
+      if (pillFou) {
+        const esScania = /SCANIA/i.test(unidad.marca || '');
+        if (esUnidadScaniaSuperFou(unidad)) {
+          pillFou.textContent = '⚡ SUPER · FOU (97%)';
+          pillFou.className = 'bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 px-2 py-0.5 rounded-md font-mono font-bold whitespace-nowrap';
+        } else if (esScania) {
+          const perf = obtenerPerfilScrUnidad(unidad);
+          const tag = (perf.gen === 'NTG' || perf.gen === 'PGR') ? perf.gen : 'Conv.';
+          pillFou.textContent = '⛽ ' + tag + ' · Sin FOU (87–89%)';
+          pillFou.className = 'bg-slate-900 border border-slate-700 text-slate-300 px-2 py-0.5 rounded-md font-mono font-semibold whitespace-nowrap';
+        } else {
+          pillFou.classList.add('hidden');
+        }
+      }
+
+      if (avisoMoch && txtMoch) {
+        if (tieneMochila600L(unidad)) {
+          txtMoch.innerHTML = '<strong>Recordatorio:</strong> El camión <strong class="font-mono text-white">' + unidad.patente + '</strong> presenta estanque adicional <strong>Mochila (+600 L)</strong> por llave de paso (no medido en el % del tablero; confirmar con el chofer antes de autorizar carga).';
+          avisoMoch.classList.remove('hidden');
+        } else {
+          avisoMoch.classList.add('hidden');
+        }
+      }
+    }
+
+    // =========================================================================
     // MÓDULO SIMULADOR ADBLUE / UREA — FASE 1: CALIBRACIÓN OFICIAL SCANIA TRC
     // =========================================================================
     const ADBLUE_RESERVA_LITROS = 10; // Reserva fija anti-derate TRC
@@ -1790,8 +1881,8 @@
       const ano = parseInt(u.ano, 10) || 2020;
 
       if (marca.includes('SCANIA')) {
-        // 1. SCANIA SUPER (2025-2026: VHTC-77, TBHC-*, VYSP-*)
-        if (ano >= 2025) {
+        // 1. SCANIA SUPER CON SISTEMA FOU (31 unidades cuadradas por patente: TBHC-*, VYSP-*, VHTC-77)
+        if (esUnidadScaniaSuperFou(u)) {
           return { ...PERFILES_GENERACION_SCANIA.SUPER, aviso: '' };
         }
         // 2. SCANIA NTG (2019-2024: R500, S500, G450, G410, G320)
@@ -2035,6 +2126,30 @@
         if (hdrDot) hdrDot.className = 'w-2 h-2 rounded-full bg-indigo-400 animate-pulse shrink-0';
         if (hdrTxt) hdrTxt.innerHTML = 'Reservas: <strong class="text-amber-400 font-mono">20 L</strong> · <strong class="text-sky-400 font-mono">10 L SCR</strong>';
         if (banRes) banRes.innerHTML = 'Reservas <strong class="text-amber-300 font-mono">20 L</strong> · <strong class="text-sky-300 font-mono">10 L SCR</strong>';
+      }
+
+      // Sugerencia discreta 1-clic según FOU de la unidad (sin sobrescribir el % fijado manualmente)
+      const sugFou = document.getElementById('sugerenciaFouUnidad');
+      if (sugFou) {
+        const uAct = (typeof obtenerUnidadActiva === 'function' && patenteSeleccionadaActual)
+          ? FLOTA_TRACTOS_DIESEL.find(x => x.patente === patenteSeleccionadaActual)
+          : null;
+        if (cfg.activo && uAct && /SCANIA/i.test(uAct.marca || '')) {
+          const esFou = esUnidadScaniaSuperFou(uAct);
+          if (esFou && cfg.factorPct < 95) {
+            sugFou.className = 'flex flex-wrap items-center justify-between gap-2 bg-indigo-950/50 border border-indigo-400/40 rounded-lg px-2.5 py-1.5 text-[10px] text-indigo-200';
+            sugFou.innerHTML = '<span>⚡ <strong>' + uAct.patente + '</strong> es <strong>Scania SUPER con FOU</strong> (sugerido 97%, tu % manual sigue en ' + cfg.factorPct + '%).</span>' +
+              '<button type="button" onclick="setFactorDispScania(97)" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold px-2 py-0.5 rounded cursor-pointer whitespace-nowrap">Aplicar 97% FOU</button>';
+          } else if (!esFou && cfg.factorPct >= 95) {
+            sugFou.className = 'flex flex-wrap items-center justify-between gap-2 bg-amber-950/50 border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-[10px] text-amber-200';
+            sugFou.innerHTML = '<span>⛽ <strong>' + uAct.patente + '</strong> es <strong>Scania sin FOU</strong> (sugerido 88%, tu % manual sigue en ' + cfg.factorPct + '%).</span>' +
+              '<button type="button" onclick="setFactorDispScania(88)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded cursor-pointer whitespace-nowrap">Aplicar 88%</button>';
+          } else {
+            sugFou.classList.add('hidden');
+          }
+        } else {
+          sugFou.classList.add('hidden');
+        }
       }
     }
 
@@ -2857,11 +2972,16 @@
         ? generarBloqueWhatsAppRutaMulti()
         : '';
 
+      const lineaMochilaWa = tieneMochila600L(u)
+        ? '• *Obs. Estanque:* 🎒 Unidad cuenta con estanque adicional Mochila (+600 L por llave de paso, no medido en tablero)\n'
+        : '';
+
       const texto =
         tituloWa + '\n' +
         '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
         '• *Unidad:* ' + u.patente + ' (' + (u.marca || 'SCANIA') + ' ' + (u.modelo || '') + genTag + ')\n' +
         '• *Chofer:* ' + u.chofer + '\n' +
+        lineaMochilaWa +
         '• *Trayecto / Destino:* ' + destinoTxt + '\n' +
         (bloqueRutaMultiWa ? ('━━━━━━━━━━━━━━━━━━━━━━━━\n' + bloqueRutaMultiWa + '\n') : '') +
         '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
