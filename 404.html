@@ -42,20 +42,332 @@
       animation: pulsoPeligro 2s infinite ease-in-out;
     }
 
+    /* =====================================================================
+       MODO DÍA (ALTO CONTRASTE SOLAR PARA CABINA Y OFICINA) — html.theme-light
+       Header/Footer corporativo TRC mantiene Azul Marino para nitidez del logo
+       ===================================================================== */
+    html.theme-light body {
+      background-color: #eef2f7 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    html.theme-light ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+    }
+    html.theme-light ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    html.theme-light .trc-corp-bar {
+      background-image: linear-gradient(90deg, #0b1e3f 0%, #132d59 50%, #0b1e3f 100%) !important;
+      border-color: #1e3a6d !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16) !important;
+    }
+
+    /* Cards principales del workspace */
+    html.theme-light .trc-card,
+    html.theme-light #modalCuadro > div,
+    html.theme-light #modalGuiaRapida > div {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    /* Superficies secundarias / inputs / dropdowns fuera de header-footer corporativo */
+    html.theme-light .trc-surface,
+    html.theme-light #fichaVisualTracto,
+    html.theme-light #barraResumenCalibracion,
+    html.theme-light #guiaPasosInicial,
+    html.theme-light #rutaChipsItinerario,
+    html.theme-light #resumenPlanificadorRuta > div,
+    html.theme-light #dropdownUnidades {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #dropdownUnidades {
+      background-color: #ffffff !important;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14) !important;
+    }
+    html.theme-light #dropdownUnidades > div:hover,
+    html.theme-light #dropdownUnidades > button:hover {
+      background-color: #f1f5f9 !important;
+    }
+
+    /* Contenedores de inputs y controles */
+    html.theme-light .trc-input-wrap,
+    html.theme-light .trc-card select,
+    html.theme-light #modalCuadro input,
+    html.theme-light #tablaTramosRuta input {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light .trc-card input::placeholder,
+    html.theme-light #modalCuadro input::placeholder {
+      color: #94a3b8 !important;
+    }
+    html.theme-light .trc-subpanel {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light .trc-seg-group {
+      background-color: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light .trc-gauge-track {
+      background-color: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* Paneles tintados semánticos en Modo Día */
+    html.theme-light #panelModoRealScania {
+      background-color: #fffbeb !important;
+      border-color: #f59e0b !important;
+    }
+    html.theme-light #avisoMochilaUnidad {
+      background-color: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    html.theme-light #sugerenciaFouUnidad {
+      background-color: #eef2ff !important;
+      border-color: #818cf8 !important;
+      color: #3730a3 !important;
+    }
+    html.theme-light #alertaLimitanteConjunto {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #alertaTramoCriticoRuta {
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    html.theme-light #alertaTramoCriticoRuta.bg-rose-950\/60 {
+      background-color: #fff1f2 !important;
+      border-color: #fb7185 !important;
+      color: #9f1239 !important;
+    }
+    html.theme-light #alertaTramoCriticoRuta.bg-amber-950\/60 {
+      background-color: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    html.theme-light #alertaTramoCriticoRuta.bg-sky-950\/60 {
+      background-color: #f0f9ff !important;
+      border-color: #38bdf8 !important;
+      color: #075985 !important;
+    }
+    html.theme-light #alertaTramoCriticoRuta.bg-emerald-950\/50 {
+      background-color: #ecfdf5 !important;
+      border-color: #34d399 !important;
+      color: #065f46 !important;
+    }
+
+    /* Card de Diagnóstico / Semáforo por estado semántico */
+    html.theme-light #cardResultadoConjunto[data-estado="neutro"] {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #cardResultadoConjunto[data-estado="libre"] {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%) !important;
+      border-color: #60a5fa !important;
+    }
+    html.theme-light #cardResultadoConjunto[data-estado="verde"] {
+      background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 70%) !important;
+      border-color: #10b981 !important;
+    }
+    html.theme-light #cardResultadoConjunto[data-estado="amarillo"] {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 70%) !important;
+      border-color: #f59e0b !important;
+    }
+    html.theme-light #cardResultadoConjunto[data-estado="rojo"] {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffffff 70%) !important;
+      border-color: #f43f5e !important;
+    }
+    html.theme-light #cardResultadoConjunto .trc-hero-box {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    }
+    html.theme-light #cardResultadoConjunto .border-white\/10,
+    html.theme-light #cardResultadoConjunto .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #e2e8f0 !important;
+    }
+
+    /* Botones neutros y pills dentro del workspace en Modo Día */
+    html.theme-light .trc-card button:not(.trc-solid-btn):not(.bg-cyan-500):not(.bg-amber-500):not(.bg-indigo-500):not(.bg-emerald-600),
+    html.theme-light #modalCuadro button:not(.trc-solid-btn),
+    html.theme-light #modalGuiaRapida button:not(.trc-solid-btn) {
+      border-color: #cbd5e1;
+    }
+    html.theme-light .trc-card .bg-slate-800,
+    html.theme-light .trc-card .bg-slate-800\/90,
+    html.theme-light .trc-card .bg-slate-900,
+    html.theme-light .trc-card .bg-slate-900\/70,
+    html.theme-light .trc-card .bg-slate-900\/90,
+    html.theme-light .trc-card .bg-slate-950,
+    html.theme-light .trc-card .bg-slate-950\/70,
+    html.theme-light .trc-card .bg-slate-950\/75,
+    html.theme-light .trc-card .bg-slate-950\/80,
+    html.theme-light .trc-card .bg-slate-950\/90,
+    html.theme-light #modalCuadro .bg-slate-900,
+    html.theme-light #modalCuadro .bg-slate-900\/40,
+    html.theme-light #modalCuadro .bg-slate-900\/60,
+    html.theme-light #modalCuadro .bg-slate-900\/90,
+    html.theme-light #modalCuadro .bg-slate-800,
+    html.theme-light #modalGuiaRapida .bg-slate-900\/90,
+    html.theme-light #modalGuiaRapida .bg-slate-950\/80,
+    html.theme-light #modalGuiaRapida .bg-slate-800 {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light .trc-card .bg-indigo-950\/60,
+    html.theme-light .trc-card .bg-blue-950\/60,
+    html.theme-light .trc-card .bg-cyan-950\/60,
+    html.theme-light .trc-card .bg-cyan-950\/70,
+    html.theme-light .trc-card .bg-sky-950\/70,
+    html.theme-light #modalCuadro .bg-cyan-950 {
+      background-color: #e0f2fe !important;
+      border-color: #7dd3fc !important;
+    }
+    html.theme-light .trc-card .bg-amber-950\/60,
+    html.theme-light .trc-card .bg-amber-950\/70 {
+      background-color: #fef3c7 !important;
+      border-color: #fcd34d !important;
+    }
+    html.theme-light .trc-card .bg-rose-950\/80 {
+      background-color: #ffe4e6 !important;
+      border-color: #fda4af !important;
+    }
+    html.theme-light #modalCuadro .bg-\[\#0b1730\] {
+      background-color: #eff6ff !important;
+      border-color: #93c5fd !important;
+    }
+
+    /* Bordes y divisores de tablas en Modo Día */
+    html.theme-light .trc-card .border-slate-800,
+    html.theme-light .trc-card .border-slate-700,
+    html.theme-light .trc-card .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]),
+    html.theme-light .trc-card .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]),
+    html.theme-light #modalCuadro .border-slate-800,
+    html.theme-light #modalCuadro .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+    html.theme-light #modalGuiaRapida .border-slate-800 {
+      border-color: #e2e8f0 !important;
+    }
+    html.theme-light .trc-card tbody tr:hover,
+    html.theme-light #modalCuadro tbody tr:hover {
+      background-color: #f8fafc !important;
+    }
+
+    /* Jerarquía tipográfica de alto contraste en Modo Día (excluye header/footer corporativo y botones sólidos) */
+    html.theme-light .trc-main .text-white:not(.trc-solid-btn):not(.trc-solid-btn *),
+    html.theme-light #modalCuadro .text-white:not(.trc-corp-bar *),
+    html.theme-light #modalGuiaRapida .text-white,
+    html.theme-light #mobileStickyVeredicto .text-white:not(.trc-solid-btn):not(.trc-solid-btn *) {
+      color: #0f172a !important;
+    }
+    html.theme-light .trc-main .text-slate-100,
+    html.theme-light .trc-main .text-slate-200,
+    html.theme-light #modalCuadro .text-slate-200,
+    html.theme-light #modalGuiaRapida .text-slate-200 {
+      color: #1e293b !important;
+    }
+    html.theme-light .trc-main .text-slate-300,
+    html.theme-light #modalCuadro .text-slate-300:not(.trc-corp-bar *),
+    html.theme-light #modalGuiaRapida .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.theme-light .trc-main .text-slate-400,
+    html.theme-light #modalCuadro .text-slate-400,
+    html.theme-light #modalGuiaRapida .text-slate-400,
+    html.theme-light #mobileStickyVeredicto .text-slate-400 {
+      color: #475569 !important;
+    }
+    html.theme-light .trc-main .text-slate-500 {
+      color: #64748b !important;
+    }
+    html.theme-light .trc-main .text-cyan-400,
+    html.theme-light .trc-main .text-cyan-300,
+    html.theme-light .trc-main .text-cyan-200,
+    html.theme-light #modalCuadro .text-cyan-400,
+    html.theme-light #modalCuadro .text-cyan-300,
+    html.theme-light #modalGuiaRapida .text-cyan-300 {
+      color: #0e7490 !important;
+    }
+    html.theme-light .trc-main .text-sky-400,
+    html.theme-light .trc-main .text-sky-300,
+    html.theme-light .trc-main .text-sky-200,
+    html.theme-light #modalGuiaRapida .text-sky-300 {
+      color: #0369a1 !important;
+    }
+    html.theme-light .trc-main .text-indigo-400,
+    html.theme-light .trc-main .text-indigo-300,
+    html.theme-light .trc-main .text-indigo-200,
+    html.theme-light #modalGuiaRapida .text-indigo-300 {
+      color: #4338ca !important;
+    }
+    html.theme-light .trc-main .text-amber-400,
+    html.theme-light .trc-main .text-amber-300,
+    html.theme-light .trc-main .text-amber-200,
+    html.theme-light .trc-main .text-amber-200\/80,
+    html.theme-light #modalGuiaRapida .text-amber-400,
+    html.theme-light #modalGuiaRapida .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.theme-light .trc-main .text-emerald-400,
+    html.theme-light .trc-main .text-emerald-300,
+    html.theme-light .trc-main .text-emerald-200,
+    html.theme-light #modalGuiaRapida .text-emerald-400 {
+      color: #047857 !important;
+    }
+    html.theme-light .trc-main .text-rose-400,
+    html.theme-light .trc-main .text-rose-300,
+    html.theme-light .trc-main .text-rose-200,
+    html.theme-light #modalGuiaRapida .text-rose-400 {
+      color: #be123c !important;
+    }
+    html.theme-light .trc-main .text-blue-300 {
+      color: #1d4ed8 !important;
+    }
+    html.theme-light .trc-solid-btn,
+    html.theme-light .trc-solid-btn * {
+      color: #ffffff !important;
+    }
+    html.theme-light .trc-solid-dark,
+    html.theme-light .trc-solid-dark * {
+      color: #0f172a !important;
+    }
+
+    /* Sticky bar móvil y Toast en Modo Día */
+    html.theme-light #mobileStickyVeredicto {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-top-color: #cbd5e1 !important;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1) !important;
+    }
+    html.theme-light #toastSimulador {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16) !important;
+    }
+    html.theme-light #toastSimulador[data-toast-tipo="ok"] { border-color: #10b981 !important; color: #065f46 !important; }
+    html.theme-light #toastSimulador[data-toast-tipo="warn"] { border-color: #f59e0b !important; color: #92400e !important; }
+    html.theme-light #toastSimulador[data-toast-tipo="error"] { border-color: #f43f5e !important; color: #9f1239 !important; }
+    html.theme-light #toastSimulador[data-toast-tipo="info"] { border-color: #06b6d4 !important; color: #155e75 !important; }
+
   </style>
 </head>
-<body class="bg-[#070b14] text-slate-100 font-sans p-2.5 sm:p-3 pb-24 lg:pb-4 antialiased min-h-screen">
+<body class="bg-[#070b14] text-slate-100 font-sans p-2.5 sm:p-3 pb-24 lg:pb-4 antialiased min-h-screen transition-colors duration-200">
   <div class="max-w-6xl mx-auto space-y-2.5">
     
     <!-- HEADER COCKPIT COMPACTO UNIFICADO (CHEQUEO CONJUNTO DIÉSEL + ADBLUE SCR) -->
-    <header class="bg-gradient-to-r from-[#0a1329] via-[#0f172a] to-[#0b1528] border border-slate-800 rounded-2xl px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-2xl flex items-center justify-between gap-2.5 relative overflow-hidden">
+    <header class="trc-corp-bar bg-gradient-to-r from-[#0a1329] via-[#0f172a] to-[#0b1528] border border-slate-800 rounded-2xl px-2.5 sm:px-4 py-2 sm:py-2.5 shadow-2xl flex items-center justify-between gap-2 relative overflow-hidden">
       <div class="absolute -right-10 -top-10 w-56 h-56 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
       
       <!-- BLOQUE DE MARCA TRC -->
-      <div class="flex items-center justify-between md:justify-start gap-3 z-10 w-full md:w-auto">
-        <div class="flex items-center gap-2.5">
+      <div class="flex items-center justify-between md:justify-start gap-2 sm:gap-3 z-10 w-full md:w-auto min-w-0">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <!-- Esfera 3D TRC Since 1991 -->
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-cyan-400/60 shadow-lg shadow-cyan-950/80 shrink-0 bg-blue-950 flex items-center justify-center">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-2 border-cyan-400/60 shadow-lg shadow-cyan-950/80 shrink-0 bg-blue-950 flex items-center justify-center">
           <img src="data:image/webp;base64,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" alt="Esfera TRC Since 1991" class="w-full h-full object-cover scale-105">
         </div>
 
@@ -65,27 +377,35 @@
               <img src="data:image/webp;base64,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" alt="Logo TRC" class="h-7 sm:h-8 w-auto object-contain drop-shadow">
               <span class="hidden sm:inline-block bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider whitespace-nowrap shrink-0">Simulador v2.0</span>
             </div>
-            <p class="text-[9px] sm:text-[11px] font-extrabold tracking-wide text-slate-300 uppercase leading-tight whitespace-nowrap">Transportes Ricardo Concha</p>
+            <p class="text-[8.5px] sm:text-[11px] font-extrabold tracking-wide text-slate-300 uppercase leading-tight whitespace-nowrap">Transportes Ricardo Concha</p>
           </div>
         </div>
-        <!-- Botones Guía rápida + Cuadro Distancias visibles en móvil en la misma fila del logo -->
+        <!-- Botones Tema Día/Noche + Guía rápida + Cuadro Distancias visibles en móvil en la misma fila del logo -->
         <div class="md:hidden flex items-center gap-1 shrink-0">
-          <button type="button" onclick="toggleModalGuiaRapida()" title="Guía rápida de uso" class="text-[10px] bg-slate-900 hover:bg-slate-800 text-indigo-300 border border-indigo-500/40 px-2 py-1.5 rounded-xl font-bold transition-all cursor-pointer whitespace-nowrap">❓ Guía</button>
-          <button type="button" onclick="toggleModalCuadro()" class="text-[10px] bg-gradient-to-r from-blue-950/90 to-cyan-950/80 hover:from-blue-900 hover:to-cyan-900 text-white border border-cyan-500/50 px-2 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1 shadow-md cursor-pointer whitespace-nowrap">
-            <span>🗺️</span>
+          <button type="button" id="btnTemaMovil" onclick="toggleTemaSimulador()" title="Cambiar entre Modo Noche y Modo Día" aria-label="Cambiar tema Día / Noche" class="min-h-[34px] min-w-[34px] bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-slate-700 px-1.5 py-1.5 rounded-xl font-bold transition-all flex items-center justify-center cursor-pointer shrink-0">☀️</button>
+          <button type="button" id="btnGuiaMovil" onclick="toggleModalGuiaRapida()" title="Guía rápida de uso" aria-label="Guía rápida de uso" class="min-h-[34px] min-w-[34px] text-[11px] bg-slate-900 hover:bg-slate-800 text-indigo-200 border border-indigo-500/40 px-2 py-1.5 rounded-xl font-bold transition-all flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>
+            <span class="hidden sm:inline">Guía</span>
+          </button>
+          <button type="button" id="btnRutasMovil" onclick="toggleModalCuadro()" class="min-h-[34px] text-[11px] bg-gradient-to-r from-blue-950/90 to-cyan-950/80 hover:from-blue-900 hover:to-cyan-900 text-white border border-cyan-500/50 px-2 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1 shadow-md cursor-pointer whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5 shrink-0 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
             <span class="sm:hidden">Rutas</span><span class="hidden sm:inline">Distancias</span>
           </button>
         </div>
       </div>
 
-      <!-- CONTROLES DERECHA (TABLET / DESKTOP): RESERVAS DINÁMICAS + GUÍA RÁPIDA + CUADRO DE DISTANCIAS -->
+      <!-- CONTROLES DERECHA (TABLET / DESKTOP): RESERVAS DINÁMICAS + TEMA DÍA/NOCHE + GUÍA RÁPIDA + CUADRO DE DISTANCIAS -->
       <div class="hidden md:flex items-center gap-2 z-10 shrink-0">
         <div id="headerReservaBadge" class="flex items-center gap-2 text-[11px] bg-slate-900/90 border border-indigo-500/40 px-3 py-1.5 rounded-xl shadow-sm whitespace-nowrap">
           <span id="headerReservaDot" class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse shrink-0"></span>
           <span id="headerReservaTexto" class="text-slate-300 font-medium">Reservas: <strong class="text-amber-400 font-mono">20 L</strong> · <strong class="text-sky-400 font-mono">10 L SCR</strong></span>
         </div>
+        <button type="button" id="btnTemaDesktop" onclick="toggleTemaSimulador()" title="Alternar entre Modo Noche y Modo Día (alto contraste solar)" class="text-[11px] bg-slate-900/90 hover:bg-amber-500/20 text-amber-200 border border-slate-700 hover:border-amber-400/50 px-2.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
+          <span id="iconoTemaDesktop">☀️</span>
+          <span id="textoTemaDesktop">Día</span>
+        </button>
         <button type="button" onclick="toggleModalGuiaRapida()" title="Cómo usar el simulador y qué significa cada indicador" class="text-[11px] bg-slate-900/90 hover:bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 px-2.5 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0">
-          <span>❓</span>
+          <svg class="w-3.5 h-3.5 shrink-0 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01"/></svg>
           <span>Guía rápida</span>
         </button>
         <button onclick="toggleModalCuadro()" class="text-[11px] bg-gradient-to-r from-blue-950/90 to-cyan-950/80 hover:from-blue-900 hover:to-cyan-900 text-white border border-cyan-500/50 pl-1.5 pr-3 py-1 rounded-xl font-bold transition-all flex items-center gap-2 shadow-md cursor-pointer hover:border-cyan-400 whitespace-nowrap shrink-0">
@@ -98,39 +418,27 @@
       </div>
     </header>
 
-    <!-- BANNER DINÁMICO COMPACTO CHEQUEO CONJUNTO (OCULTO EN MÓVIL PARA PRIORIZAR EL % EN PRIMER PANTALLAZO) -->
-    <div id="bannerPoliticaConjunto" class="max-sm:hidden flex bg-gradient-to-r from-[#0e1738] via-slate-900/95 to-[#091c2f] border border-indigo-500/40 rounded-xl px-3.5 py-1.5 items-center justify-between gap-2 text-xs shadow-lg">
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
-        <span class="text-sm shrink-0">🚛</span>
-        <strong class="text-indigo-300 font-bold uppercase tracking-wide text-[11px] whitespace-nowrap">Chequeo Conjunto:</strong>
-        <span id="pillConjuntoUnidad" class="text-[10px] bg-indigo-500/15 text-indigo-300 border border-indigo-400/30 px-2 py-0.5 rounded-full font-mono font-semibold whitespace-nowrap">Estándar TRC · 750 L / 70 L</span>
-        <span id="bannerResumenConjunto" class="text-slate-300 text-[11px] leading-snug">
-          <span id="bannerReservaConjunto">Reservas <strong class="text-amber-300 font-mono">20 L</strong> · <strong class="text-sky-300 font-mono">10 L SCR</strong></span>
-        </span>
-      </div>
-      <div id="badgeStatusConjunto" class="flex items-center gap-2 shrink-0 bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 px-2.5 py-0.5 rounded-lg font-mono text-[11px] font-bold whitespace-nowrap">
-        <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-        <span>Diésel 3.50 km/L · SCR 6.00%</span>
-      </div>
-    </div>
-
+    <main class="trc-main space-y-2.5">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
 
       <!-- COLUMNA IZQUIERDA: ENTRADAS DE DATOS (FLUJO RÁPIDO 1-2-3) -->
       <div class="lg:col-span-7 space-y-2.5">
         
         <!-- 1. DATOS DEL TRACTOCAMIÓN -->
-        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-3 sm:p-3.5 shadow-xl space-y-2">
+        <div class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-3 sm:p-3.5 shadow-xl space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2 whitespace-nowrap">
-              <span class="w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-mono">1</span>
+              <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[11px] font-mono font-bold">1</span>
               Datos del Tractocamión
             </span>
             <div class="flex items-center gap-2 min-w-0">
               <span id="labelChofer" class="text-xs text-slate-300 font-medium flex items-center gap-1 min-w-0 truncate">
                 <span class="text-slate-500">Chofer:</span> <strong class="text-slate-400 truncate">Sin unidad seleccionada</strong>
               </span>
-              <button type="button" id="btnNuevoChequeo" onclick="nuevoChequeoRapido()" title="Limpiar patente, porcentajes y ruta para iniciar un nuevo chequeo" class="text-[10px] font-bold bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-200 border border-slate-700 hover:border-cyan-500/40 px-2 py-0.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0">🔄 Nuevo</button>
+              <button type="button" id="btnNuevoChequeo" onclick="nuevoChequeoRapido()" title="Limpiar patente, porcentajes y ruta para iniciar un nuevo chequeo" class="min-h-[32px] sm:min-h-0 text-[11px] font-bold bg-slate-800 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-200 border border-slate-700 hover:border-cyan-500/40 px-2.5 py-1 sm:py-0.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Nuevo</span>
+              </button>
             </div>
           </div>
 
@@ -142,11 +450,11 @@
               </div>
 
               <!-- BARRA DE BÚSQUEDA CON AUTOCOMPLETADO EN VIVO -->
-              <div class="flex items-center bg-slate-900 border border-slate-700 hover:border-slate-600 rounded-xl px-3 py-2 focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500 transition-all shadow-inner">
-                <span class="text-cyan-400 mr-2 select-none text-sm">🔍</span>
+              <div class="trc-input-wrap flex items-center bg-slate-900 border border-slate-700 hover:border-slate-600 rounded-xl px-3 py-1.5 sm:py-2 focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500 transition-all shadow-inner">
+                <svg class="w-4 h-4 text-cyan-400 mr-2 shrink-0 select-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
                 <input type="text" id="inputBuscarUnidad" autocomplete="off" value="" placeholder="Escribe patente (ej: VHTC-77, VYSP-80) o nombre del chofer..." class="w-full bg-transparent text-xs sm:text-sm text-white font-semibold placeholder:text-slate-500 focus:outline-none">
-                <button type="button" id="btnLimpiarUnidad" onclick="limpiarBuscadorUnidad()" title="Limpiar para buscar patente o chofer" class="text-slate-400 hover:text-white px-2 py-0.5 text-xs font-mono cursor-pointer transition-colors">✕</button>
-                <button type="button" onclick="toggleDropdownUnidades()" title="Desplegar lista de 165 tractos diésel activos" class="text-slate-400 hover:text-cyan-400 pl-2 border-l border-slate-700 ml-1 text-xs cursor-pointer transition-colors">▼</button>
+                <button type="button" id="btnLimpiarUnidad" onclick="limpiarBuscadorUnidad()" title="Limpiar para buscar patente o chofer" class="min-h-[32px] sm:min-h-0 text-slate-400 hover:text-white px-2.5 py-1 sm:py-0.5 text-xs font-mono cursor-pointer transition-colors">✕</button>
+                <button type="button" onclick="toggleDropdownUnidades()" title="Desplegar lista de tractos diésel activos" class="min-h-[32px] sm:min-h-0 text-slate-400 hover:text-cyan-400 pl-2.5 pr-1 py-1 sm:py-0.5 border-l border-slate-700 ml-1 text-xs cursor-pointer transition-colors">▼</button>
               </div>
 
               <!-- LISTA DESPLEGABLE DE AUTOCOMPLETADO -->
@@ -174,17 +482,21 @@
 
             </div>
 
-            <!-- RESUMEN DE CALIBRACIÓN EN 1 LÍNEA (COLAPSABLE PARA CERO RUIDO OPERATIVO) -->
-            <div id="barraResumenCalibracion" class="bg-slate-950/75 border border-slate-800/90 rounded-xl px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <!-- RESUMEN DE CALIBRACIÓN + SELECTOR SEGMENTADO DE ESTANQUE (NOMINAL / REAL 88% / FOU 97%) -->
+            <div id="barraResumenCalibracion" class="bg-slate-950/75 border border-slate-800/90 rounded-xl px-2.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span class="text-slate-400">⚙️</span>
-                <span id="resumenCalibracionTexto" class="font-mono text-slate-200 font-semibold truncate">750 L · 3,50 km/L</span>
-                <span id="badgeFuenteRendimiento" class="text-[10px] px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-mono whitespace-nowrap">Estándar TRC</span>
+                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                <span id="resumenCalibracionTexto" class="font-mono text-slate-200 font-semibold truncate">750 L / 70 L SCR · 3,50 km/L · 6,0%</span>
+                <span id="badgeFuenteRendimiento" class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-mono whitespace-nowrap">Estándar TRC</span>
+                <button type="button" id="btnResetRend35" onclick="restaurarRendimiento35()" class="hidden min-h-[30px] sm:min-h-0 text-[11px] font-mono bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap" title="Restaurar rendimiento estándar TRC (3.5 km/L)">↺ 3.5</button>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button type="button" id="btnToggleModoRealScania" onclick="toggleModoRealScania()" class="text-[10px] font-bold bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap" title="Activar/desactivar disponibilidad útil real de estanque Scania (87%–89% sin FOU / 97% SUPER FOU)">⛽ Real Scania: OFF</button>
-                <button type="button" id="btnResetRend35" onclick="restaurarRendimiento35()" class="hidden text-[10px] font-mono bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap" title="Restaurar rendimiento estándar TRC (3.5 km/L)">↺ 3.5 km/L</button>
-                <button type="button" id="btnToggleCalibracion" onclick="toggleCalibracionAvanzada()" class="text-[10px] font-bold bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap">Ajustar ▾</button>
+                <div class="trc-seg-group inline-flex items-center gap-0.5 bg-slate-900 border border-slate-800 rounded-lg p-0.5" role="group" aria-label="Modo de capacidad de estanque">
+                  <button type="button" id="btnSegNominal" onclick="setModoEstanqueRapido('nominal')" class="min-h-[30px] sm:min-h-0 text-[11px] font-bold px-2 py-1 sm:py-0.5 rounded-md bg-cyan-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap" title="Capacidad nominal 100% + reserva intocable de 20 L">Nominal 100%</button>
+                  <button type="button" id="btnSegReal88" onclick="setModoEstanqueRapido('real88')" class="min-h-[30px] sm:min-h-0 text-[11px] font-semibold px-2 py-1 sm:py-0.5 rounded-md text-slate-300 hover:text-amber-300 transition-all cursor-pointer whitespace-nowrap" title="Disponibilidad real Scania sin FOU (88%, sin restar 20 L extra)">Real 88%</button>
+                  <button type="button" id="btnSegFou97" onclick="setModoEstanqueRapido('fou97')" class="min-h-[30px] sm:min-h-0 text-[11px] font-semibold px-2 py-1 sm:py-0.5 rounded-md text-slate-300 hover:text-indigo-300 transition-all cursor-pointer whitespace-nowrap" title="Scania SUPER con unidad FOU (97% útil, sin restar 20 L extra)">FOU 97%</button>
+                </div>
+                <button type="button" id="btnToggleCalibracion" onclick="toggleCalibracionAvanzada()" class="min-h-[32px] sm:min-h-0 text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-slate-700 px-2.5 py-1 sm:py-0.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap">Ajustar ▾</button>
               </div>
             </div>
 
@@ -193,23 +505,23 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                   <span class="text-[11px] font-bold text-amber-300 whitespace-nowrap">⛽ Disponibilidad Real Estanque Scania</span>
-                  <span id="badgeResumenCapRealScania" class="text-[10px] font-mono font-bold bg-amber-500/15 border border-amber-500/35 text-amber-200 px-1.5 py-0.5 rounded whitespace-nowrap">750 L → 660 L útiles (-90 L)</span>
+                  <span id="badgeResumenCapRealScania" class="text-[11px] font-mono font-bold bg-amber-500/15 border border-amber-500/35 text-amber-200 px-2 py-0.5 rounded whitespace-nowrap">750 L → 660 L útiles (-90 L)</span>
                 </div>
                 <div class="flex items-center gap-1 flex-wrap">
-                  <button type="button" id="btnFactorScania87" onclick="setFactorDispScania(87)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap" title="Conservador sin FOU (87%)">87%</button>
-                  <button type="button" id="btnFactorScania88" onclick="setFactorDispScania(88)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-black border border-amber-400 cursor-pointer whitespace-nowrap" title="Estándar convencional sin FOU (88%)">88%</button>
-                  <button type="button" id="btnFactorScania89" onclick="setFactorDispScania(89)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap" title="Óptimo convencional sin FOU (89%)">89%</button>
-                  <button type="button" id="btnFactorScania97" onclick="setFactorDispScania(97)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 cursor-pointer whitespace-nowrap" title="Scania SUPER con Unidad de Optimización de Combustible FOU (97%)">97% FOU</button>
-                  <div class="flex items-center bg-slate-950 border border-amber-500/40 rounded px-1.5 py-0.5 w-14">
-                    <input type="number" id="inputFactorDispScania" value="88" min="75" max="100" step="0.5" oninput="setFactorDispScania(this.value, true)" onchange="setFactorDispScania(this.value, false)" class="w-full bg-transparent text-right text-amber-300 font-mono font-bold text-[11px] focus:outline-none">
-                    <span class="text-[10px] text-amber-400 font-bold ml-0.5">%</span>
+                  <button type="button" id="btnFactorScania87" onclick="setFactorDispScania(87)" class="min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap" title="Conservador sin FOU (87%)">87%</button>
+                  <button type="button" id="btnFactorScania88" onclick="setFactorDispScania(88)" class="min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-amber-500 text-slate-950 trc-solid-dark font-black border border-amber-400 cursor-pointer whitespace-nowrap" title="Estándar convencional sin FOU (88%)">88%</button>
+                  <button type="button" id="btnFactorScania89" onclick="setFactorDispScania(89)" class="min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap" title="Óptimo convencional sin FOU (89%)">89%</button>
+                  <button type="button" id="btnFactorScania97" onclick="setFactorDispScania(97)" class="min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-slate-900 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 cursor-pointer whitespace-nowrap" title="Scania SUPER con Unidad de Optimización de Combustible FOU (97%)">97% FOU</button>
+                  <div class="trc-input-wrap flex items-center bg-slate-950 border border-amber-500/40 rounded-md px-1.5 py-1 sm:py-0.5 w-16">
+                    <input type="number" id="inputFactorDispScania" value="88" min="75" max="100" step="0.5" oninput="setFactorDispScania(this.value, true)" onchange="setFactorDispScania(this.value, false)" class="w-full bg-transparent text-right text-amber-300 font-mono font-bold text-xs focus:outline-none">
+                    <span class="text-[11px] text-amber-400 font-bold ml-0.5">%</span>
                   </div>
                 </div>
               </div>
-              <p class="text-[10px] text-amber-200/80 leading-snug">
-                ℹ️ Descuenta fondo muerto (~9 cm sensor) + expansión térmica (~5%) sin restar 20 L extra de reserva. El % fijado se mantiene manual en todos los camiones.
+              <p class="text-[11px] text-amber-200/80 leading-snug">
+                Descuenta fondo muerto (~9 cm sensor) + expansión térmica (~5%) sin restar 20 L extra de reserva. El % fijado se mantiene manual al cambiar de camión.
               </p>
-              <div id="sugerenciaFouUnidad" class="hidden flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 border border-indigo-500/35 rounded-lg px-2.5 py-1.5 text-[10px]"></div>
+              <div id="sugerenciaFouUnidad" class="hidden flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 border border-indigo-500/35 rounded-lg px-2.5 py-1.5 text-[11px]"></div>
             </div>
 
             <!-- CONTENEDOR COLAPSABLE DE PARÁMETROS TÉCNICOS (DIÉSEL + ADBLUE SCR) -->
@@ -285,10 +597,10 @@
         </div>
 
         <!-- 2C. NIVELES INFORMADOS CONJUNTOS (% DIÉSEL + % ADBLUE EN PARALELO) -->
-        <div id="cardNivelConjunto" class="bg-[#0f172a] border border-indigo-500/35 rounded-2xl p-3.5 shadow-xl space-y-2.5">
+        <div id="cardNivelConjunto" class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-2.5">
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
-              <span class="w-4 h-4 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-[10px] font-mono">2</span>
+              <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-[11px] font-mono font-bold">2</span>
               Niveles en Tablero (Diésel + AdBlue)
             </span>
             <span class="text-[11px] text-slate-400 whitespace-nowrap">Ambos o solo uno (%)</span>
@@ -296,17 +608,17 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <!-- INPUT % DIÉSEL CONJUNTO -->
-            <div class="bg-slate-950/70 border border-cyan-500/30 rounded-2xl p-2.5 space-y-1.5">
+            <div class="trc-subpanel bg-slate-950/70 border border-cyan-500/30 rounded-2xl p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-1">
                 <label for="inputConjuntoPctDiesel" class="block text-xs text-cyan-300 font-bold">⛽ % Diésel en Tablero</label>
                 <div class="flex items-center gap-1">
-                  <button type="button" onclick="setPctRapido('diesel', 25)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">25%</button>
-                  <button type="button" onclick="setPctRapido('diesel', 50)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">50%</button>
-                  <button type="button" onclick="setPctRapido('diesel', 75)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">75%</button>
-                  <button type="button" onclick="setPctRapido('diesel', 100)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 cursor-pointer">100%</button>
+                  <button type="button" onclick="setPctRapido('diesel', 25)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">25%</button>
+                  <button type="button" onclick="setPctRapido('diesel', 50)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">50%</button>
+                  <button type="button" onclick="setPctRapido('diesel', 75)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">75%</button>
+                  <button type="button" onclick="setPctRapido('diesel', 100)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 cursor-pointer">100%</button>
                 </div>
               </div>
-              <div class="flex items-center bg-slate-950 border-2 border-slate-700 hover:border-cyan-600/60 rounded-xl px-3 py-1 focus-within:border-cyan-500 transition-all shadow-inner">
+              <div class="trc-input-wrap flex items-center bg-slate-950 border-2 border-slate-700 hover:border-cyan-600/60 rounded-xl px-3 py-1 focus-within:border-cyan-500 transition-all shadow-inner">
                 <input type="text" inputmode="decimal" autocomplete="off" id="inputConjuntoPctDiesel" value="" placeholder="Ej: 35" onfocus="seleccionarTodoInput(this)" onmouseup="preservarSeleccionInput(event, this)" oninput="manejarCambioCampoConjunto('inputConjuntoPctDiesel')" onchange="manejarCambioCampoConjunto('inputConjuntoPctDiesel')" class="w-full bg-transparent text-3xl font-black text-cyan-400 font-mono placeholder:text-slate-700 focus:outline-none">
                 <span class="text-2xl font-black text-cyan-500 select-none ml-2">%</span>
               </div>
@@ -317,17 +629,17 @@
             </div>
 
             <!-- INPUT % ADBLUE CONJUNTO -->
-            <div class="bg-slate-950/70 border border-sky-500/30 rounded-2xl p-2.5 space-y-1.5">
+            <div class="trc-subpanel bg-slate-950/70 border border-sky-500/30 rounded-2xl p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-1">
                 <label for="inputConjuntoPctAdblue" class="block text-xs text-sky-300 font-bold">💧 % AdBlue en Tablero</label>
                 <div class="flex items-center gap-1">
-                  <button type="button" onclick="setPctRapido('adblue', 25)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">25%</button>
-                  <button type="button" onclick="setPctRapido('adblue', 50)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">50%</button>
-                  <button type="button" onclick="setPctRapido('adblue', 75)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">75%</button>
-                  <button type="button" onclick="setPctRapido('adblue', 100)" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 cursor-pointer">100%</button>
+                  <button type="button" onclick="setPctRapido('adblue', 25)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">25%</button>
+                  <button type="button" onclick="setPctRapido('adblue', 50)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">50%</button>
+                  <button type="button" onclick="setPctRapido('adblue', 75)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">75%</button>
+                  <button type="button" onclick="setPctRapido('adblue', 100)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 cursor-pointer">100%</button>
                 </div>
               </div>
-              <div class="flex items-center bg-slate-950 border-2 border-slate-700 hover:border-sky-600/60 rounded-xl px-3 py-1 focus-within:border-sky-500 transition-all shadow-inner">
+              <div class="trc-input-wrap flex items-center bg-slate-950 border-2 border-slate-700 hover:border-sky-600/60 rounded-xl px-3 py-1 focus-within:border-sky-500 transition-all shadow-inner">
                 <input type="text" inputmode="decimal" autocomplete="off" id="inputConjuntoPctAdblue" value="" placeholder="Ej: 35" onfocus="seleccionarTodoInput(this)" onmouseup="preservarSeleccionInput(event, this)" oninput="manejarCambioCampoConjunto('inputConjuntoPctAdblue')" onchange="manejarCambioCampoConjunto('inputConjuntoPctAdblue')" class="w-full bg-transparent text-3xl font-black text-sky-400 font-mono placeholder:text-slate-700 focus:outline-none">
                 <span class="text-2xl font-black text-sky-500 select-none ml-2">%</span>
               </div>
@@ -346,16 +658,19 @@
         </div>
 
         <!-- 3. DISTANCIA DE RETORNO A BASE / PLANIFICADOR MULTI-TRAMO TRC -->
-        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-2.5">
+        <div class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2 whitespace-nowrap">
-              <span class="w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-mono">3</span>
+              <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[11px] font-mono font-bold">3</span>
               Ruta / Destino TRC
             </span>
-            <div class="flex flex-wrap items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-[11px] shrink-0">
-              <button type="button" onclick="setModoTrayecto('ida')" id="btnModoIda" class="px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950 font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap">Solo Retorno</button>
-              <button type="button" onclick="setModoTrayecto('retorno')" id="btnModoRetorno" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium cursor-pointer whitespace-nowrap">Ida y Vuelta</button>
-              <button type="button" onclick="setModoTrayecto('multi')" id="btnModoPlanificador" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium cursor-pointer whitespace-nowrap">🗺️ Planificar Ruta</button>
+            <div class="trc-seg-group flex flex-wrap items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-[11px] shrink-0">
+              <button type="button" onclick="setModoTrayecto('ida')" id="btnModoIda" class="min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950 trc-solid-dark font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap">Solo Retorno</button>
+              <button type="button" onclick="setModoTrayecto('retorno')" id="btnModoRetorno" class="min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium cursor-pointer whitespace-nowrap">Ida y Vuelta</button>
+              <button type="button" onclick="setModoTrayecto('multi')" id="btnModoPlanificador" class="min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                <span>Planificar Ruta</span>
+              </button>
             </div>
           </div>
 
@@ -363,12 +678,12 @@
           <div id="panelRutaSimple" class="space-y-2">
             <!-- CHIPS DE RUTAS FRECUENTES (1 CLIC) -->
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] text-slate-500 font-mono uppercase mr-0.5">Rápidas:</span>
-              <button type="button" onclick="setRutaRapida(255, 'Talca')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Talca · 255</button>
-              <button type="button" onclick="setRutaRapida(500, 'Concepción')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Concepción · 500</button>
-              <button type="button" onclick="setRutaRapida(690, 'Temuco')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Temuco · 690</button>
-              <button type="button" onclick="setRutaRapida(1030, 'Puerto Montt')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Pto. Montt · 1.030</button>
-              <button type="button" onclick="setRutaRapida(1365, 'Antofagasta')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Antofagasta · 1.365</button>
+              <span class="text-[11px] text-slate-500 font-mono uppercase mr-0.5">Rápidas:</span>
+              <button type="button" onclick="setRutaRapida(255, 'Talca')" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Talca · 255</button>
+              <button type="button" onclick="setRutaRapida(500, 'Concepción')" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Concepción · 500</button>
+              <button type="button" onclick="setRutaRapida(690, 'Temuco')" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Temuco · 690</button>
+              <button type="button" onclick="setRutaRapida(1030, 'Puerto Montt')" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Pto. Montt · 1.030</button>
+              <button type="button" onclick="setRutaRapida(1365, 'Antofagasta')" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Antofagasta · 1.365</button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
@@ -420,7 +735,7 @@
               <!-- INPUT DE KILÓMETROS FINAL (ALINEADO EN FILA CON DESTINO) -->
               <div class="sm:col-span-5">
                 <label class="block text-[11px] text-slate-400 mb-1 font-medium whitespace-nowrap">Distancia a base (km):</label>
-                <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500 transition-all">
+                <div class="trc-input-wrap flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500 transition-all">
                   <input type="number" id="inputKmBase" placeholder="Ej: 500" onfocus="this.select()" class="w-full bg-transparent text-xs sm:text-sm text-white font-mono placeholder:text-slate-600 focus:outline-none font-bold">
                   <span class="text-[11px] text-cyan-400 font-mono font-bold bg-slate-800 px-2 py-0.5 rounded-md shrink-0 select-none ml-1.5">km</span>
                 </div>
@@ -433,15 +748,15 @@
             <!-- CONTROLES DE CONSTRUCCIÓN DE RUTA -->
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
               <div class="sm:col-span-4">
-                <label id="lblRutaOrigen" class="block text-[10px] text-slate-400 font-semibold uppercase tracking-wider mb-1">Desde (Origen tramo)</label>
+                <label id="lblRutaOrigen" class="block text-[11px] text-slate-400 font-semibold uppercase tracking-wider mb-1">Desde (Origen tramo)</label>
                 <select id="selectRutaOrigen" onchange="cambiarOrigenRutaMulti(this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"></select>
               </div>
               <div class="sm:col-span-5">
-                <label class="block text-[10px] text-cyan-300 font-semibold uppercase tracking-wider mb-1">Hasta (Destino tramo)</label>
+                <label class="block text-[11px] text-cyan-300 font-semibold uppercase tracking-wider mb-1">Hasta (Destino tramo)</label>
                 <select id="selectRutaNuevaParada" class="w-full bg-slate-900 border border-cyan-500/40 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"></select>
               </div>
               <div class="sm:col-span-3">
-                <button type="button" id="btnAgregarTramoRuta" onclick="agregarParadaDesdeSelector()" class="w-full py-2 px-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold rounded-xl transition-all shadow-md shadow-cyan-950/50 cursor-pointer whitespace-nowrap">
+                <button type="button" id="btnAgregarTramoRuta" onclick="agregarParadaDesdeSelector()" class="w-full py-2 px-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 trc-solid-dark text-xs font-extrabold rounded-xl transition-all shadow-md shadow-cyan-950/50 cursor-pointer whitespace-nowrap">
                   + Agregar Tramo
                 </button>
               </div>
@@ -450,17 +765,20 @@
             <!-- BOTONES RÁPIDOS DE CIRCUITO Y PLANTILLAS -->
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="agregarParadaRapida('santiago')" class="text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">↩ Volver a Santiago</button>
-                <button type="button" onclick="repetirUltimoTramoIdaVuelta()" class="text-[11px] bg-slate-900 hover:bg-indigo-500/20 hover:border-indigo-500/50 hover:text-indigo-300 text-slate-300 border border-slate-700/80 px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">🔁 Repetir último tramo</button>
-                <button type="button" id="btnAutoSugerirRecargas" onclick="autoSugerirRecargasMultiTramo()" class="text-[11px] bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 px-2 py-1 rounded-lg font-semibold transition-colors cursor-pointer whitespace-nowrap" title="Calcula y llena automáticamente las recargas mínimas en las paradas necesarias">✨ Sugerir recargas</button>
-                <button type="button" id="btnAsumirSalida100" onclick="asumirSalidaLlenaMultiTramo()" class="text-[11px] bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 px-2 py-1 rounded-lg font-semibold transition-colors cursor-pointer whitespace-nowrap">⚡ Salida 100% lleno</button>
-                <button type="button" onclick="limpiarRutaMultiTramo()" class="text-[11px] bg-slate-900 hover:bg-rose-500/20 hover:border-rose-500/40 hover:text-rose-300 text-slate-400 border border-slate-700/80 px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">🧹 Limpiar</button>
+                <button type="button" onclick="agregarParadaRapida('santiago')" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-cyan-500/20 hover:border-cyan-500/50 hover:text-cyan-300 text-slate-300 border border-slate-700/80 px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">↩ Volver a Santiago</button>
+                <button type="button" onclick="repetirUltimoTramoIdaVuelta()" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-indigo-500/20 hover:border-indigo-500/50 hover:text-indigo-300 text-slate-300 border border-slate-700/80 px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Repetir último</button>
+                <button type="button" id="btnAutoSugerirRecargas" onclick="autoSugerirRecargasMultiTramo()" class="min-h-[30px] sm:min-h-0 text-[11px] bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 px-2.5 py-1 rounded-lg font-semibold transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap" title="Calcula y llena automáticamente las recargas mínimas en las paradas necesarias">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  <span>Sugerir recargas</span>
+                </button>
+                <button type="button" id="btnAsumirSalida100" onclick="asumirSalidaLlenaMultiTramo()" class="min-h-[30px] sm:min-h-0 text-[11px] bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 px-2 py-1 rounded-lg font-semibold transition-colors cursor-pointer whitespace-nowrap">Salida 100% lleno</button>
+                <button type="button" onclick="limpiarRutaMultiTramo()" class="min-h-[30px] sm:min-h-0 text-[11px] bg-slate-900 hover:bg-rose-500/20 hover:border-rose-500/40 hover:text-rose-300 text-slate-400 border border-slate-700/80 px-2 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap">Limpiar</button>
               </div>
               <div class="flex items-center gap-1.5">
                 <select id="selectPlantillaRuta" onchange="cargarPlantillaRuta(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-200 focus:outline-none focus:border-indigo-500 max-w-[200px]">
-                  <option value="">📂 Circuitos guardados...</option>
+                  <option value="">Circuitos guardados...</option>
                 </select>
-                <button type="button" onclick="guardarPlantillaRutaActual()" title="Guardar circuito actual como plantilla" class="text-[11px] bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 px-2 py-1 rounded-lg font-semibold transition-colors cursor-pointer whitespace-nowrap">💾 Guardar</button>
+                <button type="button" onclick="guardarPlantillaRutaActual()" title="Guardar circuito actual como plantilla" class="min-h-[30px] sm:min-h-0 text-[11px] bg-indigo-500/15 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer whitespace-nowrap">Guardar</button>
               </div>
             </div>
 
@@ -528,39 +846,38 @@
         <!-- COLUMNA DERECHA CHEQUEO CONJUNTO (DIÉSEL + ADBLUE) -->
         <div id="colDerechaConjunto" class="space-y-3">
           <!-- CARD DE DIAGNÓSTICO GLOBAL CONJUNTO -->
-          <div id="cardResultadoConjunto" class="border rounded-2xl p-4 shadow-2xl transition-all duration-300 space-y-3 relative overflow-hidden">
+          <div id="cardResultadoConjunto" data-estado="neutro" class="trc-card border rounded-2xl p-4 shadow-2xl transition-all duration-300 space-y-3 relative overflow-hidden">
             <div class="flex items-center justify-between gap-2">
               <span id="badgeEstadoConjunto" class="text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                 <span>●</span> Evaluando Flota...
               </span>
-              <span id="subtituloConjuntoEstado" class="text-[10px] font-mono text-indigo-300/80 whitespace-nowrap shrink-0">TRC-CONJUNTO · 2 EN 1</span>
+              <span id="subtituloConjuntoEstado" class="text-[11px] font-mono text-indigo-300/80 whitespace-nowrap shrink-0">TRC-CONJUNTO · 2 EN 1</span>
             </div>
 
-            <div>
-              <h2 id="tituloResultadoConjunto" class="text-base sm:text-lg font-extrabold text-white leading-snug">Chequeo Conjunto Diésel + AdBlue</h2>
-              <p id="descripcionResultadoConjunto" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
-            </div>
+            <h2 id="tituloResultadoConjunto" class="text-base sm:text-lg font-extrabold text-white leading-snug">Chequeo Conjunto Diésel + AdBlue</h2>
 
             <!-- GUÍA VISUAL DE 3 PASOS (SOLO VISIBLE ANTES DE INGRESAR %) -->
-            <div id="guiaPasosInicial" class="bg-slate-950/80 border border-indigo-500/25 rounded-xl p-3 space-y-1.5 text-[11px]">
-              <div class="flex items-center gap-2 text-slate-200"><span class="w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">1</span><span>Busca la <strong>patente o chofer</strong> (o usa el estándar TRC).</span></div>
-              <div class="flex items-center gap-2 text-slate-200"><span class="w-4 h-4 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">2</span><span>Escribe el <strong>% Diésel</strong> y/o <strong>% AdBlue</strong> (o toca 25/50/75/100%).</span></div>
-              <div class="flex items-center gap-2 text-slate-200"><span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">3</span><span>Elige <strong>destino</strong> o usa <strong>🗺️ Planificar Ruta</strong> para circuitos multi-tramo.</span></div>
+            <div id="guiaPasosInicial" class="bg-slate-950/80 border border-indigo-500/25 rounded-xl p-3 space-y-1.5 text-xs">
+              <div class="flex items-center gap-2 text-slate-200"><span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">1</span><span>Busca la <strong>patente o chofer</strong> (o usa el estándar TRC).</span></div>
+              <div class="flex items-center gap-2 text-slate-200"><span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">2</span><span>Escribe el <strong>% Diésel</strong> y/o <strong>% AdBlue</strong> (o toca 25/50/75/100%).</span></div>
+              <div class="flex items-center gap-2 text-slate-200"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">3</span><span>Elige <strong>destino</strong> o usa <strong>Planificar Ruta</strong> para circuitos multi-tramo.</span></div>
             </div>
 
-            <!-- CAJAS DE AUTORIZACIÓN PARALELAS -->
+            <!-- CAJAS DE AUTORIZACIÓN PARALELAS (PROMOVIDAS ARRIBA PARA DECISIÓN EN 1 SEGUNDO) -->
             <div id="cajasAutorizacionConjunto" class="grid grid-cols-2 gap-2.5">
-              <div class="bg-black/45 border border-cyan-500/25 rounded-2xl p-3 text-center space-y-0.5 shadow-inner">
-                <span id="lblSugConjuntoDiesel" class="text-[10px] text-cyan-300 font-bold uppercase tracking-wider block">⛽ Autorizar Diésel</span>
+              <div class="trc-hero-box bg-black/45 border border-cyan-500/30 rounded-2xl p-3 text-center space-y-0.5 shadow-inner">
+                <span id="lblSugConjuntoDiesel" class="text-[11px] text-cyan-300 font-bold uppercase tracking-wider block">⛽ Autorizar Diésel</span>
                 <div id="valSugConjuntoDiesel" class="text-xl sm:text-2xl font-black font-mono tracking-tight text-white">--</div>
-                <span id="detSugConjuntoDiesel" class="text-[10px] text-slate-300 block font-mono">--</span>
+                <span id="detSugConjuntoDiesel" class="text-[11px] text-slate-300 block font-mono">--</span>
               </div>
-              <div class="bg-black/45 border border-sky-500/25 rounded-2xl p-3 text-center space-y-0.5 shadow-inner">
-                <span id="lblSugConjuntoAdblue" class="text-[10px] text-sky-300 font-bold uppercase tracking-wider block">💧 Autorizar AdBlue</span>
+              <div class="trc-hero-box bg-black/45 border border-sky-500/30 rounded-2xl p-3 text-center space-y-0.5 shadow-inner">
+                <span id="lblSugConjuntoAdblue" class="text-[11px] text-sky-300 font-bold uppercase tracking-wider block">💧 Autorizar AdBlue</span>
                 <div id="valSugConjuntoAdblue" class="text-xl sm:text-2xl font-black font-mono tracking-tight text-white">--</div>
-                <span id="detSugConjuntoAdblue" class="text-[10px] text-slate-300 block font-mono">--</span>
+                <span id="detSugConjuntoAdblue" class="text-[11px] text-slate-300 block font-mono">--</span>
               </div>
             </div>
+
+            <p id="descripcionResultadoConjunto" class="text-xs text-slate-300 leading-relaxed"></p>
 
             <!-- TABLA COMPARATIVA DIÉSEL VS ADBLUE -->
             <div class="border-t border-white/10 pt-2.5">
@@ -604,27 +921,29 @@
 
             <!-- BOTONES DE ACCIÓN CONJUNTO -->
             <div class="space-y-2 pt-0.5">
-              <button type="button" id="btnCopiarWaConjunto" onclick="copiarReporteWhatsAppConjunto()" class="w-full py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-sky-600 hover:from-emerald-500 hover:to-sky-500 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer whitespace-nowrap">
+              <button type="button" id="btnCopiarWaConjunto" onclick="copiarReporteWhatsAppConjunto()" class="trc-solid-btn w-full py-2.5 px-4 bg-gradient-to-r from-emerald-600 to-sky-600 hover:from-emerald-500 hover:to-sky-500 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg cursor-pointer whitespace-nowrap">
                 <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
                 <span id="textoBtnWaConjunto">Copiar Reporte para WhatsApp / Radio</span>
               </button>
               <button type="button" id="btnGuardarBitacoraConjunto" onclick="guardarEnBitacoraConjunto()" class="w-full py-2 px-4 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap">
-                <span id="textoBtnBitacoraConjunto">📋 Guardar en Bitácora del Turno</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span id="textoBtnBitacoraConjunto">Guardar en Bitácora del Turno</span>
               </button>
             </div>
           </div>
 
           <!-- COMPARATIVA LADO A LADO: NOMINAL (100%) VS REAL SCANIA (87-89% / 97% FOU) -->
-          <div id="cardComparativaScania" class="hidden bg-[#0f172a] border border-amber-500/40 rounded-2xl p-3.5 shadow-xl space-y-2">
+          <div id="cardComparativaScania" class="hidden trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-2">
             <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-1.5">
               <span class="font-bold uppercase tracking-wider text-[11px] text-amber-300 flex items-center gap-1.5">
-                <span>⚖️</span> Comparativa Nominal vs Real Scania
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M7 12h10M10 18h4"/></svg>
+                <span>Comparativa Nominal vs Real Scania</span>
               </span>
-              <span id="badgeCompScaniaFactor" class="text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 px-1.5 py-0.5 rounded">88% útil</span>
+              <span id="badgeCompScaniaFactor" class="text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 px-2 py-0.5 rounded">88% útil</span>
             </div>
             <table class="w-full text-[11px]">
               <thead>
-                <tr class="text-slate-400 border-b border-slate-800 font-mono text-[10px]">
+                <tr class="text-slate-400 border-b border-slate-800 font-mono text-[11px]">
                   <th class="py-1 text-left font-medium">Métrica Diésel</th>
                   <th class="py-1 text-right text-slate-300">Nominal 100%</th>
                   <th class="py-1 text-right text-amber-300 font-bold" id="thCompRealScania">Real 88%</th>
@@ -666,10 +985,11 @@
             </table>
           </div>
 
-          <!-- DOBLE MEDIDOR VISUAL (ALTO CONTRASTE + LEYENDA DE RESERVAS) -->
-          <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+          <!-- DOBLE MEDIDOR VISUAL (ALTO CONTRASTE + ESCALA Y LEYENDA DE RESERVAS) -->
+          <div class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
             <span class="font-bold uppercase tracking-wider text-xs text-slate-300 flex items-center gap-1.5">
-              <span>📊</span> Comparativa Visual de Estanques
+              <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Comparativa Visual de Estanques</span>
             </span>
 
             <!-- BARRA DIÉSEL -->
@@ -681,11 +1001,16 @@
                   <span id="gaugeConjuntoDieselText" class="text-slate-400">-- / 750 L</span>
                 </div>
               </div>
-              <div class="relative w-full h-7 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden p-0.5 flex items-center">
+              <div class="trc-gauge-track relative w-full h-7 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden p-0.5 flex items-center">
                 <div id="marcaReservaConjuntoDiesel" class="absolute top-0 bottom-0 left-0 bg-rose-500/25 border-r-2 border-rose-500 z-10 pointer-events-none" style="width: 2.67%;"></div>
-                <div id="marcaZonaMuertaScania" class="hidden absolute top-0 bottom-0 right-0 bg-amber-500/20 border-l-2 border-dashed border-amber-400/80 z-10 pointer-events-none" style="width: 12%;"></div>
+                <div id="marcaZonaMuertaScania" class="hidden absolute top-0 bottom-0 right-0 bg-amber-500/25 border-l-2 border-dashed border-amber-400/90 z-10 pointer-events-none" style="width: 12%;"></div>
                 <div id="marcadorLlegadaConjuntoDiesel" class="absolute top-0 bottom-0 border-r-2 border-dashed border-amber-400 z-20 hidden pointer-events-none" style="left: 0%;"></div>
                 <div id="barraConjuntoDiesel" class="h-full rounded-md transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 pt-0.5">
+                <span id="gaugeDieselLeyendaIzq">0 L</span>
+                <span id="gaugeDieselLeyendaCentro" class="text-rose-400">▲ Reserva 20 L</span>
+                <span id="gaugeDieselLeyendaDer">750 L (Nominal)</span>
               </div>
             </div>
 
@@ -698,10 +1023,14 @@
                   <span id="gaugeConjuntoAdblueText" class="text-slate-400">-- / 70 L</span>
                 </div>
               </div>
-              <div class="relative w-full h-7 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden p-0.5 flex items-center">
+              <div class="trc-gauge-track relative w-full h-7 bg-slate-950 border border-slate-800 rounded-lg overflow-hidden p-0.5 flex items-center">
                 <div id="marcaReservaConjuntoAdblue" class="absolute top-0 bottom-0 left-0 bg-rose-500/25 border-r-2 border-rose-500 z-10 pointer-events-none" style="width: 14.28%;"></div>
                 <div id="marcadorLlegadaConjuntoAdblue" class="absolute top-0 bottom-0 border-r-2 border-dashed border-amber-400 z-20 hidden pointer-events-none" style="left: 0%;"></div>
                 <div id="barraConjuntoAdblue" class="h-full rounded-md transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-400 pt-0.5">
+                <span>0 L · <span class="text-rose-400">▲ Anti-Derate 10 L</span></span>
+                <span id="gaugeAdblueLeyendaDer">70 L SCR</span>
               </div>
             </div>
           </div>
@@ -712,28 +1041,34 @@
     </div>
 
     <!-- BITÁCORA UNIFICADA (DIÉSEL + ADBLUE · SUPABASE CLOUD + CSV) -->
-    <div id="seccionBitacoraConjunto" class="bg-[#0f172a] border border-indigo-500/25 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+    <div id="seccionBitacoraConjunto" class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 border-b border-slate-800 pb-3">
         <div class="flex flex-wrap items-center gap-1.5 min-w-0">
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 whitespace-nowrap">Bitácora de Chequeos (Diésel + AdBlue)</span>
           <span id="contadorBitacoraConjunto" class="text-[11px] bg-slate-800 text-indigo-300 border border-slate-700 px-2 py-0.5 rounded-full font-mono font-semibold whitespace-nowrap">0 registros</span>
-          <span id="badgeSupabaseCloudConjunto" class="text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono font-semibold flex items-center gap-1 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Cloud Activo</span>
-          <span id="badgeTotalHistoricoConjunto" class="text-[10px] bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-mono whitespace-nowrap">Total BD: 0</span>
+          <span id="badgeSupabaseCloudConjunto" class="text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono font-semibold flex items-center gap-1 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Cloud Activo</span>
+          <span id="badgeTotalHistoricoConjunto" class="text-[11px] bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full font-mono whitespace-nowrap">Total BD: 0</span>
         </div>
         <div class="flex flex-wrap xl:flex-nowrap items-center gap-1.5 shrink-0">
-          <div class="inline-flex bg-slate-950 border border-slate-800 rounded-xl p-0.5 text-[11px] shrink-0">
-            <button type="button" id="btnModoBitacoraTurnoConjunto" onclick="cambiarModoBitacora('turno')" class="px-2.5 py-1 rounded-lg bg-indigo-500 text-white font-bold transition-all cursor-pointer whitespace-nowrap">⏱️ Turno</button>
-            <button type="button" id="btnModoBitacoraTodoConjunto" onclick="cambiarModoBitacora('todo')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition-all cursor-pointer whitespace-nowrap">📚 Historial BD</button>
+          <div class="trc-seg-group inline-flex bg-slate-950 border border-slate-800 rounded-xl p-0.5 text-[11px] shrink-0">
+            <button type="button" id="btnModoBitacoraTurnoConjunto" onclick="cambiarModoBitacora('turno')" class="px-2.5 py-1 rounded-lg bg-indigo-500 text-white trc-solid-btn font-bold transition-all cursor-pointer whitespace-nowrap">Turno</button>
+            <button type="button" id="btnModoBitacoraTodoConjunto" onclick="cambiarModoBitacora('todo')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition-all cursor-pointer whitespace-nowrap">Historial BD</button>
           </div>
-          <button type="button" onclick="cargarBitacoraPersistente(true)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0">🔄 Sincronizar</button>
-          <button type="button" onclick="exportarBitacoraConjuntoCsv()" class="text-[11px] bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 px-2.5 py-1 rounded-lg font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0">📥 CSV</button>
+          <button type="button" onclick="cargarBitacoraPersistente(true)" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2.5 py-1 rounded-lg font-medium transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Sincronizar</span>
+          </button>
+          <button type="button" onclick="exportarBitacoraConjuntoCsv()" class="text-[11px] bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 px-2.5 py-1 rounded-lg font-semibold transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>CSV</span>
+          </button>
           <button type="button" onclick="limpiarBitacoraConjunto()" title="Archiva el turno actual en Supabase sin eliminar historial" class="text-[11px] text-slate-400 hover:text-amber-300 px-2 py-1 transition-colors cursor-pointer whitespace-nowrap shrink-0">Archivar</button>
         </div>
       </div>
 
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
         <div class="relative flex-1">
-          <input type="text" id="inputBuscarBitacoraConjunto" oninput="actualizarTablaBitacoraConjunto()" placeholder="🔎 Buscar Chequeo Conjunto por Patente, Chofer, Generación o Ruta..." class="w-full bg-slate-950/90 border border-slate-800 focus:border-indigo-500 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none">
+          <input type="text" id="inputBuscarBitacoraConjunto" oninput="actualizarTablaBitacoraConjunto()" placeholder="Buscar chequeo por Patente, Chofer, Generación o Ruta..." class="trc-input-wrap w-full bg-slate-950/90 border border-slate-800 focus:border-indigo-500 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none">
         </div>
         <select id="selectFiltroEstadoConjunto" onchange="actualizarTablaBitacoraConjunto()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-indigo-500 cursor-pointer">
           <option value="TODOS">Todos los estados globales</option>
@@ -767,9 +1102,10 @@
         </table>
       </div>
     </div>
+    </main>
 
     <!-- PIE DE PÁGINA CORPORATIVO TRC (PILARES DEL AFICHE OFICIAL) -->
-    <footer class="bg-gradient-to-r from-[#081226] via-[#0c1b38] to-[#081226] border border-slate-800/90 rounded-2xl p-4 sm:px-6 sm:py-4 shadow-xl text-center space-y-3">
+    <footer class="trc-corp-bar bg-gradient-to-r from-[#081226] via-[#0c1b38] to-[#081226] border border-slate-800/90 rounded-2xl p-4 sm:px-6 sm:py-4 shadow-xl text-center space-y-3">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px] font-bold uppercase tracking-wider text-slate-200 divide-y sm:divide-y-0 sm:divide-x divide-slate-700/70">
         <div class="flex items-center justify-center gap-2 pt-1 sm:pt-0">
           <span class="text-cyan-400 text-sm">🛡️</span>
@@ -801,7 +1137,7 @@
     <div class="bg-[#0f172a] border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
       
       <!-- MODAL HEADER CON ICONO OFICIAL DEL AFICHE -->
-      <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-[#0b1936] to-slate-900">
+      <div class="trc-corp-bar p-4 border-b border-slate-800 flex items-center justify-between bg-gradient-to-r from-[#0b1936] to-slate-900">
         <div class="flex items-center gap-3">
           <img id="imgIconoRutaModal" src="" alt="Icono Ruta" class="w-10 h-10 rounded-full object-cover border border-cyan-400/50 shadow-md shrink-0">
           <div>
@@ -894,7 +1230,7 @@
         <span id="mobileStickyEstado" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">⌨️ Esperando %</span>
         <span id="mobileStickySugerencia" class="block text-sm font-black font-mono text-white truncate">--</span>
       </button>
-      <button type="button" onclick="copiarReporteWhatsAppActivo()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap">
+      <button type="button" onclick="copiarReporteWhatsAppActivo()" class="trc-solid-btn bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap">
         <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
         <span>Copiar WA</span>
       </button>
@@ -935,12 +1271,13 @@
     </div>
   </div>
 
-  <!-- TOAST NO BLOQUEANTE PARA EL OPERARIO (ARRIBA EN MÓVIL PARA NO TAPAR INPUTS) -->
-  <div id="toastSimulador" class="hidden fixed top-3 sm:top-auto sm:bottom-5 right-3 sm:right-5 z-[100] max-w-sm bg-slate-900/95 border border-emerald-500/50 text-emerald-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all"></div>
+  <!-- TOAST NO BLOQUEANTE PARA EL OPERARIO (ARRIBA DERECHA EN MÓVIL Y DESKTOP) -->
+  <div id="toastSimulador" data-toast-tipo="ok" class="hidden fixed top-3 sm:top-4 right-3 sm:right-4 z-[100] max-w-sm bg-slate-900/95 border border-emerald-500/50 text-emerald-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all"></div>
 
   <!-- LÓGICA JAVASCRIPT ROBUSTA -->
   <script>
     const STORAGE_KEY_CONJUNTO = 'TRC_CONJUNTO_BITACORA_V1';
+    const STORAGE_KEY_TEMA = 'TRC_TEMA_SIMULADOR_V1';
     const RESERVA_LITROS = 20; // Margen de seguridad estricto TRC (20 L)
 
     let capacidadActual = 750;
@@ -948,6 +1285,47 @@
     let patenteSeleccionadaActual = '';
     let bitacoraConjunto = [];
     let toastTimer = null;
+    let temaSimuladorActual = 'dark'; // 'dark' | 'light'
+
+    function aplicarTemaSimulador(tema, persistir = true) {
+      const esLuz = tema === 'light';
+      temaSimuladorActual = esLuz ? 'light' : 'dark';
+      document.documentElement.classList.toggle('theme-light', esLuz);
+      const btnMovil = document.getElementById('btnTemaMovil');
+      const icoDesk = document.getElementById('iconoTemaDesktop');
+      const txtDesk = document.getElementById('textoTemaDesktop');
+      if (btnMovil) {
+        btnMovil.textContent = esLuz ? '🌙' : '☀️';
+        btnMovil.title = esLuz ? 'Cambiar a Modo Noche' : 'Cambiar a Modo Día (alto contraste solar)';
+      }
+      if (icoDesk) icoDesk.textContent = esLuz ? '🌙' : '☀️';
+      if (txtDesk) txtDesk.textContent = esLuz ? 'Noche' : 'Día';
+      if (persistir) {
+        try { localStorage.setItem(STORAGE_KEY_TEMA, temaSimuladorActual); } catch (e) {}
+      }
+    }
+
+    function toggleTemaSimulador() {
+      const nuevo = temaSimuladorActual === 'light' ? 'dark' : 'light';
+      aplicarTemaSimulador(nuevo, true);
+      mostrarToast(
+        nuevo === 'light'
+          ? '☀️ Modo Día activado (alto contraste para cabina / oficina).'
+          : '🌙 Modo Noche activado.',
+        'info'
+      );
+    }
+
+    function cargarTemaSimulador() {
+      try {
+        const guardado = localStorage.getItem(STORAGE_KEY_TEMA);
+        if (guardado === 'light' || guardado === 'dark') {
+          aplicarTemaSimulador(guardado, false);
+          return;
+        }
+      } catch (e) {}
+      aplicarTemaSimulador('dark', false);
+    }
 
     // Elementos DOM activos (única fuente de verdad: Chequeo Conjunto)
     const labelChofer = document.getElementById('labelChofer');
@@ -960,12 +1338,14 @@
     function mostrarToast(mensaje, tipo = 'ok') {
       const el = document.getElementById('toastSimulador');
       if (!el) return;
+      const base = 'fixed top-3 sm:top-4 right-3 sm:right-4 z-[100] max-w-sm bg-slate-900/95 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all border ';
       const estilos = {
-        ok: 'fixed top-3 sm:top-auto sm:bottom-5 right-3 sm:right-5 z-[100] max-w-sm bg-slate-900/95 border border-emerald-500/50 text-emerald-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all',
-        warn: 'fixed top-3 sm:top-auto sm:bottom-5 right-3 sm:right-5 z-[100] max-w-sm bg-slate-900/95 border border-amber-500/60 text-amber-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all',
-        error: 'fixed top-3 sm:top-auto sm:bottom-5 right-3 sm:right-5 z-[100] max-w-sm bg-slate-900/95 border border-rose-500/60 text-rose-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all',
-        info: 'fixed top-3 sm:top-auto sm:bottom-5 right-3 sm:right-5 z-[100] max-w-sm bg-slate-900/95 border border-cyan-500/50 text-cyan-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all'
+        ok: base + 'border-emerald-500/50 text-emerald-200',
+        warn: base + 'border-amber-500/60 text-amber-200',
+        error: base + 'border-rose-500/60 text-rose-200',
+        info: base + 'border-cyan-500/50 text-cyan-200'
       };
+      el.dataset.toastTipo = tipo;
       el.className = estilos[tipo] || estilos.ok;
       el.textContent = mensaje;
       if (toastTimer) clearTimeout(toastTimer);
@@ -1040,16 +1420,17 @@
       const elSug = document.getElementById('mobileStickySugerencia');
       if (!elEst || !elSug) return;
       elEst.textContent = document.getElementById('badgeEstadoConjunto')?.textContent.trim() || 'Chequeo Conjunto';
+      const compactar = (txt) => txt.replace(/\s*LITROS\b/gi, ' L').replace(/\s*\(Ruta\)/gi, ' (R)');
       const dTxt = document.getElementById('valSugConjuntoDiesel')?.textContent.trim() || '--';
       const aTxt = document.getElementById('valSugConjuntoAdblue')?.textContent.trim() || '--';
       const hasD = dTxt !== '--';
       const hasA = aTxt !== '--';
       if (hasD && hasA) {
-        elSug.textContent = '⛽ ' + dTxt + ' · 💧 ' + aTxt;
+        elSug.textContent = '⛽ ' + compactar(dTxt) + ' · 💧 ' + compactar(aTxt);
       } else if (hasD) {
-        elSug.textContent = '⛽ ' + dTxt;
+        elSug.textContent = '⛽ ' + compactar(dTxt);
       } else if (hasA) {
-        elSug.textContent = '💧 ' + aTxt;
+        elSug.textContent = '💧 ' + compactar(aTxt);
       } else {
         elSug.textContent = '--';
       }
@@ -1333,10 +1714,10 @@
       const btnTodoC = document.getElementById("btnModoBitacoraTodoConjunto");
       if (btnTurnoC && btnTodoC) {
         if (nuevoModo === "todo") {
-          btnTodoC.className = "px-2.5 py-1 rounded-lg bg-indigo-500 text-white font-bold transition-all cursor-pointer whitespace-nowrap";
+          btnTodoC.className = "px-2.5 py-1 rounded-lg bg-indigo-500 text-white trc-solid-btn font-bold transition-all cursor-pointer whitespace-nowrap";
           btnTurnoC.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition-all cursor-pointer whitespace-nowrap";
         } else {
-          btnTurnoC.className = "px-2.5 py-1 rounded-lg bg-indigo-500 text-white font-bold transition-all cursor-pointer whitespace-nowrap";
+          btnTurnoC.className = "px-2.5 py-1 rounded-lg bg-indigo-500 text-white trc-solid-btn font-bold transition-all cursor-pointer whitespace-nowrap";
           btnTodoC.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition-all cursor-pointer whitespace-nowrap";
         }
       }
@@ -1355,13 +1736,14 @@
       const btnPlan = document.getElementById('btnModoPlanificador');
       const panelSimple = document.getElementById('panelRutaSimple');
       const panelPlan = document.getElementById('panelPlanificadorRuta');
-      const clsOn = 'px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950 font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap';
-      const clsOnMulti = 'px-2.5 py-1 rounded-md bg-indigo-500 text-white font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap';
-      const clsOff = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium cursor-pointer whitespace-nowrap';
+      const clsOn = 'min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950 trc-solid-dark font-bold transition-all shadow-sm cursor-pointer whitespace-nowrap';
+      const clsOnMulti = 'min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md bg-indigo-500 text-white trc-solid-btn font-bold transition-all shadow-sm flex items-center gap-1 cursor-pointer whitespace-nowrap';
+      const clsOff = 'min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium cursor-pointer whitespace-nowrap';
+      const clsOffMulti = 'min-h-[30px] sm:min-h-0 px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer whitespace-nowrap';
 
       if (btnModoIda) btnModoIda.className = modo === 'ida' ? clsOn : clsOff;
       if (btnModoRetorno) btnModoRetorno.className = modo === 'retorno' ? clsOn : clsOff;
-      if (btnPlan) btnPlan.className = modo === 'multi' ? clsOnMulti : clsOff;
+      if (btnPlan) btnPlan.className = modo === 'multi' ? clsOnMulti : clsOffMulti;
 
       if (modo === 'multi') {
         if (panelSimple) panelSimple.classList.add('hidden');
@@ -2049,21 +2431,31 @@
     }
 
     function actualizarUIModoRealScania() {
-      const btn = document.getElementById('btnToggleModoRealScania');
+      const btnSegNom = document.getElementById('btnSegNominal');
+      const btnSegReal = document.getElementById('btnSegReal88');
+      const btnSegFou = document.getElementById('btnSegFou97');
       const panel = document.getElementById('panelModoRealScania');
       const cardComp = document.getElementById('cardComparativaScania');
       const inp = document.getElementById('inputFactorDispScania');
       const badgeCap = document.getElementById('badgeResumenCapRealScania');
       const cfg = obtenerConfigEstanqueDieselReal();
 
-      if (btn) {
-        if (cfg.activo) {
-          btn.textContent = '⛽ Real Scania: ON (' + cfg.factorPct + '%)';
-          btn.className = 'text-[10px] font-black bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/60 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-sm';
-        } else {
-          btn.textContent = '⛽ Real Scania: OFF';
-          btn.className = 'text-[10px] font-bold bg-slate-800 hover:bg-amber-500/20 text-slate-300 hover:text-amber-200 border border-slate-700 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap';
-        }
+      // Control segmentado de 3 estados: Nominal 100% | Real 88% (o % custom <95) | FOU 97%
+      if (btnSegNom && btnSegReal && btnSegFou) {
+        const esFouActivo = cfg.activo && cfg.factorPct >= 95;
+        const esRealStdActivo = cfg.activo && cfg.factorPct < 95;
+        const clsOff = 'min-h-[30px] sm:min-h-0 text-[11px] font-semibold px-2 py-1 sm:py-0.5 rounded-md text-slate-300 hover:text-white transition-all cursor-pointer whitespace-nowrap';
+        btnSegNom.className = !cfg.activo
+          ? 'min-h-[30px] sm:min-h-0 text-[11px] font-bold px-2 py-1 sm:py-0.5 rounded-md bg-cyan-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap shadow-sm'
+          : clsOff;
+        btnSegReal.textContent = esRealStdActivo ? ('Real ' + cfg.factorPct + '%') : 'Real 88%';
+        btnSegReal.className = esRealStdActivo
+          ? 'min-h-[30px] sm:min-h-0 text-[11px] font-bold px-2 py-1 sm:py-0.5 rounded-md bg-amber-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap shadow-sm'
+          : clsOff;
+        btnSegFou.textContent = esFouActivo ? ('FOU ' + cfg.factorPct + '%') : 'FOU 97%';
+        btnSegFou.className = esFouActivo
+          ? 'min-h-[30px] sm:min-h-0 text-[11px] font-bold px-2 py-1 sm:py-0.5 rounded-md bg-indigo-500 text-white trc-solid-btn transition-all cursor-pointer whitespace-nowrap shadow-sm'
+          : clsOff;
       }
       if (panel) panel.classList.toggle('hidden', !cfg.activo);
       if (cardComp) cardComp.classList.toggle('hidden', !cfg.activo);
@@ -2088,30 +2480,27 @@
         const on = Math.abs(cfg.factorPct - val) < 0.05;
         if (on) {
           b.className = esFou
-            ? 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500 text-white font-black border border-indigo-400 cursor-pointer whitespace-nowrap'
-            : 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 font-black border border-amber-400 cursor-pointer whitespace-nowrap';
+            ? 'min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-indigo-500 text-white trc-solid-btn font-black border border-indigo-400 cursor-pointer whitespace-nowrap'
+            : 'min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-amber-500 text-slate-950 trc-solid-dark font-black border border-amber-400 cursor-pointer whitespace-nowrap';
         } else {
           b.className = esFou
-            ? 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 cursor-pointer whitespace-nowrap'
-            : 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap';
+            ? 'min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-slate-900 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 cursor-pointer whitespace-nowrap'
+            : 'min-h-[32px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:py-0.5 rounded-md bg-slate-900 hover:bg-amber-500/25 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap';
         }
       });
 
-      // Sincronizar badges de reserva en Header y Banner para evitar contradicción visual
+      // Sincronizar badge dinámico de reserva en Header
       const hdrBadge = document.getElementById('headerReservaBadge');
       const hdrDot = document.getElementById('headerReservaDot');
       const hdrTxt = document.getElementById('headerReservaTexto');
-      const banRes = document.getElementById('bannerReservaConjunto');
       if (cfg.activo) {
         if (hdrBadge) hdrBadge.className = 'flex items-center gap-2 text-[11px] bg-amber-950/50 border border-amber-500/45 px-3 py-1.5 rounded-xl shadow-sm whitespace-nowrap';
         if (hdrDot) hdrDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
         if (hdrTxt) hdrTxt.innerHTML = 'Real <strong class="text-amber-300 font-mono">' + cfg.factorPct + '%</strong> (s/res. extra) · <strong class="text-sky-400 font-mono">10 L SCR</strong>';
-        if (banRes) banRes.innerHTML = 'Estanque Real <strong class="text-amber-300 font-mono">' + cfg.factorPct + '%</strong> (sin res. extra) · <strong class="text-sky-300 font-mono">10 L SCR</strong>';
       } else {
         if (hdrBadge) hdrBadge.className = 'flex items-center gap-2 text-[11px] bg-slate-900/90 border border-indigo-500/40 px-3 py-1.5 rounded-xl shadow-sm whitespace-nowrap';
         if (hdrDot) hdrDot.className = 'w-2 h-2 rounded-full bg-indigo-400 animate-pulse shrink-0';
         if (hdrTxt) hdrTxt.innerHTML = 'Reservas: <strong class="text-amber-400 font-mono">20 L</strong> · <strong class="text-sky-400 font-mono">10 L SCR</strong>';
-        if (banRes) banRes.innerHTML = 'Reservas <strong class="text-amber-300 font-mono">20 L</strong> · <strong class="text-sky-300 font-mono">10 L SCR</strong>';
       }
 
       // Sugerencia discreta 1-clic según FOU de la unidad (sin sobrescribir el % fijado manualmente)
@@ -2123,13 +2512,13 @@
         if (cfg.activo && uAct && /SCANIA/i.test(uAct.marca || '')) {
           const esFou = esUnidadScaniaSuperFou(uAct);
           if (esFou && cfg.factorPct < 95) {
-            sugFou.className = 'flex flex-wrap items-center justify-between gap-2 bg-indigo-950/50 border border-indigo-400/40 rounded-lg px-2.5 py-1.5 text-[10px] text-indigo-200';
+            sugFou.className = 'flex flex-wrap items-center justify-between gap-2 bg-indigo-950/50 border border-indigo-400/40 rounded-lg px-2.5 py-1.5 text-[11px] text-indigo-200';
             sugFou.innerHTML = '<span>⚡ <strong>' + uAct.patente + '</strong> es <strong>Scania SUPER con FOU</strong> (sugerido 97%, tu % manual sigue en ' + cfg.factorPct + '%).</span>' +
-              '<button type="button" onclick="setFactorDispScania(97)" class="bg-indigo-500 hover:bg-indigo-400 text-white font-bold px-2 py-0.5 rounded cursor-pointer whitespace-nowrap">Aplicar 97% FOU</button>';
+              '<button type="button" onclick="setFactorDispScania(97)" class="bg-indigo-500 hover:bg-indigo-400 text-white trc-solid-btn font-bold px-2.5 py-1 sm:py-0.5 rounded-md cursor-pointer whitespace-nowrap">Aplicar 97% FOU</button>';
           } else if (!esFou && cfg.factorPct >= 95) {
-            sugFou.className = 'flex flex-wrap items-center justify-between gap-2 bg-amber-950/50 border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-[10px] text-amber-200';
+            sugFou.className = 'flex flex-wrap items-center justify-between gap-2 bg-amber-950/50 border border-amber-400/40 rounded-lg px-2.5 py-1.5 text-[11px] text-amber-200';
             sugFou.innerHTML = '<span>⛽ <strong>' + uAct.patente + '</strong> es <strong>Scania sin FOU</strong> (sugerido 88%, tu % manual sigue en ' + cfg.factorPct + '%).</span>' +
-              '<button type="button" onclick="setFactorDispScania(88)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded cursor-pointer whitespace-nowrap">Aplicar 88%</button>';
+              '<button type="button" onclick="setFactorDispScania(88)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 trc-solid-dark font-bold px-2.5 py-1 sm:py-0.5 rounded-md cursor-pointer whitespace-nowrap">Aplicar 88%</button>';
           } else {
             sugFou.classList.add('hidden');
           }
@@ -2137,6 +2526,37 @@
           sugFou.classList.add('hidden');
         }
       }
+    }
+
+    function setModoEstanqueRapido(modo) {
+      if (modo === 'nominal') {
+        modoRealScaniaActivo = false;
+        guardarConfigModoRealScania();
+        actualizarUIModoRealScania();
+        recalcularConjunto();
+        mostrarToast('⚙️ Modo Nominal 100% activo (reserva intocable 20 L).', 'info');
+        return;
+      }
+      if (modo === 'fou97') {
+        modoRealScaniaActivo = true;
+        factorDispScaniaPct = 97;
+        guardarConfigModoRealScania();
+        actualizarUIModoRealScania();
+        recalcularConjunto();
+        const cfg = obtenerConfigEstanqueDieselReal();
+        mostrarToast('⚡ Modo Real Scania SUPER FOU 97% activo (' + Math.round(cfg.capEfectiva) + ' L útiles).', 'info');
+        return;
+      }
+      // 'real88': si el usuario tenía >=95% (FOU), vuelve a 88%; si ya tenía un valor 87-89% lo conserva
+      modoRealScaniaActivo = true;
+      if (factorDispScaniaPct >= 95 || factorDispScaniaPct < 75) {
+        factorDispScaniaPct = 88;
+      }
+      guardarConfigModoRealScania();
+      actualizarUIModoRealScania();
+      recalcularConjunto();
+      const cfg = obtenerConfigEstanqueDieselReal();
+      mostrarToast('⛽ Modo Real Scania ' + cfg.factorPct + '% activo (' + Math.round(cfg.capEfectiva) + ' L útiles, sin 20 L extra).', 'info');
     }
 
     function toggleModoRealScania(forzarEstado) {
@@ -2566,6 +2986,24 @@
         : ('-- / ' + Math.round(capD) + ' L');
       document.getElementById('gaugeConjuntoAdblueText').textContent = a ? (a.litrosActuales.toFixed(1) + ' / ' + capA + ' L') : ('-- / ' + capA + ' L');
 
+      const gLegIzq = document.getElementById('gaugeDieselLeyendaIzq');
+      const gLegCen = document.getElementById('gaugeDieselLeyendaCentro');
+      const gLegDer = document.getElementById('gaugeDieselLeyendaDer');
+      const gLegAdb = document.getElementById('gaugeAdblueLeyendaDer');
+      if (gLegIzq) gLegIzq.textContent = '0 L';
+      if (gLegCen && gLegDer) {
+        if (cfgReal.activo) {
+          gLegCen.textContent = Math.round(capD) + ' L útil (' + cfgReal.factorPct + '%)';
+          gLegCen.className = 'text-amber-300 font-semibold';
+          gLegDer.textContent = 'Fondo/exp. ' + Math.round(cfgReal.volumenMuerto) + ' L · ' + Math.round(capNomD) + ' L';
+        } else {
+          gLegCen.textContent = '▲ Reserva 20 L';
+          gLegCen.className = 'text-rose-400';
+          gLegDer.textContent = Math.round(capNomD) + ' L (Nominal)';
+        }
+      }
+      if (gLegAdb) gLegAdb.textContent = Math.round(capA) + ' L SCR';
+
       const marcaResD = document.getElementById('marcaReservaConjuntoDiesel');
       const marcaMuertoD = document.getElementById('marcaZonaMuertaScania');
       if (marcaResD) {
@@ -2689,7 +3127,8 @@
       if (!d && !a) {
         if (lblD) lblD.textContent = '⛽ Diésel';
         if (lblA) lblA.textContent = '💧 AdBlue SCR';
-        card.className = 'border border-indigo-500/30 bg-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
+        card.dataset.estado = 'neutro';
+        card.className = 'trc-card border border-slate-800 bg-[#0f172a] rounded-2xl p-4 shadow-2xl space-y-3';
         badge.className = 'bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap';
         badge.innerHTML = '<span>⌨️</span> Esperando % de Tablero';
         tit.textContent = 'Ingresa % Diésel y/o % AdBlue';
@@ -2714,7 +3153,8 @@
       if (!kmBase || kmBase <= 0) {
         if (lblD) lblD.textContent = '⛽ Autonomía Útil Diésel';
         if (lblA) lblA.textContent = '💧 Autonomía Segura SCR';
-        card.className = 'border border-indigo-500/40 bg-gradient-to-br from-[#0e1738] to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
+        card.dataset.estado = 'libre';
+        card.className = 'trc-card border border-indigo-500/40 bg-gradient-to-br from-[#0e1738] to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
         badge.className = 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/35 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap';
         badge.innerHTML = '<span>ℹ️</span> ' + (d && a ? 'Autonomía Dual Libre' : (d ? 'Autonomía Diésel Libre' : 'Autonomía AdBlue Libre'));
         tit.textContent = d && a
@@ -2806,19 +3246,22 @@
         const pMap = { VERDE: 0, AMARILLO: 1, ROJO: 2 };
         const p = pMap[activo.status] || 0;
         if (p === 0) {
-          card.className = 'border border-emerald-500/50 bg-gradient-to-br from-emerald-950/60 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
+          card.dataset.estado = 'verde';
+          card.className = 'trc-card border border-emerald-500/50 bg-gradient-to-br from-emerald-950/60 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
           badge.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap';
           badge.innerHTML = '<span>✅</span> Retorno Seguro (' + nombreActivo + ')';
           tit.textContent = 'Sin Carga Requerida — ' + nombreActivo + ' OK';
           desc.textContent = 'Para ' + kmBase.toLocaleString('es-CL') + ' km el camión llega con ' + activo.litrosLlegada.toFixed(1) + ' L de ' + nombreActivo + ' (sobre la reserva de ' + resMin + ').';
         } else if (p === 1) {
-          card.className = 'border border-amber-500/50 bg-gradient-to-br from-amber-950/60 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
+          card.dataset.estado = 'amarillo';
+          card.className = 'trc-card border border-amber-500/50 bg-gradient-to-br from-amber-950/60 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
           badge.className = 'bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap';
           badge.innerHTML = '<span>⚠️</span> Alerta Preventiva (' + nombreActivo + ')';
           tit.textContent = nombreActivo + ' Ingresa en Zona de Reserva';
           desc.textContent = 'Llegaría con ' + activo.litrosLlegada.toFixed(1) + ' L (< ' + resMin + '). Se recomienda carga preventiva de ' + activo.litrosAutorizar + ' L de ' + nombreActivo + '.';
         } else {
-          card.className = 'border border-rose-500/60 bg-gradient-to-br from-rose-950/70 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
+          card.dataset.estado = 'rojo';
+          card.className = 'trc-card border border-rose-500/60 bg-gradient-to-br from-rose-950/70 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
           badge.className = 'bg-rose-500/25 text-rose-300 border border-rose-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 alerta-peligro whitespace-nowrap';
           badge.innerHTML = '<span>🚨</span> Carga Obligatoria (' + nombreActivo + ')';
           const kmAntes = d ? d.kmFaltan : a.kmFaltanAgotar;
@@ -2838,13 +3281,15 @@
       const prioridad = { VERDE: 0, AMARILLO: 1, ROJO: 2 };
       const peor = Math.max(prioridad[d.status] || 0, prioridad[a.status] || 0);
       if (peor === 0) {
-        card.className = 'border border-emerald-500/50 bg-gradient-to-br from-emerald-950/60 to-slate-900/90 rounded-2xl p-4 shadow-2xl space-y-3';
+        card.dataset.estado = 'verde';
+        card.className = 'trc-card border border-emerald-500/50 bg-gradient-to-br from-emerald-950/60 to-slate-900/90 rounded-2xl p-4 shadow-2xl space-y-3';
         badge.className = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap';
         badge.innerHTML = '<span>✅</span> Retorno Seguro (Ambos Estanques)';
         tit.textContent = 'Sin Carga Requerida — Diésel y AdBlue OK';
         desc.textContent = 'Para ' + kmBase.toLocaleString('es-CL') + ' km el camión llega sobre reserva en ambos estanques (' + d.litrosLlegada.toFixed(1) + ' L Diésel y ' + a.litrosLlegada.toFixed(1) + ' L AdBlue).';
       } else if (peor === 1) {
-        card.className = 'border border-amber-500/50 bg-gradient-to-br from-amber-950/60 to-slate-900/90 rounded-2xl p-4 shadow-2xl space-y-3';
+        card.dataset.estado = 'amarillo';
+        card.className = 'trc-card border border-amber-500/50 bg-gradient-to-br from-amber-950/60 to-slate-900/90 rounded-2xl p-4 shadow-2xl space-y-3';
         badge.className = 'bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap';
         badge.innerHTML = '<span>⚠️</span> Alerta Preventiva de Reserva';
         if (d.status === 'VERDE' && a.status !== 'VERDE') {
@@ -2858,7 +3303,8 @@
           desc.textContent = 'Carga preventiva sugerida: ' + d.litrosAutorizar + ' L Diésel y ' + a.litrosAutorizar + ' L AdBlue.';
         }
       } else {
-        card.className = 'border border-rose-500/60 bg-gradient-to-br from-rose-950/70 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
+        card.dataset.estado = 'rojo';
+        card.className = 'trc-card border border-rose-500/60 bg-gradient-to-br from-rose-950/70 to-slate-900/95 rounded-2xl p-4 shadow-2xl space-y-3';
         badge.className = 'bg-rose-500/25 text-rose-300 border border-rose-500/40 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 alerta-peligro whitespace-nowrap';
         badge.innerHTML = '<span>🚨</span> Carga Obligatoria en Ruta';
         const excesos = [];
@@ -3140,7 +3586,7 @@
           txt.textContent = '✅ ¡Guardado en Supabase y Bitácora!';
           btn.className = 'w-full py-2 px-4 bg-indigo-600/20 border border-indigo-400 text-indigo-300 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap';
           setTimeout(() => {
-            txt.textContent = '📋 Guardar en Bitácora del Turno';
+            txt.textContent = 'Guardar en Bitácora del Turno';
             btn.className = 'w-full py-2 px-4 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap';
           }, 1800);
         }
@@ -4186,6 +4632,7 @@ lineaD + lineaA +
       const dstEl = document.getElementById('imgIconoRutaModal');
       if (srcEl && dstEl) dstEl.src = srcEl.src;
     })();
+    cargarTemaSimulador();
     cargarConfigModoRealScania();
     inicializarPlanificadorRuta();
     actualizarResumenCalibracion();
