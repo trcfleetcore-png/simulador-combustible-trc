@@ -1798,22 +1798,8 @@
       'VYSP-81', 'VYSP-82', 'VYSP-83', 'VYSP-84', 'VYSP-85', 'VYSP-86', 'VYSP-92'
     ]);
 
-    // 36 unidades con tercer estanque auxiliar "Mochila" (+600 L por llave de paso, no medido en % tablero)
-    const PATENTES_CON_MOCHILA_600L = new Set([
-      // 27 Scania R500A / S500A con mochila confirmada (Matriz Cerrillos + OTs taller)
-      'VHTC-77',
-      'LDSY-83', 'LDSY-96', 'LDSY-97',
-      'RFJR-30', 'RKLF-72', 'RKLF-73',
-      'RLLR-34', 'RLLR-36', 'RLLR-70', 'RLLR-72',
-      'SGPX-32', 'SGPX-33', 'SGPX-34', 'SGPX-35', 'SGPX-39',
-      'SHCV-17', 'SHCV-18', 'SHCV-19',
-      'SLYC-27', 'SLYC-30', 'SLYC-31',
-      'TBSV-43', 'TBSV-44',
-      'TBSW-14', 'TBSW-34', 'TBSW-37',
-      // 9 tractos no-R500 con mochila activa confirmada
-      'LJKX-63', 'LJKX-65', 'LJKV-67', 'LJJC-34',
-      'JHBF-38', 'JHBF-41', 'KGXR-79', 'KGXR-87', 'HSHF-10'
-    ]);
+    // Registro de mochilas (+600 L) limpio temporalmente hasta confirmar en terreno qué unidades la mantienen instalada
+    const PATENTES_CON_MOCHILA_600L = new Set([]);
 
     function esUnidadScaniaSuperFou(u) {
       return Boolean(u && u.patente && PATENTES_SCANIA_SUPER_FOU.has(u.patente));
