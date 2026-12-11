@@ -715,6 +715,7 @@
                     <option value="850" data-iv="1700">Valdivia — 850 km (Retorno) / 1.700 km (I/V)</option>
                     <option value="930" data-iv="1860">Osorno — 930 km (Retorno) / 1.860 km (I/V)</option>
                     <option value="955" data-iv="1910">Cancura (Osorno) — 955 km (Retorno) / 1.910 km (I/V)</option>
+                    <option value="1005" data-iv="2010">Llanquihue — 1.005 km (Retorno) / 2.010 km (I/V)</option>
                     <option value="1030" data-iv="2060">Puerto Montt — 1.030 km (Retorno) / 2.060 km (I/V)</option>
                     <option value="1200" data-iv="2400">Castro (Chiloé) — 1.200 km (Retorno) / 2.400 km (I/V)</option>
                   </optgroup>
@@ -1199,6 +1200,7 @@
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Valdivia</td><td class="py-2 px-3 text-right font-mono font-bold text-white">850</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.700</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(850)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Osorno</td><td class="py-2 px-3 text-right font-mono font-bold text-white">930</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.860</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(930)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Cancura (Osorno)</td><td class="py-2 px-3 text-right font-mono font-bold text-white">955</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.910</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(955)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
+            <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Llanquihue</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.005</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.010</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1005)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3 font-semibold text-white">Puerto Montt</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.030</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.060</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1030)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Castro (Chiloé)</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.200</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.400</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1200)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
 
@@ -3813,6 +3815,7 @@ lineaD + lineaA +
       { id: 'valdivia', nombre: 'Valdivia', corto: 'Valdivia', zona: 'ZONA SUR', eje: 820, distRamal: 30 },
       { id: 'osorno', nombre: 'Osorno', corto: 'Osorno', zona: 'ZONA SUR', eje: 930, distRamal: 0 },
       { id: 'cancura', nombre: 'Cancura (Osorno)', corto: 'Cancura', zona: 'ZONA SUR', eje: 930, distRamal: 25 },
+      { id: 'llanquihue', nombre: 'Llanquihue', corto: 'Llanquihue', zona: 'ZONA SUR', eje: 1005, distRamal: 0 },
       { id: 'puerto_montt', nombre: 'Puerto Montt', corto: 'Pto. Montt', zona: 'ZONA SUR', eje: 1030, distRamal: 0 },
       { id: 'castro', nombre: 'Castro (Chiloé)', corto: 'Castro', zona: 'ZONA SUR', eje: 1200, distRamal: 0 },
       // Zona Norte
@@ -3866,6 +3869,10 @@ lineaD + lineaA +
       'concepcion|cancura': 555,
       'puerto_montt|cancura': 100,
       'castro|cancura': 270,
+      'osorno|llanquihue': 85,
+      'cancura|llanquihue': 105,
+      'valdivia|llanquihue': 190,
+      'concepcion|llanquihue': 610,
       'antofagasta|mejillones': 65,
       'antofagasta|calama': 215,
       'mejillones|calama': 225,
