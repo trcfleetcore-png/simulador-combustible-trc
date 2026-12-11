@@ -725,6 +725,7 @@
                     <option value="660" data-iv="1320">Vallenar — 660 km (Retorno) / 1.320 km (I/V)</option>
                     <option value="805" data-iv="1610">Copiapó — 805 km (Retorno) / 1.610 km (I/V)</option>
                     <option value="970" data-iv="1940">Chañaral — 970 km (Retorno) / 1.940 km (I/V)</option>
+                    <option value="1345" data-iv="2690">La Negra (Antofagasta) — 1.345 km (Retorno) / 2.690 km (I/V)</option>
                     <option value="1365" data-iv="2730">Antofagasta — 1.365 km (Retorno) / 2.730 km (I/V)</option>
                     <option value="1430" data-iv="2860">Mejillones — 1.430 km (Retorno) / 2.860 km (I/V)</option>
                     <option value="1530" data-iv="3060">Calama — 1.530 km (Retorno) / 3.060 km (I/V)</option>
@@ -1210,6 +1211,7 @@
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Vallenar</td><td class="py-2 px-3 text-right font-mono font-bold text-white">660</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.320</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(660)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Copiapó</td><td class="py-2 px-3 text-right font-mono font-bold text-white">805</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.610</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(805)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Chañaral</td><td class="py-2 px-3 text-right font-mono font-bold text-white">970</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.940</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(970)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
+            <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">La Negra (Antofagasta)</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.345</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.690</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1345)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3 font-semibold text-white">Antofagasta</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.365</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.730</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1365)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Mejillones</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.430</td><td class="py-2 px-3 text-right font-mono text-cyan-400">2.860</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1430)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Calama</td><td class="py-2 px-3 text-right font-mono font-bold text-white">1.530</td><td class="py-2 px-3 text-right font-mono text-cyan-400">3.060</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(1530)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
@@ -3823,6 +3825,7 @@ lineaD + lineaA +
       { id: 'vallenar', nombre: 'Vallenar', corto: 'Vallenar', zona: 'ZONA NORTE', eje: -660, distRamal: 0 },
       { id: 'copiapo', nombre: 'Copiapó', corto: 'Copiapó', zona: 'ZONA NORTE', eje: -805, distRamal: 0 },
       { id: 'chanaral', nombre: 'Chañaral', corto: 'Chañaral', zona: 'ZONA NORTE', eje: -970, distRamal: 0 },
+      { id: 'la_negra', nombre: 'La Negra (Antofagasta)', corto: 'La Negra', zona: 'ZONA NORTE', eje: -1345, distRamal: 0 },
       { id: 'antofagasta', nombre: 'Antofagasta', corto: 'Antofagasta', zona: 'ZONA NORTE', eje: -1365, distRamal: 0 },
       { id: 'mejillones', nombre: 'Mejillones', corto: 'Mejillones', zona: 'ZONA NORTE', eje: -1400, distRamal: 30 },
       { id: 'calama', nombre: 'Calama', corto: 'Calama', zona: 'ZONA NORTE', eje: -1380, distRamal: 150 },
@@ -3875,6 +3878,7 @@ lineaD + lineaA +
       'concepcion|llanquihue': 610,
       'antofagasta|mejillones': 65,
       'antofagasta|calama': 215,
+      'la_negra|calama': 220,
       'mejillones|calama': 225,
       'calama|iquique': 390,
       'calama|arica': 600
