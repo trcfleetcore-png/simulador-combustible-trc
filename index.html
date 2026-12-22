@@ -187,6 +187,30 @@
       background-color: #ffffff !important;
       border-color: #cbd5e1 !important;
     }
+    html.theme-light #cajaAutRealConjunto {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #cajaAutRealConjunto input {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light #feedbackAutReal.bg-emerald-950\/45 {
+      background-color: #ecfdf5 !important;
+      border-color: #34d399 !important;
+      color: #065f46 !important;
+    }
+    html.theme-light #feedbackAutReal.bg-amber-950\/45 {
+      background-color: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    html.theme-light #feedbackAutReal.bg-sky-950\/45 {
+      background-color: #f0f9ff !important;
+      border-color: #38bdf8 !important;
+      color: #075985 !important;
+    }
     html.theme-light #alertaTramoCriticoRuta {
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
@@ -1038,7 +1062,7 @@
               <span id="badgeEstadoConjunto" class="text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                 <span>●</span> Evaluando Flota...
               </span>
-              <span id="subtituloConjuntoEstado" class="text-[11px] font-mono text-indigo-300/80 whitespace-nowrap shrink-0">TRC-CONJUNTO · 2 EN 1</span>
+              <span id="subtituloConjuntoEstado" class="hidden sm:inline text-[11px] font-mono text-indigo-300/80 whitespace-nowrap shrink-0">TRC-CONJUNTO · 2 EN 1</span>
             </div>
 
             <h2 id="tituloResultadoConjunto" class="text-base sm:text-lg font-extrabold text-white leading-snug">Chequeo Conjunto Diésel + AdBlue</h2>
@@ -1062,6 +1086,35 @@
                 <div id="valSugConjuntoAdblue" class="text-xl sm:text-2xl font-black font-mono tracking-tight text-white">--</div>
                 <span id="detSugConjuntoAdblue" class="text-[11px] text-slate-300 block font-mono">--</span>
               </div>
+            </div>
+
+            <!-- CUADRO OPCIONAL: AUTORIZACIÓN REAL A HABILITAR (COPEC / TCT / BIDÓN) -->
+            <div id="cajaAutRealConjunto" class="hidden bg-black/35 border border-emerald-500/30 rounded-xl p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5 whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Autorización Real (Opcional)
+                </span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" id="btnCopiarSugeridoAutReal" onclick="copiarSugeridoAAutReal()" title="Copiar litros sugeridos por el simulador para editarlos" class="min-h-[26px] sm:min-h-0 text-[11px] font-semibold bg-slate-800 hover:bg-emerald-500/25 text-emerald-300 border border-slate-700 hover:border-emerald-500/40 px-2 py-0.5 rounded-md transition-colors cursor-pointer whitespace-nowrap">= Sugerido</button>
+                  <button type="button" onclick="limpiarAutReal()" title="Limpiar autorización real" class="min-h-[26px] sm:min-h-0 text-[11px] font-mono bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-700 px-1.5 py-0.5 rounded-md transition-colors cursor-pointer">✕</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
+                <div class="sm:col-span-3">
+                  <label for="inputAutRealDiesel" class="block text-[11px] text-cyan-300/90 font-medium mb-0.5 whitespace-nowrap">⛽ Diésel (L)</label>
+                  <input type="number" min="0" step="1" id="inputAutRealDiesel" placeholder="Ej: 450" oninput="actualizarCajaAutReal()" onchange="actualizarCajaAutReal()" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-lg px-2 py-1 text-xs font-mono font-bold text-white placeholder:text-slate-500 focus:outline-none">
+                </div>
+                <div class="sm:col-span-3">
+                  <label for="inputAutRealAdblue" class="block text-[11px] text-sky-300/90 font-medium mb-0.5 whitespace-nowrap">💧 AdBlue (L)</label>
+                  <input type="number" min="0" step="1" id="inputAutRealAdblue" placeholder="Ej: 20" oninput="actualizarCajaAutReal()" onchange="actualizarCajaAutReal()" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-lg px-2 py-1 text-xs font-mono font-bold text-white placeholder:text-slate-500 focus:outline-none">
+                </div>
+                <div class="col-span-2 sm:col-span-6">
+                  <label for="inputAutRealObs" class="block text-[11px] text-slate-400 font-medium mb-0.5 whitespace-nowrap">Estación / Nota (opcional)</label>
+                  <input type="text" id="inputAutRealObs" placeholder="Ej: Copec Talca · TCT" oninput="actualizarCajaAutReal()" onchange="actualizarCajaAutReal()" class="w-full bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-lg px-2 py-1 text-xs text-white placeholder:text-slate-500 focus:outline-none">
+                </div>
+              </div>
+              <div id="feedbackAutReal" class="hidden rounded-lg px-2.5 py-1.5 text-[11px] border leading-snug"></div>
             </div>
 
             <p id="descripcionResultadoConjunto" class="text-xs text-slate-300 leading-relaxed"></p>
@@ -1582,6 +1635,9 @@
       if (typeof limpiarCamposOdometro === 'function') {
         limpiarCamposOdometro(false);
       }
+      if (typeof limpiarAutReal === 'function') {
+        limpiarAutReal(false);
+      }
       recalcularConjunto();
       mostrarToast('🔄 Formulario limpio. Listo para nuevo chequeo.', 'info');
     }
@@ -1841,6 +1897,9 @@
         sugAdblue: ex.sugAdblue || "--",
         rutaMultiTramo: ex.rutaMultiTramo || null,
         odometro: ex.odometro || null,
+        autRealDiesel: (ex.autRealDiesel !== undefined && ex.autRealDiesel !== null) ? Number(ex.autRealDiesel) : null,
+        autRealAdblue: (ex.autRealAdblue !== undefined && ex.autRealAdblue !== null) ? Number(ex.autRealAdblue) : null,
+        autObs: ex.autObs || '',
         modoRealScania: Boolean(ex.modoRealScania),
         factorDispScania: ex.factorDispScania !== undefined ? Number(ex.factorDispScania) : 88,
         origen: mapped.origenAccion || "BITACORA",
@@ -2116,6 +2175,7 @@
         if (selectDestino) selectDestino.value = "";
         if (labelDistanciaRef) labelDistanciaRef.textContent = "Personalizado";
         if (typeof limpiarCamposOdometro === 'function') limpiarCamposOdometro(false);
+        if (typeof limpiarAutReal === 'function') limpiarAutReal(false);
       }
 
       inputBuscarUnidad.value = formatearTextoUnidad(unidad);
@@ -3302,12 +3362,15 @@
       const sinDatosConjunto = !d && !a;
       const guiaInicialEl = document.getElementById('guiaPasosInicial');
       const cajasAutEl = document.getElementById('cajasAutorizacionConjunto');
+      const cajaAutRealEl = document.getElementById('cajaAutRealConjunto');
       const btnWaConj = document.getElementById('btnCopiarWaConjunto');
       const btnBitConj = document.getElementById('btnGuardarBitacoraConjunto');
       if (guiaInicialEl) guiaInicialEl.classList.toggle('hidden', !sinDatosConjunto);
       if (cajasAutEl) cajasAutEl.classList.toggle('hidden', sinDatosConjunto);
+      if (cajaAutRealEl) cajaAutRealEl.classList.toggle('hidden', sinDatosConjunto);
       if (btnWaConj) btnWaConj.classList.toggle('opacity-55', sinDatosConjunto);
       if (btnBitConj) btnBitConj.classList.toggle('opacity-55', sinDatosConjunto);
+      if (typeof actualizarCajaAutReal === 'function') actualizarCajaAutReal();
 
       const lblD = document.getElementById('lblSugConjuntoDiesel');
       const lblA = document.getElementById('lblSugConjuntoAdblue');
@@ -3567,6 +3630,9 @@
       const d = pctD !== null ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctD, kmBase, reserva: cfgReal.reservaEfectiva }) : null;
       const dNom = pctD !== null ? evaluarDieselCore({ cap: capNomD, rend: rendD, pct: pctD, kmBase, reserva: RESERVA_LITROS }) : null;
       const a = pctA !== null ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase }) : null;
+      const autReal = typeof leerAutRealInputs === 'function' ? leerAutRealInputs() : { diesel: null, adblue: null, obs: '' };
+      const tieneAutRealD = d && autReal.diesel !== null;
+      const tieneAutRealA = a && autReal.adblue !== null;
 
       guardarEnBitacoraConjunto('WHATSAPP', true);
 
@@ -3582,22 +3648,54 @@
         const lineaRealWa = cfgReal.activo
           ? ('\n➜ Tope físico carga hoy: *' + d.espacioDisponible + ' L* (Nominal 100%: ' + Math.round(dNom.autonomiaSeguraKm).toLocaleString('es-CL') + ' km · ' + dNom.sugerenciaTxt + ')')
           : '';
+        let lineaAutD = '➜ *' + (d.status === 'LIBRE' ? 'Autonomía Útil Diésel' : 'Sugerido simulador') + ':* *' + d.sugerenciaTxt + '*' + (d.excedeCapacidad ? ' (⚠️ Tope estanque: requiere +1 parada)' : '');
+        if (tieneAutRealD) {
+          const sugBaseD = d.excedeCapacidad ? d.litrosFaltantesTotal : d.litrosAutorizar;
+          const difD = Math.round(autReal.diesel - sugBaseD);
+          const difTxtD = difD === 0 ? 'igual al sugerido' : ((difD > 0 ? '+' : '') + difD + ' L vs sugerido');
+          const saldoConAutD = (d.litrosActuales + autReal.diesel) - d.litrosRequeridos;
+          const alertaTopeD = autReal.diesel > d.espacioDisponible ? (' · ⚠️ excede tope hoy ' + d.espacioDisponible + ' L') : '';
+          lineaAutD += '\n➜ ✅ *Autorizado real' + (autReal.obs ? (' (' + autReal.obs + ')') : '') + ':* *' + Math.round(autReal.diesel) + ' L* (' + difTxtD + alertaTopeD + ')';
+          if (kmBase > 0) {
+            lineaAutD += '\n➜ Saldo estimado en base con autorización: *' + saldoConAutD.toFixed(1).replace('.', ',') + ' L*';
+          }
+        }
         bloques.push(
           '⛽ *DIÉSEL:* ' + pctD + '% (' + d.litrosActuales.toFixed(1) + ' / ' + capInfoWa + ' | ' + rendD + ' km/L)\n' +
           '➜ Estado: ' + d.badgeText + '\n' +
-          '➜ *' + (d.status === 'LIBRE' ? 'Autonomía Útil Diésel' : 'Autorizar Diésel') + ':* *' + d.sugerenciaTxt + '*' + (d.excedeCapacidad ? ' (⚠️ Tope estanque: requiere +1 parada)' : '') + lineaRealWa
+          lineaAutD + lineaRealWa
         );
       }
       if (a) {
+        let lineaAutA = '➜ *' + (a.status === 'LIBRE' ? 'Autonomía Segura AdBlue' : 'Sugerido simulador') + ':* *' + a.sugerenciaTxt + '*' + (a.bidonesTxt ? ' (' + a.bidonesTxt + ')' : '') + (a.excedeCapacidad ? ' (⚠️ Tope estanque: requiere +1 parada)' : '');
+        if (tieneAutRealA) {
+          const sugBaseA = a.excedeCapacidad ? a.litrosFaltantesTotal : a.litrosAutorizar;
+          const difA = Math.round(autReal.adblue - sugBaseA);
+          const difTxtA = difA === 0 ? 'igual al sugerido' : ((difA > 0 ? '+' : '') + difA + ' L vs sugerido');
+          const saldoConAutA = (a.litrosActuales + autReal.adblue) - a.litrosRequeridos;
+          lineaAutA += '\n➜ ✅ *Autorizado real:* *' + Math.round(autReal.adblue) + ' L* (' + difTxtA + ')';
+          if (kmBase > 0) {
+            lineaAutA += '\n➜ Saldo estimado AdBlue en base: *' + saldoConAutA.toFixed(1).replace('.', ',') + ' L*';
+          }
+        }
         bloques.push(
           '💧 *ADBLUE (SCR):* ' + pctA + '% (' + a.litrosActuales.toFixed(1) + ' / ' + capA + ' L | Tasa ' + (a.tasaEfectiva * 100).toFixed(2) + '%)\n' +
           '➜ Estado: ' + a.badgeText + '\n' +
-          '➜ *' + (a.status === 'LIBRE' ? 'Autonomía Segura AdBlue' : 'Autorizar AdBlue') + ':* *' + a.sugerenciaTxt + '*' + (a.bidonesTxt ? ' (' + a.bidonesTxt + ')' : '') + (a.excedeCapacidad ? ' (⚠️ Tope estanque: requiere +1 parada)' : '')
+          lineaAutA
         );
       }
-      const resumenWa = d && a
-        ? ('*' + d.sugerenciaTxt + ' Diésel + ' + a.sugerenciaTxt + ' AdBlue*')
-        : (d ? ('*' + d.sugerenciaTxt + ' Diésel*') : ('*' + a.sugerenciaTxt + ' AdBlue*'));
+      const resDTxt = tieneAutRealD
+        ? (Math.round(autReal.diesel) + ' L Diésel [Autorizado · Sug. ' + d.sugerenciaTxt + ']')
+        : (d ? (d.sugerenciaTxt + ' Diésel') : '');
+      const resATxt = tieneAutRealA
+        ? (Math.round(autReal.adblue) + ' L AdBlue [Autorizado · Sug. ' + a.sugerenciaTxt + ']')
+        : (a ? (a.sugerenciaTxt + ' AdBlue') : '');
+      const resumenWa = (d && a)
+        ? ('*' + resDTxt + ' + ' + resATxt + '*')
+        : (d ? ('*' + resDTxt + '*') : ('*' + resATxt + '*'));
+      const lineaObsAutWa = (autReal.obs && (tieneAutRealD || tieneAutRealA))
+        ? ('• *Estación / Nota autorización:* ' + autReal.obs + '\n')
+        : '';
 
       const bloqueRutaMultiWa = (modoTrayecto === 'multi' && typeof generarBloqueWhatsAppRutaMulti === 'function')
         ? generarBloqueWhatsAppRutaMulti()
@@ -3618,6 +3716,7 @@
         '• *Chofer:* ' + u.chofer + '\n' +
         lineaMochilaWa +
         '• *Trayecto / Destino:* ' + destinoTxt + '\n' +
+        lineaObsAutWa +
         (bloqueRutaMultiWa ? ('━━━━━━━━━━━━━━━━━━━━━━━━\n' + bloqueRutaMultiWa + '\n') : '') +
         (bloqueOdometroWa ? ('━━━━━━━━━━━━━━━━━━━━━━━━\n' + bloqueOdometroWa + '\n') : '') +
         '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
@@ -3683,6 +3782,8 @@
         ? exportarEstadoOdometro()
         : null;
 
+      const autReal = typeof leerAutRealInputs === 'function' ? leerAutRealInputs() : { diesel: null, adblue: null, obs: '' };
+
       const registro = {
         id: Date.now(),
         fecha: now.toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: 'numeric' }),
@@ -3709,6 +3810,9 @@
         sugAdblue: a ? a.sugerenciaTxt : '--',
         rutaMultiTramo: rutaMultiSnap,
         odometro: odometroSnap,
+        autRealDiesel: autReal.diesel,
+        autRealAdblue: autReal.adblue,
+        autObs: autReal.obs,
         modoRealScania: cfgReal.activo,
         factorDispScania: cfgReal.factorPct,
         origen,
@@ -3745,6 +3849,9 @@
           sugAdblue: registro.sugAdblue,
           rutaMultiTramo: rutaMultiSnap,
           odometro: odometroSnap,
+          autRealDiesel: autReal.diesel,
+          autRealAdblue: autReal.adblue,
+          autObs: autReal.obs,
           modoRealScania: cfgReal.activo,
           factorDispScania: cfgReal.factorPct,
           capEfectivaD: Math.round(cfgReal.capEfectiva)
@@ -3818,7 +3925,7 @@
           if (filtroEst === 'LIBRE' && !bNorm.includes('LIBRE')) return false;
         }
         if (!q) return true;
-        const blob = normalizarTexto([item.fecha, item.hora, item.patente, item.gen, item.chofer, item.kmBase, item.badgeText, item.sugDiesel, item.sugAdblue].join(' '));
+        const blob = normalizarTexto([item.fecha, item.hora, item.patente, item.gen, item.chofer, item.kmBase, item.badgeText, item.sugDiesel, item.sugAdblue, item.autObs || ''].join(' '));
         return blob.includes(q);
       });
     }
@@ -3851,9 +3958,15 @@
         const aCell = item.pctA !== null && item.pctA !== undefined
           ? (item.pctA + '% <span class="text-[10px] text-slate-400 font-normal">(' + item.litrosA + ')</span>')
           : '<span class="text-slate-500 font-normal">--</span>';
+        const dAutTxt = (item.autRealDiesel !== null && item.autRealDiesel !== undefined)
+          ? (Math.round(item.autRealDiesel) + ' L <span class="text-[10px] text-slate-400 font-normal">(sug. ' + item.sugDiesel + ')</span>')
+          : item.sugDiesel;
+        const aAutTxt = (item.autRealAdblue !== null && item.autRealAdblue !== undefined)
+          ? (Math.round(item.autRealAdblue) + ' L <span class="text-[10px] text-slate-400 font-normal">(sug. ' + item.sugAdblue + ')</span>')
+          : item.sugAdblue;
         const sugCell = (item.sugDiesel !== '--' && item.sugAdblue !== '--')
-          ? ('⛽ ' + item.sugDiesel + ' · 💧 ' + item.sugAdblue)
-          : (item.sugDiesel !== '--' ? ('⛽ ' + item.sugDiesel) : ('💧 ' + item.sugAdblue));
+          ? ('⛽ ' + dAutTxt + ' · 💧 ' + aAutTxt)
+          : (item.sugDiesel !== '--' ? ('⛽ ' + dAutTxt) : ('💧 ' + aAutTxt));
         return '<tr class="hover:bg-slate-800/40 transition-colors">' +
           '<td class="py-2.5 px-2 font-mono text-[11px] text-slate-400 whitespace-nowrap">' + (item.fecha ? item.fecha + ' ' : '') + '<span class="text-indigo-400 font-bold">' + item.hora + '</span>' + origenBadge + '</td>' +
           '<td class="py-2.5 px-2 font-mono font-bold text-white whitespace-nowrap">' + item.patente + ' <span class="text-[10px] text-indigo-300 font-normal">(' + item.gen + ')</span></td>' +
@@ -3877,12 +3990,19 @@
     function copiarWhatsAppDesdeBitacoraConjunto(idx) {
       const item = bitacoraConjunto[idx];
       if (!item) return;
+      const dRealBit = (item.autRealDiesel !== null && item.autRealDiesel !== undefined)
+        ? ('✅ *' + Math.round(item.autRealDiesel) + ' L* (Sug. ' + item.sugDiesel + ')')
+        : ('*' + item.sugDiesel + '*');
+      const aRealBit = (item.autRealAdblue !== null && item.autRealAdblue !== undefined)
+        ? ('✅ *' + Math.round(item.autRealAdblue) + ' L* (Sug. ' + item.sugAdblue + ')')
+        : ('*' + item.sugAdblue + '*');
       const lineaD = item.pctD !== null && item.pctD !== undefined
-        ? ('• *Diésel:* ' + item.pctD + '% (' + item.litrosD + ' / ' + item.capD + ' L) → *' + item.sugDiesel + '*\n')
+        ? ('• *Diésel:* ' + item.pctD + '% (' + item.litrosD + ' / ' + item.capD + ' L) → ' + dRealBit + '\n')
         : '';
       const lineaA = item.pctA !== null && item.pctA !== undefined
-        ? ('• *AdBlue:* ' + item.pctA + '% (' + item.litrosA + ' / ' + item.capA + ' L) → *' + item.sugAdblue + '*\n')
+        ? ('• *AdBlue:* ' + item.pctA + '% (' + item.litrosA + ' / ' + item.capA + ' L) → ' + aRealBit + '\n')
         : '';
+      const lineaObs = item.autObs ? ('• *Estación / Nota:* ' + item.autObs + '\n') : '';
       const texto =
 '🚛💧 *TRC - REGISTRO AUDITORÍA (DIÉSEL + ADBLUE)*\n' +
 '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
@@ -3890,6 +4010,7 @@
 '• *Unidad:* ' + item.patente + ' (' + (item.gen || 'SCR') + ')\n' +
 '• *Chofer:* ' + item.chofer + '\n' +
 '• *Trayecto / Destino:* ' + item.kmBase + '\n' +
+lineaObs +
 lineaD + lineaA +
 '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
 '📊 *ESTADO:* ' + limpiarTextoDiagnostico(item.badgeText) + '\n' +
@@ -3958,6 +4079,9 @@ lineaD + lineaA +
       if (typeof restaurarEstadoOdometro === 'function') {
         restaurarEstadoOdometro(item.odometro || null);
       }
+      if (typeof restaurarAutReal === 'function') {
+        restaurarAutReal({ diesel: item.autRealDiesel, adblue: item.autRealAdblue, obs: item.autObs });
+      }
       recalcularConjunto();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       mostrarToast('📂 Chequeo (' + item.patente + ') cargado en el simulador.', 'info');
@@ -3984,11 +4108,13 @@ lineaD + lineaA +
         mostrarToast('⚠️ No hay registros para exportar.', 'warn');
         return;
       }
-      let csv = '\uFEFFFecha;Hora;Patente;Generacion;Chofer;Diesel %;Diesel L;Est. Diesel;Rend km/L;AdBlue %;AdBlue L;Est. AdBlue;Tasa SCR;Ruta;Estado Global;Autorizar Diesel;Autorizar AdBlue\n';
+      let csv = '\uFEFFFecha;Hora;Patente;Generacion;Chofer;Diesel %;Diesel L;Est. Diesel;Rend km/L;AdBlue %;AdBlue L;Est. AdBlue;Tasa SCR;Ruta;Estado Global;Sug. Diesel;Sug. AdBlue;Autorizado Real Diesel;Autorizado Real AdBlue;Estacion / Nota\n';
       lista.forEach(r => {
         const pD = (r.pctD !== null && r.pctD !== undefined) ? (r.pctD + '%') : '--';
         const pA = (r.pctA !== null && r.pctA !== undefined) ? (r.pctA + '%') : '--';
-        csv += [r.fecha, r.hora, r.patente, r.gen, r.chofer, pD, r.litrosD, r.capD, r.rendD, pA, r.litrosA, r.capA, r.rBase + '%', r.kmBase, limpiarTextoDiagnostico(r.badgeText), r.sugDiesel, r.sugAdblue]
+        const rD = (r.autRealDiesel !== null && r.autRealDiesel !== undefined) ? Math.round(r.autRealDiesel) : '';
+        const rA = (r.autRealAdblue !== null && r.autRealAdblue !== undefined) ? Math.round(r.autRealAdblue) : '';
+        csv += [r.fecha, r.hora, r.patente, r.gen, r.chofer, pD, r.litrosD, r.capD, r.rendD, pA, r.litrosA, r.capA, r.rBase + '%', r.kmBase, limpiarTextoDiagnostico(r.badgeText), r.sugDiesel, r.sugAdblue, rD, rA, r.autObs || '']
           .map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -4863,9 +4989,139 @@ lineaD + lineaA +
         const recTxt = f.recargaDiesel > 0 ? (' [+' + Math.round(f.recargaDiesel) + ' L carga]') : '';
         return (f.idx + 1) + '. ' + f.origenNombre + ' → ' + f.destinoNombre + ': ' + Math.round(f.km) + ' km (' + f.consD.toFixed(1) + ' L Diésel)' + recTxt;
       });
+      const extras = [];
+      if (sim.totalRecargaSimuladaD > 0) {
+        extras.push('• *Total recargas en ruta:* +' + Math.round(sim.totalRecargaSimuladaD) + ' L Diésel');
+      }
+      if (sim.saldoFinalD !== null) {
+        extras.push('• *Saldo final proyectado:* ' + sim.saldoFinalD.toFixed(1).replace('.', ',') + ' L Diésel');
+      }
       return '🗺️ *PLAN DE RUTA (' + sim.filas.length + ' tramos · ' + Math.round(sim.totalKm).toLocaleString('es-CL') + ' km):*\n' +
         lineas.join('\n') + '\n' +
-        '• *Consumo Total Ruta:* ' + sim.totalDiesel.toFixed(1) + ' L Diésel · ' + sim.totalAdblue.toFixed(1) + ' L AdBlue';
+        '• *Consumo Total Ruta:* ' + sim.totalDiesel.toFixed(1) + ' L Diésel · ' + sim.totalAdblue.toFixed(1) + ' L AdBlue' +
+        (extras.length ? ('\n' + extras.join('\n')) : '');
+    }
+
+    // =========================================================================
+    // MÓDULO AUTORIZACIÓN REAL A HABILITAR (OVERRIDE OPCIONAL COPEC / TCT)
+    // =========================================================================
+    function leerAutRealInputs() {
+      const iD = document.getElementById('inputAutRealDiesel');
+      const iA = document.getElementById('inputAutRealAdblue');
+      const iO = document.getElementById('inputAutRealObs');
+      const parseNum = (el) => {
+        if (!el) return null;
+        const raw = String(el.value ?? '').trim().replace(/,/g, '.');
+        if (raw === '') return null;
+        const n = parseFloat(raw);
+        if (isNaN(n) || n < 0) return null;
+        return n;
+      };
+      return {
+        diesel: parseNum(iD),
+        adblue: parseNum(iA),
+        obs: iO ? String(iO.value || '').trim() : ''
+      };
+    }
+
+    function obtenerEvaluacionActualParaAut() {
+      const capNomD = Math.max(50, parseFloat(document.getElementById('inputConjuntoCapDiesel')?.value) || 750);
+      const cfgReal = obtenerConfigEstanqueDieselReal(capNomD);
+      const rendD = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoRendDiesel')?.value) || 3.5);
+      const capA = Math.max(15, parseFloat(document.getElementById('inputConjuntoCapAdblue')?.value) || 70);
+      const rBase = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoRBase')?.value) || 6.0);
+      const fCarga = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoFCarga')?.value) || 1.00);
+      const fNox = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoFNox')?.value) || 1.00);
+      const pctD = leerPctOpcional(document.getElementById('inputConjuntoPctDiesel'));
+      const pctA = leerPctOpcional(document.getElementById('inputConjuntoPctAdblue'));
+      const kmBase = parseFloat(inputKmBase ? inputKmBase.value : '0') || 0;
+      const d = pctD !== null ? evaluarDieselCore({ cap: cfgReal.capEfectiva, rend: rendD, pct: pctD, kmBase, reserva: cfgReal.reservaEfectiva }) : null;
+      const a = pctA !== null ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase }) : null;
+      return { d, a, capNomD, capD: cfgReal.capEfectiva, cfgReal, kmBase };
+    }
+
+    function copiarSugeridoAAutReal() {
+      const { d, a } = obtenerEvaluacionActualParaAut();
+      const iD = document.getElementById('inputAutRealDiesel');
+      const iA = document.getElementById('inputAutRealAdblue');
+      if (d && iD) iD.value = String(d.excedeCapacidad ? d.litrosFaltantesTotal : d.litrosAutorizar);
+      if (a && iA) iA.value = String(a.excedeCapacidad ? a.litrosFaltantesTotal : a.litrosAutorizar);
+      actualizarCajaAutReal();
+      mostrarToast('📋 Litros sugeridos copiados para editar autorización real.', 'info');
+    }
+
+    function limpiarAutReal(refrescar = true) {
+      const iD = document.getElementById('inputAutRealDiesel');
+      const iA = document.getElementById('inputAutRealAdblue');
+      const iO = document.getElementById('inputAutRealObs');
+      if (iD) iD.value = '';
+      if (iA) iA.value = '';
+      if (iO) iO.value = '';
+      if (refrescar) actualizarCajaAutReal();
+    }
+
+    function restaurarAutReal(data) {
+      const iD = document.getElementById('inputAutRealDiesel');
+      const iA = document.getElementById('inputAutRealAdblue');
+      const iO = document.getElementById('inputAutRealObs');
+      if (iD) iD.value = (data && data.diesel !== null && data.diesel !== undefined) ? String(Math.round(data.diesel)) : '';
+      if (iA) iA.value = (data && data.adblue !== null && data.adblue !== undefined) ? String(Math.round(data.adblue)) : '';
+      if (iO) iO.value = (data && data.obs) ? String(data.obs) : '';
+    }
+
+    function actualizarCajaAutReal() {
+      const fb = document.getElementById('feedbackAutReal');
+      if (!fb) return;
+      const { d, a, kmBase } = obtenerEvaluacionActualParaAut();
+      const aut = leerAutRealInputs();
+      const iD = document.getElementById('inputAutRealDiesel');
+      const iA = document.getElementById('inputAutRealAdblue');
+      if (iD) iD.placeholder = d && kmBase > 0 ? ('Sug: ' + (d.excedeCapacidad ? d.litrosFaltantesTotal : d.litrosAutorizar)) : 'Ej: 450';
+      if (iA) iA.placeholder = a && kmBase > 0 ? ('Sug: ' + (a.excedeCapacidad ? a.litrosFaltantesTotal : a.litrosAutorizar)) : 'Ej: 20';
+
+      if (aut.diesel === null && aut.adblue === null) {
+        fb.classList.add('hidden');
+        return;
+      }
+
+      const partes = [];
+      let hayAlertaTope = false;
+      let hayDeficitConAut = false;
+      if (aut.diesel !== null && d) {
+        const sugD = d.excedeCapacidad ? d.litrosFaltantesTotal : d.litrosAutorizar;
+        const difD = Math.round(aut.diesel - sugD);
+        const difTxt = difD === 0 ? 'igual al sugerido' : ((difD > 0 ? '+' : '') + difD + ' L vs sugerido');
+        const saldoD = (d.litrosActuales + aut.diesel) - d.litrosRequeridos;
+        const excedeTope = aut.diesel > d.espacioDisponible;
+        if (excedeTope) hayAlertaTope = true;
+        if (kmBase > 0 && saldoD < d.reservaAplicada) hayDeficitConAut = true;
+        partes.push('<strong>⛽ ' + Math.round(aut.diesel) + ' L</strong> (' + difTxt + ')' +
+          (kmBase > 0 ? (' · Llega con <strong>' + saldoD.toFixed(1).replace('.', ',') + ' L</strong>') : '') +
+          (excedeTope ? (' · <strong>⚠️ Excede tope hoy (' + d.espacioDisponible + ' L)</strong>') : ''));
+      }
+      if (aut.adblue !== null && a) {
+        const sugA = a.excedeCapacidad ? a.litrosFaltantesTotal : a.litrosAutorizar;
+        const difA = Math.round(aut.adblue - sugA);
+        const difTxtA = difA === 0 ? 'igual al sugerido' : ((difA > 0 ? '+' : '') + difA + ' L vs sugerido');
+        const saldoA = (a.litrosActuales + aut.adblue) - a.litrosRequeridos;
+        if (kmBase > 0 && saldoA < ADBLUE_RESERVA_LITROS) hayDeficitConAut = true;
+        partes.push('<strong>💧 ' + Math.round(aut.adblue) + ' L</strong> (' + difTxtA + ')' +
+          (kmBase > 0 ? (' · Llega con <strong>' + saldoA.toFixed(1).replace('.', ',') + ' L</strong>') : ''));
+      }
+      if (aut.obs) {
+        partes.push('Est.: <strong>' + escHtmlRuta(aut.obs) + '</strong>');
+      }
+
+      if (partes.length === 0) {
+        fb.classList.add('hidden');
+        return;
+      }
+
+      fb.className = (hayAlertaTope || hayDeficitConAut)
+        ? 'rounded-lg px-2.5 py-1.5 text-[11px] border leading-snug bg-amber-950/45 border-amber-500/45 text-amber-200'
+        : 'rounded-lg px-2.5 py-1.5 text-[11px] border leading-snug bg-emerald-950/45 border-emerald-500/40 text-emerald-200';
+      fb.innerHTML = partes.join(' · ');
+      fb.classList.remove('hidden');
     }
 
     // =========================================================================
@@ -5422,8 +5678,11 @@ lineaD + lineaA +
         '• *Lectura:* ' + s.odoInicio.toLocaleString('es-CL') + ' → ' + s.odoActual.toLocaleString('es-CL') + ' km (*' + s.kmRecorridos.toLocaleString('es-CL') + ' km*)',
         '• *Consumo est. (@ ' + s.rendD.toFixed(2).replace('.', ',') + ' km/L):* ' + s.dieselEstimadoL.toFixed(1).replace('.', ',') + ' L Diésel · ' + s.adblueEstimadoL.toFixed(1).replace('.', ',') + ' L AdBlue'
       ];
-      if (s.recargaL > 0 || s.pctSalida < 100) {
-        lineas.push('• *Base salida:* ' + s.pctSalida + '%' + (s.recargaL > 0 ? (' + ' + Math.round(s.recargaL) + ' L recargados') : ''));
+      if (s.pctSalida < 100) {
+        lineas.push('• *Base salida:* ' + s.pctSalida + '%');
+      }
+      if (s.recargaL > 0) {
+        lineas.push('• *Recargas previas en ruta:* +' + Math.round(s.recargaL) + ' L Diésel');
       }
       if (s.tieneTableroD) {
         const signo = s.desvioL >= 0 ? '+' : '';
@@ -5433,7 +5692,12 @@ lineaD + lineaA +
       if (s.tieneRuta && s.modoRuta === 'proyeccion') {
         lineas.push('• *Proyección (+ ruta pendiente):* +' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km → Odóm. final *' + s.odoProyectadoFinal.toLocaleString('es-CL') + ' km* (Total: *' + s.totalKmProyectado.toLocaleString('es-CL') + ' km*)');
         lineas.push('• *Total proy. viaje:* ' + s.dieselTotalProyectadoL.toFixed(1).replace('.', ',') + ' L Diésel (ya ' + s.dieselEstimadoL.toFixed(1).replace('.', ',') + ' + falta ' + s.dieselPlanificadoL.toFixed(1).replace('.', ',') + ') · ' + s.adblueTotalProyectadoL.toFixed(1).replace('.', ',') + ' L AdBlue');
-        if (s.evalAutD) {
+        const autOdo = typeof leerAutRealInputs === 'function' ? leerAutRealInputs() : { diesel: null, adblue: null, obs: '' };
+        if (autOdo.diesel !== null || autOdo.adblue !== null) {
+          const pD = autOdo.diesel !== null ? ('*' + Math.round(autOdo.diesel) + ' L* Diésel [Autorizado]') : (s.evalAutD ? ('*' + s.evalAutD.sugerenciaTxt + '* Diésel') : '');
+          const pA = autOdo.adblue !== null ? ('*' + Math.round(autOdo.adblue) + ' L* AdBlue [Autorizado]') : (s.evalAutA ? ('*' + s.evalAutA.sugerenciaTxt + '* AdBlue') : '');
+          lineas.push('• *Autorizar en ruta:* ' + [pD, pA].filter(Boolean).join(' · ') + (autOdo.obs ? (' (' + autOdo.obs + ')') : ''));
+        } else if (s.evalAutD) {
           lineas.push('• *Autorizar en ruta:* *' + s.evalAutD.sugerenciaTxt + '* Diésel' + (s.evalAutA ? (' · *' + s.evalAutA.sugerenciaTxt + '* AdBlue') : ''));
         }
       } else if (s.tieneRuta) {
