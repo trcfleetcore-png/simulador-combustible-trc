@@ -713,6 +713,7 @@
                     <option value="515" data-iv="1030">Los Ángeles — 515 km (Retorno) / 1.030 km (I/V)</option>
                     <option value="690" data-iv="1380">Temuco — 690 km (Retorno) / 1.380 km (I/V)</option>
                     <option value="770" data-iv="1540">Loncoche — 770 km (Retorno) / 1.540 km (I/V)</option>
+                    <option value="790" data-iv="1580">Lanco — 790 km (Retorno) / 1.580 km (I/V)</option>
                     <option value="850" data-iv="1700">Valdivia — 850 km (Retorno) / 1.700 km (I/V)</option>
                     <option value="930" data-iv="1860">Osorno — 930 km (Retorno) / 1.860 km (I/V)</option>
                     <option value="955" data-iv="1910">Cancura (Osorno) — 955 km (Retorno) / 1.910 km (I/V)</option>
@@ -1201,6 +1202,7 @@
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Los Ángeles</td><td class="py-2 px-3 text-right font-mono font-bold text-white">515</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.030</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(515)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Temuco</td><td class="py-2 px-3 text-right font-mono font-bold text-white">690</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.380</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(690)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Loncoche</td><td class="py-2 px-3 text-right font-mono font-bold text-white">770</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.540</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(770)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
+            <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Lanco</td><td class="py-2 px-3 text-right font-mono font-bold text-white">790</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.580</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(790)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Valdivia</td><td class="py-2 px-3 text-right font-mono font-bold text-white">850</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.700</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(850)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Osorno</td><td class="py-2 px-3 text-right font-mono font-bold text-white">930</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.860</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(930)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
             <tr class="hover:bg-slate-800/50"><td class="py-2 px-3">Cancura (Osorno)</td><td class="py-2 px-3 text-right font-mono font-bold text-white">955</td><td class="py-2 px-3 text-right font-mono text-cyan-400">1.910</td><td class="py-2 px-3 text-center"><button onclick="aplicarDesdeModal(955)" class="text-[10px] bg-cyan-950 hover:bg-cyan-500 hover:text-slate-950 text-cyan-300 font-bold px-2.5 py-1 rounded-md transition-colors cursor-pointer">Usar</button></td></tr>
@@ -3819,6 +3821,7 @@ lineaD + lineaA +
       { id: 'los_angeles', nombre: 'Los Ángeles', corto: 'Los Ángeles', zona: 'ZONA SUR', eje: 515, distRamal: 0 },
       { id: 'temuco', nombre: 'Temuco', corto: 'Temuco', zona: 'ZONA SUR', eje: 690, distRamal: 0 },
       { id: 'loncoche', nombre: 'Loncoche', corto: 'Loncoche', zona: 'ZONA SUR', eje: 770, distRamal: 0 },
+      { id: 'lanco', nombre: 'Lanco', corto: 'Lanco', zona: 'ZONA SUR', eje: 790, distRamal: 0 },
       { id: 'valdivia', nombre: 'Valdivia', corto: 'Valdivia', zona: 'ZONA SUR', eje: 820, distRamal: 30 },
       { id: 'osorno', nombre: 'Osorno', corto: 'Osorno', zona: 'ZONA SUR', eje: 930, distRamal: 0 },
       { id: 'cancura', nombre: 'Cancura (Osorno)', corto: 'Cancura', zona: 'ZONA SUR', eje: 930, distRamal: 25 },
@@ -3861,6 +3864,7 @@ lineaD + lineaA +
       'concepcion|los_angeles': 125,
       'concepcion|temuco': 290,
       'concepcion|loncoche': 370,
+      'concepcion|lanco': 390,
       'concepcion|valdivia': 450,
       'concepcion|osorno': 530,
       'concepcion|puerto_montt': 630,
@@ -3870,6 +3874,7 @@ lineaD + lineaA +
       'concepcion|linares': 200,
       'valdivia|temuco': 170,
       'valdivia|loncoche': 85,
+      'valdivia|lanco': 70,
       'valdivia|los_angeles': 335,
       'valdivia|osorno': 110,
       'valdivia|cancura': 135,
