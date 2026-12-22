@@ -178,6 +178,15 @@
       border-color: #fb7185 !important;
       color: #9f1239 !important;
     }
+    html.theme-light #odoNotaProyReal {
+      background-color: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    html.theme-light #odoPanelProyeccion .trc-hero-box {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
     html.theme-light #alertaTramoCriticoRuta {
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
@@ -776,14 +785,48 @@
           <!-- CRUCE CONTRA % TABLERO (DESVÍO ±L) -->
           <div id="odoBannerDesvio" class="hidden rounded-xl px-3 py-2 text-[11px] font-medium border leading-snug"></div>
 
-          <!-- COMPARATIVA CONTRA RUTA PLANIFICADA (SIMPLE O MULTI-TRAMO) -->
+          <!-- COMPARATIVA / PROYECCIÓN CONTRA RUTA PLANIFICADA (SIMPLE O MULTI-TRAMO) -->
           <div id="odoBloqueRutaComp" class="trc-subpanel bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span id="odoRutaCompTitulo" class="font-semibold text-slate-300">Comparativa vs Ruta Planificada: <span class="font-mono text-slate-400">sin ruta aún</span></span>
-              <button type="button" id="btnUsarKmRestantesOdo" onclick="aplicarKmRestantesDesdeOdometro()" class="hidden min-h-[30px] sm:min-h-0 text-[11px] font-bold bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-2.5 py-1 sm:py-0.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap" title="Reemplaza la distancia del Bloque 3 por los kilómetros que faltan por recorrer">Evaluar km restantes</button>
+              <span id="odoRutaCompTitulo" class="font-semibold text-slate-300">Proyección con Ruta Planificada: <span class="font-mono text-slate-400">sin ruta aún</span></span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="trc-seg-group inline-flex items-center gap-0.5 bg-slate-900 border border-slate-800 rounded-lg p-0.5" role="group" aria-label="Cómo cruzar el odómetro con la ruta">
+                  <button type="button" id="btnOdoModoProyeccion" onclick="setModoRutaOdometro('proyeccion')" class="min-h-[28px] sm:min-h-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap" title="Suma la ruta del Bloque 3 al odómetro actual para proyectar km totales, consumo y carga autorizada">Proyección (+ ruta)</button>
+                  <button type="button" id="btnOdoModoAvance" onclick="setModoRutaOdometro('avance')" class="min-h-[28px] sm:min-h-0 text-[11px] font-semibold px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition-all cursor-pointer whitespace-nowrap" title="Trata la ruta del Bloque 3 como ruta total desde el odómetro de inicio">Avance (total)</button>
+                </div>
+                <button type="button" id="btnUsarKmRestantesOdo" onclick="aplicarKmRestantesDesdeOdometro()" class="hidden min-h-[28px] sm:min-h-0 text-[11px] font-bold bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-2.5 py-0.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap" title="Reemplaza la distancia del Bloque 3 por los kilómetros que faltan por recorrer">Evaluar km restantes</button>
+              </div>
             </div>
-            <div id="odoBarraProgresoWrap" class="relative w-full h-3 bg-slate-900 border border-slate-800 rounded-full overflow-hidden">
-              <div id="odoBarraProgreso" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+
+            <!-- 4 KPIs DE PROYECCIÓN (ODÓM. ACTUAL + RUTA PENDIENTE DEL BLOQUE 3) -->
+            <div id="odoPanelProyeccion" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="trc-hero-box bg-slate-900/80 border border-amber-500/30 rounded-xl p-2 text-center">
+                <span class="block text-[11px] text-amber-300 font-medium">Odóm. final proy.</span>
+                <strong id="odoProyKmFinal" class="text-xs sm:text-sm font-black font-mono text-white">--</strong>
+                <span id="odoProyKmTotalSub" class="block text-[11px] text-slate-400 font-mono">Total: -- km</span>
+              </div>
+              <div class="trc-hero-box bg-slate-900/80 border border-cyan-500/30 rounded-xl p-2 text-center">
+                <span class="block text-[11px] text-cyan-300 font-medium">⛽ Diésel total proy.</span>
+                <strong id="odoProyDieselTotal" class="text-xs sm:text-sm font-black font-mono text-cyan-300">--</strong>
+                <span id="odoProyDieselSub" class="block text-[11px] text-slate-400 font-mono">Ya -- · Falta --</span>
+              </div>
+              <div class="trc-hero-box bg-slate-900/80 border border-sky-500/30 rounded-xl p-2 text-center">
+                <span class="block text-[11px] text-sky-300 font-medium">💧 AdBlue total proy.</span>
+                <strong id="odoProyAdblueTotal" class="text-xs sm:text-sm font-black font-mono text-sky-300">--</strong>
+                <span id="odoProyAdblueSub" class="block text-[11px] text-slate-400 font-mono">Ya -- · Falta --</span>
+              </div>
+              <div class="trc-hero-box bg-slate-900/80 border border-emerald-500/35 rounded-xl p-2 text-center">
+                <span class="block text-[11px] text-emerald-300 font-medium">Autorizar en ruta</span>
+                <strong id="odoProyAutDiesel" class="text-xs sm:text-sm font-black font-mono text-emerald-300">--</strong>
+                <span id="odoProyAutAdblue" class="block text-[11px] text-slate-400 font-mono">SCR: --</span>
+              </div>
+            </div>
+
+            <div id="odoNotaProyReal" class="hidden text-[11px] font-medium text-amber-200 bg-amber-950/35 border border-amber-500/35 rounded-lg px-2.5 py-1.5 leading-snug"></div>
+
+            <div id="odoBarraProgresoWrap" class="relative w-full h-3 bg-slate-900 border border-slate-800 rounded-full overflow-hidden flex">
+              <div id="odoBarraProgreso" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+              <div id="odoBarraProyPendiente" class="hidden h-full bg-gradient-to-r from-indigo-500/80 to-cyan-400/70 transition-all duration-300" style="width: 0%;"></div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
               <span id="odoRutaCompIzq">0 / -- km (0%)</span>
@@ -4829,8 +4872,28 @@ lineaD + lineaA +
     // MÓDULO CONTROL DE ODÓMETRO Y CONSUMO REAL EN RUTA (ACTIVABLE / OCULTABLE)
     // =========================================================================
     const STORAGE_KEY_ODOMETRO_VISIBLE = 'TRC_ODOMETRO_VISIBLE_V1';
+    const STORAGE_KEY_ODOMETRO_MODO = 'TRC_ODOMETRO_MODO_V1';
     const TCT_REF_KM_SCANIA = 2650;
     let odometroPanelVisible = false;
+    let odometroModoRuta = 'proyeccion'; // 'proyeccion' (+ ruta pendiente) | 'avance' (ruta total)
+
+    function actualizarBotonesModoRutaOdo() {
+      const bProy = document.getElementById('btnOdoModoProyeccion');
+      const bAvan = document.getElementById('btnOdoModoAvance');
+      const clsOn = 'min-h-[28px] sm:min-h-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap shadow-sm';
+      const clsOff = 'min-h-[28px] sm:min-h-0 text-[11px] font-semibold px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition-all cursor-pointer whitespace-nowrap';
+      if (bProy) bProy.className = odometroModoRuta === 'proyeccion' ? clsOn : clsOff;
+      if (bAvan) bAvan.className = odometroModoRuta === 'avance' ? clsOn : clsOff;
+    }
+
+    function setModoRutaOdometro(modo, persistir = true) {
+      odometroModoRuta = modo === 'avance' ? 'avance' : 'proyeccion';
+      if (persistir) {
+        try { localStorage.setItem(STORAGE_KEY_ODOMETRO_MODO, odometroModoRuta); } catch (e) {}
+      }
+      actualizarBotonesModoRutaOdo();
+      actualizarPanelOdometro();
+    }
 
     function leerNumeroEnteroKm(raw) {
       if (raw === null || raw === undefined) return null;
@@ -4886,10 +4949,14 @@ lineaD + lineaA +
     function cargarPreferenciaOdometro() {
       try {
         odometroPanelVisible = localStorage.getItem(STORAGE_KEY_ODOMETRO_VISIBLE) === '1';
+        const m = localStorage.getItem(STORAGE_KEY_ODOMETRO_MODO);
+        odometroModoRuta = m === 'avance' ? 'avance' : 'proyeccion';
       } catch (e) {
         odometroPanelVisible = false;
+        odometroModoRuta = 'proyeccion';
       }
       actualizarBotonToggleOdometro();
+      actualizarBotonesModoRutaOdo();
     }
 
     function limpiarCamposOdometro(recalcular = true) {
@@ -4976,14 +5043,33 @@ lineaD + lineaA +
       const pctAvanceRuta = tieneRuta ? (kmRecorridos / kmPlanificados) * 100 : 0;
       const kmRestantesRuta = tieneRuta ? Math.max(0, Math.round(kmPlanificados - kmRecorridos)) : 0;
       const dieselPlanificadoL = tieneRuta ? (kmPlanificados / rendD) : 0;
+      const adbluePlanificadoL = tieneRuta ? (kmPlanificados * cAdblue) : 0;
       const dieselRestanteRutaL = tieneRuta ? Math.max(0, dieselPlanificadoL - dieselEstimadoL) : 0;
       const superaRuta = tieneRuta && kmRecorridos > kmPlanificados;
 
+      // Proyección: odómetro actual + ruta pendiente (Bloque 3)
+      const odoProyectadoFinal = tieneRuta ? (odoActual + Math.round(kmPlanificados)) : odoActual;
+      const totalKmProyectado = tieneRuta ? (kmRecorridos + Math.round(kmPlanificados)) : kmRecorridos;
+      const dieselTotalProyectadoL = dieselEstimadoL + dieselPlanificadoL;
+      const adblueTotalProyectadoL = adblueEstimadoL + adbluePlanificadoL;
+      const dieselRutaPendRealL = (tieneRuta && rendRealKmL !== null) ? (kmPlanificados / rendRealKmL) : null;
+      const pctA = leerPctOpcional(document.getElementById('inputConjuntoPctAdblue'));
+      const evalAutD = (tieneRuta && tieneTableroD)
+        ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctDTablero, kmBase: kmPlanificados, reserva: cfgReal.reservaEfectiva })
+        : null;
+      const evalAutA = (tieneRuta && pctA !== null)
+        ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase: kmPlanificados })
+        : null;
+
+      const kmRefTct = (odometroModoRuta === 'proyeccion' && tieneRuta) ? totalKmProyectado : kmRecorridos;
       const kmParaTct2650 = Math.max(0, Math.round(TCT_REF_KM_SCANIA - kmRecorridos));
       const superaTct2650 = kmRecorridos >= TCT_REF_KM_SCANIA;
+      const kmParaTctProy = Math.max(0, Math.round(TCT_REF_KM_SCANIA - totalKmProyectado));
+      const superaTctProy = totalKmProyectado >= TCT_REF_KM_SCANIA;
 
       return {
         visible: odometroPanelVisible,
+        modoRuta: odometroModoRuta,
         valido: true,
         error: '',
         odoInicio,
@@ -5015,10 +5101,21 @@ lineaD + lineaA +
         pctAvanceRuta,
         kmRestantesRuta,
         dieselPlanificadoL,
+        adbluePlanificadoL,
         dieselRestanteRutaL,
         superaRuta,
+        odoProyectadoFinal,
+        totalKmProyectado,
+        dieselTotalProyectadoL,
+        adblueTotalProyectadoL,
+        dieselRutaPendRealL,
+        evalAutD,
+        evalAutA,
+        kmRefTct,
         kmParaTct2650,
-        superaTct2650
+        superaTct2650,
+        kmParaTctProy,
+        superaTctProy
       };
     }
 
@@ -5036,12 +5133,16 @@ lineaD + lineaA +
       const banDesv = document.getElementById('odoBannerDesvio');
       const titRuta = document.getElementById('odoRutaCompTitulo');
       const btnRest = document.getElementById('btnUsarKmRestantesOdo');
+      const panelProy = document.getElementById('odoPanelProyeccion');
+      const notaProy = document.getElementById('odoNotaProyReal');
       const barProg = document.getElementById('odoBarraProgreso');
+      const barPend = document.getElementById('odoBarraProyPendiente');
       const rIzq = document.getElementById('odoRutaCompIzq');
       const rDer = document.getElementById('odoRutaCompDer');
       const refTct = document.getElementById('odoRefTct');
       if (!badge) return;
 
+      actualizarBotonesModoRutaOdo();
       const s = calcularEstadoOdometro();
 
       if (errEl) {
@@ -5068,12 +5169,15 @@ lineaD + lineaA +
         if (kDesv) kDesv.textContent = 'Requiere % tablero';
         if (banDesv) banDesv.classList.add('hidden');
         if (btnRest) btnRest.classList.add('hidden');
+        if (panelProy) panelProy.classList.add('hidden');
+        if (notaProy) notaProy.classList.add('hidden');
+        if (barPend) { barPend.classList.add('hidden'); barPend.style.width = '0%'; }
         if (barProg) {
           barProg.style.width = '0%';
-          barProg.className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300';
+          barProg.className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300';
         }
         if (titRuta) {
-          titRuta.innerHTML = 'Comparativa vs Ruta Planificada: <span class="font-mono text-slate-400">' + (s.tieneRuta ? (Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km') : 'sin ruta aún') + '</span>';
+          titRuta.innerHTML = (odometroModoRuta === 'proyeccion' ? 'Proyección con Ruta Planificada: ' : 'Comparativa vs Ruta Planificada: ') + '<span class="font-mono text-slate-400">' + (s.tieneRuta ? (Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km') : 'sin ruta aún') + '</span>';
         }
         if (rIzq) rIzq.textContent = '0 / ' + (s.tieneRuta ? Math.round(s.kmPlanificados).toLocaleString('es-CL') : '--') + ' km (0%)';
         if (rDer) rDer.textContent = s.tieneRuta ? 'Ingresa odómetros arriba' : 'Selecciona ruta en Bloque 3';
@@ -5081,11 +5185,17 @@ lineaD + lineaA +
         return;
       }
 
-      badge.textContent = s.kmRecorridos.toLocaleString('es-CL') + ' km rec.';
+      badge.textContent = (s.modoRuta === 'proyeccion' && s.tieneRuta)
+        ? (s.kmRecorridos.toLocaleString('es-CL') + ' + ' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km')
+        : (s.kmRecorridos.toLocaleString('es-CL') + ' km rec.');
       badge.className = 'text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/45 px-2 py-0.5 rounded-full whitespace-nowrap';
 
       if (kKm) kKm.textContent = s.kmRecorridos.toLocaleString('es-CL') + ' km';
-      if (kKmSub) kKmSub.textContent = s.tieneRuta ? (Math.min(999, Math.round(s.pctAvanceRuta)) + '% de la ruta') : 'Desde inicio';
+      if (kKmSub) {
+        if (!s.tieneRuta) kKmSub.textContent = 'Desde inicio';
+        else if (s.modoRuta === 'proyeccion') kKmSub.textContent = '+' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km proy.';
+        else kKmSub.textContent = Math.min(999, Math.round(s.pctAvanceRuta)) + '% de la ruta';
+      }
       if (kDieL) kDieL.textContent = s.dieselEstimadoL.toFixed(1).replace('.', ',') + ' L';
       if (kDieP) kDieP.textContent = s.dieselEstimadoPct.toFixed(1).replace('.', ',') + '% ' + (s.modoRealScania ? ('real ' + s.factorDispScania + '%') : 'estanque');
       if (kAdbL) kAdbL.textContent = s.adblueEstimadoL.toFixed(1).replace('.', ',') + ' L';
@@ -5130,8 +5240,71 @@ lineaD + lineaA +
         if (banDesv) banDesv.classList.add('hidden');
       }
 
-      // Comparativa vs ruta planificada
-      if (s.tieneRuta) {
+      // Comparativa vs ruta planificada (Proyección + ruta pendiente vs Avance ruta total)
+      if (s.tieneRuta && s.modoRuta === 'proyeccion') {
+        const pctRec = s.totalKmProyectado > 0 ? (s.kmRecorridos / s.totalKmProyectado) * 100 : 0;
+        const pctPend = Math.max(0, 100 - pctRec);
+        if (titRuta) {
+          titRuta.innerHTML = 'Proyección (+ ruta pendiente): <strong class="font-mono text-amber-300">+' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km</strong> desde odómetro actual';
+        }
+        if (btnRest) btnRest.classList.add('hidden');
+        if (panelProy) {
+          panelProy.classList.remove('hidden');
+          const elKf = document.getElementById('odoProyKmFinal');
+          const elKs = document.getElementById('odoProyKmTotalSub');
+          const elDt = document.getElementById('odoProyDieselTotal');
+          const elDs = document.getElementById('odoProyDieselSub');
+          const elAt = document.getElementById('odoProyAdblueTotal');
+          const elAs = document.getElementById('odoProyAdblueSub');
+          const elAuD = document.getElementById('odoProyAutDiesel');
+          const elAuA = document.getElementById('odoProyAutAdblue');
+          if (elKf) elKf.textContent = s.odoProyectadoFinal.toLocaleString('es-CL') + ' km';
+          if (elKs) elKs.textContent = 'Total: ' + s.totalKmProyectado.toLocaleString('es-CL') + ' km';
+          if (elDt) elDt.textContent = s.dieselTotalProyectadoL.toFixed(1).replace('.', ',') + ' L';
+          if (elDs) elDs.textContent = 'Ya ' + s.dieselEstimadoL.toFixed(0) + ' + Falta ' + s.dieselPlanificadoL.toFixed(0) + ' L';
+          if (elAt) elAt.textContent = s.adblueTotalProyectadoL.toFixed(1).replace('.', ',') + ' L';
+          if (elAs) elAs.textContent = 'Ya ' + s.adblueEstimadoL.toFixed(0) + ' + Falta ' + s.adbluePlanificadoL.toFixed(0) + ' L';
+          if (elAuD) {
+            if (s.evalAutD) {
+              elAuD.textContent = s.evalAutD.sugerenciaTxt;
+              elAuD.className = 'text-xs sm:text-sm font-black font-mono ' + (s.evalAutD.status === 'VERDE' ? 'text-emerald-400' : (s.evalAutD.status === 'AMARILLO' ? 'text-amber-300' : 'text-rose-400'));
+            } else {
+              elAuD.textContent = 'Pend. %';
+              elAuD.className = 'text-xs sm:text-sm font-black font-mono text-slate-400';
+            }
+          }
+          if (elAuA) {
+            elAuA.textContent = s.evalAutA ? ('SCR: ' + s.evalAutA.sugerenciaTxt) : 'SCR: sin %';
+          }
+        }
+        if (notaProy) {
+          if (s.dieselRutaPendRealL !== null && s.rendRealKmL !== null && Math.abs(s.rendRealKmL - s.rendD) >= 0.15) {
+            const difPend = s.dieselRutaPendRealL - s.dieselPlanificadoL;
+            const sg = difPend >= 0 ? '+' : '';
+            notaProy.innerHTML = 'ℹ️ A rendimiento real actual (<strong>' + s.rendRealKmL.toFixed(2).replace('.', ',') + ' km/L</strong>), la ruta pendiente consumiría <strong>~' + s.dieselRutaPendRealL.toFixed(1).replace('.', ',') + ' L</strong> (vs ' + s.dieselPlanificadoL.toFixed(1).replace('.', ',') + ' L teórico · <strong>' + sg + Math.round(difPend) + ' L</strong>).';
+            notaProy.classList.remove('hidden');
+          } else {
+            notaProy.classList.add('hidden');
+          }
+        }
+        if (barProg) {
+          barProg.style.width = pctRec.toFixed(1) + '%';
+          barProg.className = 'h-full bg-gradient-to-r from-amber-500 to-cyan-400 transition-all duration-300';
+        }
+        if (barPend) {
+          barPend.classList.remove('hidden');
+          barPend.style.width = pctPend.toFixed(1) + '%';
+        }
+        if (rIzq) {
+          rIzq.textContent = 'Recorrido: ' + s.kmRecorridos.toLocaleString('es-CL') + ' km (' + Math.round(pctRec) + '%) + Pend.: ' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km (' + Math.round(pctPend) + '%)';
+        }
+        if (rDer) {
+          rDer.textContent = 'Total proy.: ' + s.totalKmProyectado.toLocaleString('es-CL') + ' km';
+        }
+      } else if (s.tieneRuta) {
+        if (panelProy) panelProy.classList.add('hidden');
+        if (notaProy) notaProy.classList.add('hidden');
+        if (barPend) { barPend.classList.add('hidden'); barPend.style.width = '0%'; }
         const pctClamped = Math.min(100, Math.max(0, s.pctAvanceRuta));
         if (titRuta) {
           titRuta.innerHTML = 'Comparativa vs Ruta Planificada: <strong class="font-mono text-white">' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km</strong> (' + s.dieselPlanificadoL.toFixed(1).replace('.', ',') + ' L est.)';
@@ -5139,8 +5312,8 @@ lineaD + lineaA +
         if (barProg) {
           barProg.style.width = pctClamped.toFixed(1) + '%';
           barProg.className = s.superaRuta
-            ? 'h-full bg-gradient-to-r from-amber-500 to-rose-500 rounded-full transition-all duration-300'
-            : 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300';
+            ? 'h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-300'
+            : 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300';
         }
         if (rIzq) {
           rIzq.textContent = s.kmRecorridos.toLocaleString('es-CL') + ' / ' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km (' + Math.round(s.pctAvanceRuta) + '%)';
@@ -5154,15 +5327,18 @@ lineaD + lineaA +
           btnRest.classList.toggle('hidden', s.kmRestantesRuta <= 0);
         }
       } else {
+        if (panelProy) panelProy.classList.add('hidden');
+        if (notaProy) notaProy.classList.add('hidden');
+        if (barPend) { barPend.classList.add('hidden'); barPend.style.width = '0%'; }
         if (titRuta) {
-          titRuta.innerHTML = 'Comparativa vs Ruta Planificada: <span class="font-mono text-slate-400">sin ruta aún</span>';
+          titRuta.innerHTML = (s.modoRuta === 'proyeccion' ? 'Proyección con Ruta Planificada: ' : 'Comparativa vs Ruta Planificada: ') + '<span class="font-mono text-slate-400">sin ruta aún</span>';
         }
         if (barProg) {
           barProg.style.width = '0%';
-          barProg.className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300';
+          barProg.className = 'h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300';
         }
         if (rIzq) rIzq.textContent = s.kmRecorridos.toLocaleString('es-CL') + ' km recorridos';
-        if (rDer) rDer.textContent = 'Selecciona ruta en Bloque 3';
+        if (rDer) rDer.textContent = 'Agrega ruta en Bloque 3 para proyectar';
         if (btnRest) btnRest.classList.add('hidden');
       }
 
@@ -5171,7 +5347,13 @@ lineaD + lineaA +
         refTct.classList.remove('hidden');
         if (s.superaTct2650) {
           refTct.className = 'rounded-xl px-3 py-1.5 text-[11px] border flex flex-wrap items-center justify-between gap-2 bg-emerald-950/40 border-emerald-500/40 text-emerald-200';
-          refTct.innerHTML = '<span>💳 <strong>Ref. TCT Copec (2.650 km):</strong> supera el mínimo desde salida lleno (+' + (s.kmRecorridos - TCT_REF_KM_SCANIA).toLocaleString('es-CL') + ' km).</span><span class="font-mono font-bold">OK Ref. TCT</span>';
+          refTct.innerHTML = '<span>💳 <strong>Ref. TCT Copec (2.650 km):</strong> supera el mínimo actual (+' + (s.kmRecorridos - TCT_REF_KM_SCANIA).toLocaleString('es-CL') + ' km' + (s.modoRuta === 'proyeccion' && s.tieneRuta ? ('; proy. final ' + s.totalKmProyectado.toLocaleString('es-CL') + ' km') : '') + ').</span><span class="font-mono font-bold">OK Ref. TCT</span>';
+        } else if (s.modoRuta === 'proyeccion' && s.tieneRuta && s.superaTctProy) {
+          refTct.className = 'rounded-xl px-3 py-1.5 text-[11px] border flex flex-wrap items-center justify-between gap-2 bg-emerald-950/40 border-emerald-500/40 text-emerald-200';
+          refTct.innerHTML = '<span>💳 <strong>Ref. TCT Copec (2.650 km):</strong> faltan ' + s.kmParaTct2650.toLocaleString('es-CL') + ' km hoy · <strong>Al completar ruta supera el mínimo</strong> (' + s.totalKmProyectado.toLocaleString('es-CL') + ' km, +' + (s.totalKmProyectado - TCT_REF_KM_SCANIA).toLocaleString('es-CL') + ' km).</span><span class="font-mono font-bold">' + Math.round((s.totalKmProyectado / TCT_REF_KM_SCANIA) * 100) + '%</span>';
+        } else if (s.modoRuta === 'proyeccion' && s.tieneRuta) {
+          refTct.className = 'rounded-xl px-3 py-1.5 text-[11px] border flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 border-slate-800 text-slate-300';
+          refTct.innerHTML = '<span>💳 <strong>Ref. TCT Copec (2.650 km):</strong> hoy ' + s.kmRecorridos.toLocaleString('es-CL') + ' km · Al finalizar ruta proyecta <strong class="font-mono text-amber-300">' + s.totalKmProyectado.toLocaleString('es-CL') + ' km</strong> (faltarán ' + s.kmParaTctProy.toLocaleString('es-CL') + ' km).</span><span class="font-mono">' + Math.round((s.totalKmProyectado / TCT_REF_KM_SCANIA) * 100) + '%</span>';
         } else {
           refTct.className = 'rounded-xl px-3 py-1.5 text-[11px] border flex flex-wrap items-center justify-between gap-2 bg-slate-950/80 border-slate-800 text-slate-300';
           refTct.innerHTML = '<span>💳 <strong>Ref. TCT Copec (Scania R500 · 2.650 km):</strong> faltan <strong class="font-mono text-amber-300">' + s.kmParaTct2650.toLocaleString('es-CL') + ' km</strong> desde salida lleno.</span><span class="font-mono">' + Math.round((s.kmRecorridos / TCT_REF_KM_SCANIA) * 100) + '%</span>';
@@ -5202,6 +5384,7 @@ lineaD + lineaA +
       if (!s.valido && s.odoInicio === null && s.odoActual === null) return null;
       return {
         visible: odometroPanelVisible,
+        modoRuta: odometroModoRuta,
         inicio: s.odoInicio,
         actual: s.odoActual,
         pctSalida: s.pctSalida,
@@ -5222,6 +5405,10 @@ lineaD + lineaA +
       if (iAct) iAct.value = (estado.actual !== null && estado.actual !== undefined) ? String(estado.actual) : '';
       if (iPct) iPct.value = (estado.pctSalida !== null && estado.pctSalida !== undefined) ? String(estado.pctSalida) : '100';
       if (iRec) iRec.value = (estado.recargaL !== null && estado.recargaL !== undefined) ? String(estado.recargaL) : '0';
+      if (estado.modoRuta === 'avance' || estado.modoRuta === 'proyeccion') {
+        odometroModoRuta = estado.modoRuta;
+        actualizarBotonesModoRutaOdo();
+      }
       odometroPanelVisible = true;
       actualizarBotonToggleOdometro();
     }
@@ -5243,7 +5430,13 @@ lineaD + lineaA +
         const rendTxt = s.rendRealKmL !== null ? (' | Rend. real: ' + s.rendRealKmL.toFixed(2).replace('.', ',') + ' km/L') : '';
         lineas.push('• *Cruce tablero:* ' + signo + Math.round(s.desvioL) + ' L vs teórico' + rendTxt);
       }
-      if (s.tieneRuta) {
+      if (s.tieneRuta && s.modoRuta === 'proyeccion') {
+        lineas.push('• *Proyección (+ ruta pendiente):* +' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km → Odóm. final *' + s.odoProyectadoFinal.toLocaleString('es-CL') + ' km* (Total: *' + s.totalKmProyectado.toLocaleString('es-CL') + ' km*)');
+        lineas.push('• *Total proy. viaje:* ' + s.dieselTotalProyectadoL.toFixed(1).replace('.', ',') + ' L Diésel (ya ' + s.dieselEstimadoL.toFixed(1).replace('.', ',') + ' + falta ' + s.dieselPlanificadoL.toFixed(1).replace('.', ',') + ') · ' + s.adblueTotalProyectadoL.toFixed(1).replace('.', ',') + ' L AdBlue');
+        if (s.evalAutD) {
+          lineas.push('• *Autorizar en ruta:* *' + s.evalAutD.sugerenciaTxt + '* Diésel' + (s.evalAutA ? (' · *' + s.evalAutA.sugerenciaTxt + '* AdBlue') : ''));
+        }
+      } else if (s.tieneRuta) {
         lineas.push('• *Avance ruta:* ' + Math.round(s.pctAvanceRuta) + '% (' + (s.superaRuta ? ('+' + Math.round(s.kmRecorridos - s.kmPlanificados) + ' km sobre ruta') : ('faltan ' + s.kmRestantesRuta.toLocaleString('es-CL') + ' km')) + ')');
       }
       return lineas.join('\n');
