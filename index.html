@@ -173,6 +173,17 @@
       border-color: #38bdf8 !important;
       color: #075985 !important;
     }
+    html.theme-light #odoBannerDesvio.bg-indigo-950\/45,
+    html.theme-light #bannerModoNivelSimulado {
+      background-color: #eef2ff !important;
+      border-color: #818cf8 !important;
+      color: #3730a3 !important;
+    }
+    html.theme-light #badgeModoSimuladoResultado {
+      background-color: #e0e7ff !important;
+      border-color: #818cf8 !important;
+      color: #3730a3 !important;
+    }
     html.theme-light #odoErrorMsg {
       background-color: #fff1f2 !important;
       border-color: #fb7185 !important;
@@ -673,20 +684,27 @@
         </div>
 
         <!-- 2C. NIVELES INFORMADOS CONJUNTOS (% DIÉSEL + % ADBLUE EN PARALELO) -->
-        <div id="cardNivelConjunto" class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-2.5">
-          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
-              <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-[11px] font-mono font-bold">2</span>
-              Niveles en Tablero (Diésel + AdBlue)
+        <div id="cardNivelConjunto" class="trc-card bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 shadow-xl space-y-2.5 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-[11px] font-mono font-bold shrink-0">2</span>
+              <span id="tituloBloqueNivel" class="truncate">Niveles en Tablero (Diésel + AdBlue)</span>
             </span>
-            <span class="text-[11px] text-slate-400 whitespace-nowrap">Ambos o solo uno (%)</span>
+            <div class="trc-seg-group inline-flex items-center gap-0.5 bg-slate-900 border border-slate-800 rounded-lg p-0.5 shrink-0" role="group" aria-label="Tipo de porcentaje en Bloque 2">
+              <button type="button" id="btnModoNivelActual" onclick="setModoNivelBloque2('actual')" class="min-h-[28px] sm:min-h-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap shadow-sm" title="El % ingresado corresponde a la lectura real actual en el tablero del camión">% Actual</button>
+              <button type="button" id="btnModoNivelSimulado" onclick="setModoNivelBloque2('simulado')" class="min-h-[28px] sm:min-h-0 text-[11px] font-semibold px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition-all cursor-pointer whitespace-nowrap" title="El % ingresado se usa como punto de partida o simulación (en Odómetro alimenta % Salida sin generar alertas de desvío)">% Simulado</button>
+            </div>
+          </div>
+
+          <div id="bannerModoNivelSimulado" class="hidden rounded-xl px-3 py-1.5 text-[11px] font-medium border bg-indigo-950/45 border-indigo-500/40 text-indigo-200 leading-snug">
+            🧪 <strong>Modo % Simulado:</strong> el porcentaje ingresado se toma como <strong>punto de partida</strong> (no lectura real actual). Si activas <strong>Odómetro</strong>, alimenta <strong>% Salida</strong> y estima cuánto quedaría tras los km recorridos sin alertas de desvío.
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <!-- INPUT % DIÉSEL CONJUNTO -->
             <div class="trc-subpanel bg-slate-950/70 border border-cyan-500/30 rounded-2xl p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-1">
-                <label for="inputConjuntoPctDiesel" class="block text-xs text-cyan-300 font-bold">⛽ % Diésel en Tablero</label>
+                <label id="lblInputConjuntoPctDiesel" for="inputConjuntoPctDiesel" class="block text-xs text-cyan-300 font-bold">⛽ % Diésel en Tablero</label>
                 <div class="flex items-center gap-1">
                   <button type="button" onclick="setPctRapido('diesel', 25)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">25%</button>
                   <button type="button" onclick="setPctRapido('diesel', 50)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-cyan-500/25 text-slate-300 hover:text-cyan-200 border border-slate-700/80 cursor-pointer">50%</button>
@@ -707,7 +725,7 @@
             <!-- INPUT % ADBLUE CONJUNTO -->
             <div class="trc-subpanel bg-slate-950/70 border border-sky-500/30 rounded-2xl p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-1">
-                <label for="inputConjuntoPctAdblue" class="block text-xs text-sky-300 font-bold">💧 % AdBlue en Tablero</label>
+                <label id="lblInputConjuntoPctAdblue" for="inputConjuntoPctAdblue" class="block text-xs text-sky-300 font-bold">💧 % AdBlue en Tablero</label>
                 <div class="flex items-center gap-1">
                   <button type="button" onclick="setPctRapido('adblue', 25)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">25%</button>
                   <button type="button" onclick="setPctRapido('adblue', 50)" class="min-h-[30px] sm:min-h-0 text-[11px] font-mono px-2 py-1 sm:px-1.5 sm:py-0.5 rounded-md bg-slate-900 hover:bg-sky-500/25 text-slate-300 hover:text-sky-200 border border-slate-700/80 cursor-pointer">50%</button>
@@ -764,9 +782,9 @@
               </div>
             </div>
             <div>
-              <label for="inputOdoPctSalida" class="block text-[11px] text-slate-400 font-medium mb-1 whitespace-nowrap">% Salida (100%)</label>
-              <div class="trc-input-wrap flex items-center bg-slate-900 border border-slate-700 focus-within:border-cyan-400 rounded-xl px-2.5 py-1.5">
-                <input type="text" inputmode="decimal" autocomplete="off" id="inputOdoPctSalida" value="100" oninput="actualizarPanelOdometro()" onchange="actualizarPanelOdometro()" class="w-full bg-transparent text-xs font-mono font-bold text-cyan-300 text-right focus:outline-none">
+              <label id="lblOdoPctSalida" for="inputOdoPctSalida" class="block text-[11px] text-slate-400 font-medium mb-1 whitespace-nowrap">% Salida (100%)</label>
+              <div id="wrapOdoPctSalida" class="trc-input-wrap flex items-center bg-slate-900 border border-slate-700 focus-within:border-cyan-400 rounded-xl px-2.5 py-1.5">
+                <input type="text" inputmode="decimal" autocomplete="off" id="inputOdoPctSalida" value="100" oninput="actualizarPanelOdometro()" onchange="actualizarPanelOdometro()" class="w-full bg-transparent text-xs font-mono font-bold text-cyan-300 text-right focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed">
                 <span class="text-[11px] text-cyan-400 font-bold ml-1">%</span>
               </div>
             </div>
@@ -800,7 +818,7 @@
               <span id="odoKpiAdbluePct" class="block text-[11px] text-slate-400 font-mono">-- % SCR</span>
             </div>
             <div class="trc-subpanel bg-slate-950/80 border border-amber-500/25 rounded-xl p-2 text-center">
-              <span class="block text-[11px] text-amber-300 font-medium">Rend. real implíc.</span>
+              <span id="odoKpi4Label" class="block text-[11px] text-amber-300 font-medium">Rend. real implíc.</span>
               <strong id="odoKpiRendReal" class="text-sm sm:text-base font-black font-mono text-amber-300">--</strong>
               <span id="odoKpiDesvioL" class="block text-[11px] text-slate-400 font-mono">Requiere % tablero</span>
             </div>
@@ -1059,10 +1077,13 @@
         <div id="colDerechaConjunto" class="space-y-3">
           <!-- CARD DE DIAGNÓSTICO GLOBAL CONJUNTO -->
           <div id="cardResultadoConjunto" data-estado="neutro" class="trc-card border rounded-2xl p-4 shadow-2xl transition-all duration-300 space-y-3 relative overflow-hidden">
-            <div class="flex items-center justify-between gap-2">
-              <span id="badgeEstadoConjunto" class="text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-sm whitespace-nowrap">
-                <span>●</span> Evaluando Flota...
-              </span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span id="badgeEstadoConjunto" class="text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                  <span>●</span> Evaluando Flota...
+                </span>
+                <span id="badgeModoSimuladoResultado" class="hidden text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-200 border border-indigo-400/45 px-2 py-0.5 rounded-full uppercase whitespace-nowrap">🧪 Simulado</span>
+              </div>
               <span id="subtituloConjuntoEstado" class="hidden sm:inline text-[11px] font-mono text-indigo-300/80 whitespace-nowrap shrink-0">TRC-CONJUNTO · 2 EN 1</span>
             </div>
 
@@ -1904,6 +1925,7 @@
         autObs: ex.autObs || '',
         modoRealScania: Boolean(ex.modoRealScania),
         factorDispScania: ex.factorDispScania !== undefined ? Number(ex.factorDispScania) : 88,
+        modoNivel: ex.modoNivel === 'simulado' ? 'simulado' : 'actual',
         origen: mapped.origenAccion || "BITACORA",
         archivado: mapped.archivado
       };
@@ -3638,9 +3660,11 @@
 
       guardarEnBitacoraConjunto('WHATSAPP', true);
 
+      const esSimWa = modoNivelBloque2 === 'simulado';
+      const prefijoSimWa = esSimWa ? '🧪 *[SIMULACIÓN]* ' : '';
       const tituloWa = d && a
-        ? '🚛💧 *TRC - CHEQUEO CONJUNTO (DIÉSEL + ADBLUE)*'
-        : (d ? '🚛 *TRC - CONTROL DE COMBUSTIBLE (DIÉSEL)*' : '💧 *TRC - CONTROL DE ADBLUE / UREA (SCR)*');
+        ? (prefijoSimWa + '🚛💧 *TRC - CHEQUEO CONJUNTO (DIÉSEL + ADBLUE)*')
+        : (d ? (prefijoSimWa + '🚛 *TRC - CONTROL DE COMBUSTIBLE (DIÉSEL)*') : (prefijoSimWa + '💧 *TRC - CONTROL DE ADBLUE / UREA (SCR)*'));
 
       const bloques = [];
       if (d) {
@@ -3663,7 +3687,7 @@
           }
         }
         bloques.push(
-          '⛽ *DIÉSEL:* ' + pctD + '% (' + d.litrosActuales.toFixed(1) + ' / ' + capInfoWa + ' | ' + rendD + ' km/L)\n' +
+          '⛽ *DIÉSEL' + (esSimWa ? ' (INICIO SIM.)' : '') + ':* ' + pctD + '% (' + d.litrosActuales.toFixed(1) + ' / ' + capInfoWa + ' | ' + rendD + ' km/L)\n' +
           '➜ Estado: ' + d.badgeText + '\n' +
           lineaAutD + lineaRealWa
         );
@@ -3681,7 +3705,7 @@
           }
         }
         bloques.push(
-          '💧 *ADBLUE (SCR):* ' + pctA + '% (' + a.litrosActuales.toFixed(1) + ' / ' + capA + ' L | Tasa ' + (a.tasaEfectiva * 100).toFixed(2) + '%)\n' +
+          '💧 *ADBLUE (SCR)' + (esSimWa ? ' (INICIO SIM.)' : '') + ':* ' + pctA + '% (' + a.litrosActuales.toFixed(1) + ' / ' + capA + ' L | Tasa ' + (a.tasaEfectiva * 100).toFixed(2) + '%)\n' +
           '➜ Estado: ' + a.badgeText + '\n' +
           lineaAutA
         );
@@ -3817,6 +3841,7 @@
         autObs: autReal.obs,
         modoRealScania: cfgReal.activo,
         factorDispScania: cfgReal.factorPct,
+        modoNivel: modoNivelBloque2,
         origen,
         archivado: false
       };
@@ -3856,7 +3881,8 @@
           autObs: autReal.obs,
           modoRealScania: cfgReal.activo,
           factorDispScania: cfgReal.factorPct,
-          capEfectivaD: Math.round(cfgReal.capEfectiva)
+          capEfectivaD: Math.round(cfgReal.capEfectiva),
+          modoNivel: modoNivelBloque2
         },
         fecha: registro.fecha,
         hora: registro.hora,
@@ -3954,6 +3980,9 @@
         const origenBadge = item.origen === 'WHATSAPP'
           ? '<span class="ml-1 text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1 py-0.5 rounded font-mono">WA</span>'
           : '';
+        const simBadge = item.modoNivel === 'simulado'
+          ? '<span class="ml-1 text-[9px] bg-indigo-500/25 text-indigo-200 border border-indigo-400/40 px-1 py-0.5 rounded font-mono">SIM</span>'
+          : '';
         const dCell = item.pctD !== null && item.pctD !== undefined
           ? (item.pctD + '% <span class="text-[10px] text-slate-400 font-normal">(' + item.litrosD + ')</span>')
           : '<span class="text-slate-500 font-normal">--</span>';
@@ -3970,7 +3999,7 @@
           ? ('⛽ ' + dAutTxt + ' · 💧 ' + aAutTxt)
           : (item.sugDiesel !== '--' ? ('⛽ ' + dAutTxt) : ('💧 ' + aAutTxt));
         return '<tr class="hover:bg-slate-800/40 transition-colors">' +
-          '<td class="py-2.5 px-2 font-mono text-[11px] text-slate-400 whitespace-nowrap">' + (item.fecha ? item.fecha + ' ' : '') + '<span class="text-indigo-400 font-bold">' + item.hora + '</span>' + origenBadge + '</td>' +
+          '<td class="py-2.5 px-2 font-mono text-[11px] text-slate-400 whitespace-nowrap">' + (item.fecha ? item.fecha + ' ' : '') + '<span class="text-indigo-400 font-bold">' + item.hora + '</span>' + origenBadge + simBadge + '</td>' +
           '<td class="py-2.5 px-2 font-mono font-bold text-white whitespace-nowrap">' + item.patente + ' <span class="text-[10px] text-indigo-300 font-normal">(' + item.gen + ')</span></td>' +
           '<td class="py-2.5 px-2 text-slate-300 truncate max-w-[150px]" title="' + item.chofer + '">' + item.chofer + '</td>' +
           '<td class="py-2.5 px-2 text-right font-mono font-bold text-cyan-400 whitespace-nowrap">' + dCell + '</td>' +
@@ -4006,7 +4035,7 @@
         : '';
       const lineaObs = item.autObs ? ('• *Estación / Nota:* ' + item.autObs + '\n') : '';
       const texto =
-'🚛💧 *TRC - REGISTRO AUDITORÍA (DIÉSEL + ADBLUE)*\n' +
+(item.modoNivel === 'simulado' ? '🧪 *[SIMULACIÓN]* ' : '') + '🚛💧 *TRC - REGISTRO AUDITORÍA (DIÉSEL + ADBLUE)*\n' +
 '━━━━━━━━━━━━━━━━━━━━━━━━\n' +
 '• *Fecha / Hora:* ' + (item.fecha || '') + ' ' + (item.hora || '') + '\n' +
 '• *Unidad:* ' + item.patente + ' (' + (item.gen || 'SCR') + ')\n' +
@@ -4078,6 +4107,9 @@ lineaD + lineaA +
           labelDistanciaRef.textContent = item.kmNum > 0 ? (item.kmBase || (item.kmNum + ' km')) : 'Personalizado';
         }
       }
+      if (typeof setModoNivelBloque2 === 'function') {
+        setModoNivelBloque2(item.modoNivel === 'simulado' ? 'simulado' : 'actual', false, false);
+      }
       if (typeof restaurarEstadoOdometro === 'function') {
         restaurarEstadoOdometro(item.odometro || null);
       }
@@ -4110,13 +4142,14 @@ lineaD + lineaA +
         mostrarToast('⚠️ No hay registros para exportar.', 'warn');
         return;
       }
-      let csv = '\uFEFFFecha;Hora;Patente;Generacion;Chofer;Diesel %;Diesel L;Est. Diesel;Rend km/L;AdBlue %;AdBlue L;Est. AdBlue;Tasa SCR;Ruta;Estado Global;Sug. Diesel;Sug. AdBlue;Autorizado Real Diesel;Autorizado Real AdBlue;Estacion / Nota\n';
+      let csv = '\uFEFFFecha;Hora;Patente;Generacion;Chofer;Modo Nivel;Diesel %;Diesel L;Est. Diesel;Rend km/L;AdBlue %;AdBlue L;Est. AdBlue;Tasa SCR;Ruta;Estado Global;Sug. Diesel;Sug. AdBlue;Autorizado Real Diesel;Autorizado Real AdBlue;Estacion / Nota\n';
       lista.forEach(r => {
         const pD = (r.pctD !== null && r.pctD !== undefined) ? (r.pctD + '%') : '--';
         const pA = (r.pctA !== null && r.pctA !== undefined) ? (r.pctA + '%') : '--';
         const rD = (r.autRealDiesel !== null && r.autRealDiesel !== undefined) ? Math.round(r.autRealDiesel) : '';
         const rA = (r.autRealAdblue !== null && r.autRealAdblue !== undefined) ? Math.round(r.autRealAdblue) : '';
-        csv += [r.fecha, r.hora, r.patente, r.gen, r.chofer, pD, r.litrosD, r.capD, r.rendD, pA, r.litrosA, r.capA, r.rBase + '%', r.kmBase, limpiarTextoDiagnostico(r.badgeText), r.sugDiesel, r.sugAdblue, rD, rA, r.autObs || '']
+        const mNiv = r.modoNivel === 'simulado' ? 'SIMULADO' : 'ACTUAL';
+        csv += [r.fecha, r.hora, r.patente, r.gen, r.chofer, mNiv, pD, r.litrosD, r.capD, r.rendD, pA, r.litrosA, r.capA, r.rBase + '%', r.kmBase, limpiarTextoDiagnostico(r.badgeText), r.sugDiesel, r.sugAdblue, rD, rA, r.autObs || '']
           .map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';') + '\n';
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -5128,6 +5161,99 @@ lineaD + lineaA +
     }
 
     // =========================================================================
+    // MODO % BLOQUE 2: '% ACTUAL' (LECTURA TABLERO) VS '% SIMULADO' (INICIO)
+    // =========================================================================
+    const STORAGE_KEY_MODO_NIVEL = 'TRC_MODO_NIVEL_V1';
+    let modoNivelBloque2 = 'actual'; // 'actual' | 'simulado'
+
+    function actualizarUIModoNivelBloque2() {
+      const esSim = modoNivelBloque2 === 'simulado';
+      const bAct = document.getElementById('btnModoNivelActual');
+      const bSim = document.getElementById('btnModoNivelSimulado');
+      const clsActOn = 'min-h-[28px] sm:min-h-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-cyan-500 text-slate-950 trc-solid-dark transition-all cursor-pointer whitespace-nowrap shadow-sm';
+      const clsSimOn = 'min-h-[28px] sm:min-h-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500 text-white trc-solid-btn transition-all cursor-pointer whitespace-nowrap shadow-sm';
+      const clsOff = 'min-h-[28px] sm:min-h-0 text-[11px] font-semibold px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition-all cursor-pointer whitespace-nowrap';
+      if (bAct) bAct.className = esSim ? clsOff : clsActOn;
+      if (bSim) bSim.className = esSim ? clsSimOn : clsOff;
+
+      const card = document.getElementById('cardNivelConjunto');
+      if (card) {
+        card.classList.toggle('border-indigo-500/60', esSim);
+        card.classList.toggle('border-slate-800', !esSim);
+      }
+      const tit = document.getElementById('tituloBloqueNivel');
+      if (tit) tit.textContent = esSim ? 'Niveles Iniciales / Simulados' : 'Niveles en Tablero (Diésel + AdBlue)';
+      const ban = document.getElementById('bannerModoNivelSimulado');
+      if (ban) ban.classList.toggle('hidden', !esSim);
+      const lblD = document.getElementById('lblInputConjuntoPctDiesel');
+      if (lblD) lblD.textContent = esSim ? '⛽ % Diésel Simulado' : '⛽ % Diésel en Tablero';
+      const lblA = document.getElementById('lblInputConjuntoPctAdblue');
+      if (lblA) lblA.textContent = esSim ? '💧 % AdBlue Simulado' : '💧 % AdBlue en Tablero';
+      const badgeSimRes = document.getElementById('badgeModoSimuladoResultado');
+      if (badgeSimRes) badgeSimRes.classList.toggle('hidden', !esSim);
+
+      // Vincular visualmente % Salida del Odómetro cuando % Simulado + % Diésel están activos
+      const pctDInput = leerPctOpcional(document.getElementById('inputConjuntoPctDiesel'));
+      const vinculaOdo = esSim && pctDInput !== null;
+      const lblSal = document.getElementById('lblOdoPctSalida');
+      const inpSal = document.getElementById('inputOdoPctSalida');
+      const wrapSal = document.getElementById('wrapOdoPctSalida');
+      if (lblSal) {
+        lblSal.textContent = vinculaOdo ? '% Salida (Bloque 2)' : '% Salida (100%)';
+        lblSal.className = vinculaOdo
+          ? 'block text-[11px] text-indigo-300 font-semibold mb-1 whitespace-nowrap'
+          : 'block text-[11px] text-slate-400 font-medium mb-1 whitespace-nowrap';
+      }
+      if (inpSal) {
+        if (vinculaOdo) {
+          if (inpSal.dataset.odoManualVal === undefined) {
+            inpSal.dataset.odoManualVal = inpSal.value;
+          }
+          inpSal.value = String(pctDInput);
+          inpSal.disabled = true;
+        } else {
+          if (inpSal.dataset.odoManualVal !== undefined) {
+            inpSal.value = inpSal.dataset.odoManualVal;
+            delete inpSal.dataset.odoManualVal;
+          }
+          inpSal.disabled = false;
+        }
+      }
+      if (wrapSal) {
+        wrapSal.classList.toggle('border-indigo-500/50', vinculaOdo);
+        wrapSal.classList.toggle('border-slate-700', !vinculaOdo);
+      }
+    }
+
+    function setModoNivelBloque2(modo, persistir = true, recalcular = true) {
+      modoNivelBloque2 = modo === 'simulado' ? 'simulado' : 'actual';
+      if (persistir) {
+        try { localStorage.setItem(STORAGE_KEY_MODO_NIVEL, modoNivelBloque2); } catch (e) {}
+      }
+      actualizarUIModoNivelBloque2();
+      if (recalcular) {
+        recalcularConjunto();
+        if (persistir) {
+          mostrarToast(
+            modoNivelBloque2 === 'simulado'
+              ? '🧪 Modo % Simulado activado: Bloque 2 se trata como punto de partida.'
+              : '📊 Modo % Actual activado: Bloque 2 se cruza contra lectura real del tablero.',
+            'info'
+          );
+        }
+      }
+    }
+
+    function cargarPreferenciaModoNivel() {
+      try {
+        modoNivelBloque2 = localStorage.getItem(STORAGE_KEY_MODO_NIVEL) === 'simulado' ? 'simulado' : 'actual';
+      } catch (e) {
+        modoNivelBloque2 = 'actual';
+      }
+      actualizarUIModoNivelBloque2();
+    }
+
+    // =========================================================================
     // MÓDULO CONTROL DE ODÓMETRO Y CONSUMO REAL EN RUTA (ACTIVABLE / OCULTABLE)
     // =========================================================================
     const STORAGE_KEY_ODOMETRO_VISIBLE = 'TRC_ODOMETRO_VISIBLE_V1';
@@ -5225,7 +5351,10 @@ lineaD + lineaA +
       const iRec = document.getElementById('inputOdoRecargaL');
       if (iIni) iIni.value = '';
       if (iAct) iAct.value = '';
-      if (iPct) iPct.value = '100';
+      if (iPct) {
+        delete iPct.dataset.odoManualVal;
+        iPct.value = '100';
+      }
       if (iRec) iRec.value = '0';
       if (recalcular) actualizarPanelOdometro();
     }
@@ -5237,7 +5366,6 @@ lineaD + lineaA +
 
       const odoInicio = leerNumeroEnteroKm(iIni ? iIni.value : '');
       const odoActual = leerNumeroEnteroKm(iAct ? iAct.value : '');
-      const pctSalida = leerPctSalidaOdo();
       const recargaL = Math.max(0, parseFloat(String(iRec ? iRec.value : '0').replace(',', '.')) || 0);
 
       const capNomD = Math.max(50, parseFloat(document.getElementById('inputConjuntoCapDiesel')?.value) || 750);
@@ -5248,7 +5376,12 @@ lineaD + lineaA +
       const rBase = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoRBase')?.value) || 6.0);
       const fCarga = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoFCarga')?.value) || 1.00);
       const fNox = Math.max(0.5, parseFloat(document.getElementById('inputConjuntoFNox')?.value) || 1.00);
-      const pctDTablero = leerPctOpcional(document.getElementById('inputConjuntoPctDiesel'));
+      const esSimulado = modoNivelBloque2 === 'simulado';
+      const pctDInput = leerPctOpcional(document.getElementById('inputConjuntoPctDiesel'));
+      const pctAInput = leerPctOpcional(document.getElementById('inputConjuntoPctAdblue'));
+      const usaBloque2ComoSalida = esSimulado && pctDInput !== null;
+      const pctSalida = usaBloque2ComoSalida ? pctDInput : leerPctSalidaOdo();
+      const pctDTablero = esSimulado ? null : pctDInput;
       const kmPlanificados = Math.max(0, parseFloat(inputKmBase ? inputKmBase.value : '0') || 0);
 
       const tasaEfectiva = (rBase / 100) * fCarga * fNox;
@@ -5257,6 +5390,8 @@ lineaD + lineaA +
       if (odoInicio === null || odoActual === null) {
         return {
           visible: odometroPanelVisible,
+          modoNivel: modoNivelBloque2,
+          usaBloque2ComoSalida,
           valido: false,
           error: '',
           odoInicio,
@@ -5271,6 +5406,8 @@ lineaD + lineaA +
       if (odoActual < odoInicio) {
         return {
           visible: odometroPanelVisible,
+          modoNivel: modoNivelBloque2,
+          usaBloque2ComoSalida,
           valido: false,
           error: 'El odómetro actual (' + odoActual.toLocaleString('es-CL') + ' km) no puede ser menor al odómetro de inicio (' + odoInicio.toLocaleString('es-CL') + ' km).',
           odoInicio,
@@ -5290,7 +5427,9 @@ lineaD + lineaA +
 
       const litrosSalida = (capD * pctSalida) / 100;
       const saldoTeoricoL = litrosSalida + recargaL - dieselEstimadoL;
-      const tieneTableroD = pctDTablero !== null;
+      const pctRestanteSimD = (saldoTeoricoL / capD) * 100;
+      const pctRestanteSimDClamped = Math.max(0, Math.min(100, pctRestanteSimD));
+      const tieneTableroD = !esSimulado && pctDTablero !== null;
       const dieselTableroL = tieneTableroD ? (capD * pctDTablero) / 100 : null;
       const desvioL = tieneTableroD ? (dieselTableroL - saldoTeoricoL) : null;
       const consumoRealL = tieneTableroD ? (litrosSalida + recargaL - dieselTableroL) : null;
@@ -5312,12 +5451,16 @@ lineaD + lineaA +
       const dieselTotalProyectadoL = dieselEstimadoL + dieselPlanificadoL;
       const adblueTotalProyectadoL = adblueEstimadoL + adbluePlanificadoL;
       const dieselRutaPendRealL = (tieneRuta && rendRealKmL !== null) ? (kmPlanificados / rendRealKmL) : null;
-      const pctA = leerPctOpcional(document.getElementById('inputConjuntoPctAdblue'));
-      const evalAutD = (tieneRuta && tieneTableroD)
-        ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctDTablero, kmBase: kmPlanificados, reserva: cfgReal.reservaEfectiva })
+      const pctDParaProy = usaBloque2ComoSalida ? pctRestanteSimDClamped : pctDTablero;
+      const pctRestanteSimA = (esSimulado && pctAInput !== null)
+        ? Math.max(0, Math.min(100, (((capA * pctAInput) / 100 - adblueEstimadoL) / capA) * 100))
         : null;
-      const evalAutA = (tieneRuta && pctA !== null)
-        ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctA, kmBase: kmPlanificados })
+      const pctAParaProy = esSimulado ? pctRestanteSimA : pctAInput;
+      const evalAutD = (tieneRuta && pctDParaProy !== null)
+        ? evaluarDieselCore({ cap: capD, rend: rendD, pct: pctDParaProy, kmBase: kmPlanificados, reserva: cfgReal.reservaEfectiva })
+        : null;
+      const evalAutA = (tieneRuta && pctAParaProy !== null)
+        ? evaluarAdblueCore({ cap: capA, rendDiesel: rendD, rBasePct: rBase, fCarga, fNox, pct: pctAParaProy, kmBase: kmPlanificados })
         : null;
 
       const kmRefTct = (odometroModoRuta === 'proyeccion' && tieneRuta) ? totalKmProyectado : kmRecorridos;
@@ -5328,6 +5471,8 @@ lineaD + lineaA +
 
       return {
         visible: odometroPanelVisible,
+        modoNivel: modoNivelBloque2,
+        usaBloque2ComoSalida,
         modoRuta: odometroModoRuta,
         valido: true,
         error: '',
@@ -5349,6 +5494,8 @@ lineaD + lineaA +
         adblueEstimadoPct,
         tieneTableroD,
         pctDTablero,
+        pctRestanteSimD,
+        pctRestanteSimDClamped,
         litrosSalida,
         dieselTableroL,
         saldoTeoricoL,
@@ -5388,6 +5535,7 @@ lineaD + lineaA +
       const kAdbL = document.getElementById('odoKpiAdblueL');
       const kAdbP = document.getElementById('odoKpiAdbluePct');
       const kRend = document.getElementById('odoKpiRendReal');
+      const kLbl4 = document.getElementById('odoKpi4Label');
       const kDesv = document.getElementById('odoKpiDesvioL');
       const banDesv = document.getElementById('odoBannerDesvio');
       const titRuta = document.getElementById('odoRutaCompTitulo');
@@ -5402,7 +5550,17 @@ lineaD + lineaA +
       if (!badge) return;
 
       actualizarBotonesModoRutaOdo();
+      actualizarUIModoNivelBloque2();
       const s = calcularEstadoOdometro();
+      if (kLbl4) {
+        if (s.modoNivel === 'simulado') {
+          kLbl4.textContent = '% Restante sim.';
+          kLbl4.className = 'block text-[11px] text-indigo-300 font-medium';
+        } else {
+          kLbl4.textContent = 'Rend. real implíc.';
+          kLbl4.className = 'block text-[11px] text-amber-300 font-medium';
+        }
+      }
 
       if (errEl) {
         if (s.error) {
@@ -5424,8 +5582,14 @@ lineaD + lineaA +
         if (kDieP) kDieP.textContent = '-- % estanque';
         if (kAdbL) kAdbL.textContent = '--';
         if (kAdbP) kAdbP.textContent = '-- % SCR';
-        if (kRend) kRend.textContent = '--';
-        if (kDesv) kDesv.textContent = 'Requiere % tablero';
+        if (kRend) {
+          kRend.textContent = '--';
+          kRend.className = 'text-sm sm:text-base font-black font-mono ' + (s.modoNivel === 'simulado' ? 'text-indigo-300' : 'text-amber-300');
+        }
+        if (kDesv) {
+          kDesv.textContent = s.error ? 'Actual < inicio' : (s.modoNivel === 'simulado' ? (s.usaBloque2ComoSalida ? 'Base: ' + s.pctSalida + '% sim.' : 'Ingresa % simulado') : 'Requiere % tablero');
+          kDesv.className = 'block text-[11px] text-slate-400 font-mono';
+        }
         if (banDesv) banDesv.classList.add('hidden');
         if (btnRest) btnRest.classList.add('hidden');
         if (panelProy) panelProy.classList.add('hidden');
@@ -5460,15 +5624,55 @@ lineaD + lineaA +
       if (kAdbL) kAdbL.textContent = s.adblueEstimadoL.toFixed(1).replace('.', ',') + ' L';
       if (kAdbP) kAdbP.textContent = s.adblueEstimadoPct.toFixed(1).replace('.', ',') + '% SCR';
 
-      // Cruce con % tablero
-      if (s.tieneTableroD) {
+      // Cruce con % tablero (modo % Actual) o estimación restante (modo % Simulado)
+      if (s.modoNivel === 'simulado') {
+        if (s.usaBloque2ComoSalida) {
+          const deficit = s.saldoTeoricoL < 0;
+          const pctFmt = deficit
+            ? '0%!'
+            : ('~' + (s.pctRestanteSimDClamped < 10 ? s.pctRestanteSimDClamped.toFixed(1).replace('.', ',') : Math.round(s.pctRestanteSimDClamped)) + '%');
+          if (kRend) {
+            kRend.textContent = pctFmt;
+            kRend.className = 'text-sm sm:text-base font-black font-mono ' + (deficit ? 'text-rose-400' : 'text-indigo-300');
+          }
+          if (kDesv) {
+            kDesv.textContent = deficit
+              ? ('Déficit ' + Math.round(s.saldoTeoricoL) + ' L')
+              : ('~' + s.saldoTeoricoL.toFixed(0) + ' L teóricos');
+            kDesv.className = 'block text-[11px] font-mono font-semibold ' + (deficit ? 'text-rose-400' : 'text-indigo-300');
+          }
+          if (banDesv) {
+            const recTxt = s.recargaL > 0 ? (' + ' + Math.round(s.recargaL) + ' L recarga') : '';
+            const resTxt = deficit
+              ? ('requeriría recarga previa (~<strong>' + Math.abs(Math.round(s.saldoTeoricoL)) + ' L de déficit</strong>)')
+              : ('el tracto quedaría aprox. en <strong>' + pctFmt + ' (~' + s.saldoTeoricoL.toFixed(1).replace('.', ',') + ' L teóricos)</strong>');
+            banDesv.className = 'rounded-xl px-3 py-2 text-[11px] font-medium border leading-snug bg-indigo-950/45 border-indigo-500/40 text-indigo-200';
+            banDesv.innerHTML = '🧪 <strong>Modo % Simulado (Inicio):</strong> saliendo con <strong>' + s.pctSalida + '%</strong>' + recTxt + ' y recorriendo <strong>' + s.kmRecorridos.toLocaleString('es-CL') + ' km</strong> (@ ' + s.rendD.toFixed(2).replace('.', ',') + ' km/L), ' + resTxt + '. Cambia a <strong>% Actual</strong> en Bloque 2 para cruzar contra lectura real del tablero.';
+            banDesv.classList.remove('hidden');
+          }
+        } else {
+          if (kRend) {
+            kRend.textContent = '--';
+            kRend.className = 'text-sm sm:text-base font-black font-mono text-indigo-300';
+          }
+          if (kDesv) {
+            kDesv.textContent = 'Ingresa % simulado';
+            kDesv.className = 'block text-[11px] text-slate-400 font-mono';
+          }
+          if (banDesv) banDesv.classList.add('hidden');
+        }
+      } else if (s.tieneTableroD) {
         const signo = s.desvioL >= 0 ? '+' : '';
         const desvRed = Math.round(s.desvioL);
         if (kRend) {
           kRend.textContent = s.rendRealKmL !== null ? (s.rendRealKmL.toFixed(2).replace('.', ',') + ' km/L') : '--';
+          kRend.className = 'text-sm sm:text-base font-black font-mono text-amber-300';
         }
         if (kDesv) {
-          kDesv.textContent = signo + desvRed + ' L vs teórico';
+          const razonSinRend = s.rendRealKmL === null
+            ? (s.kmRecorridos <= 0 ? ' · 0 km' : (s.consumoRealL <= 1 ? ' · consumo ≤ 1 L' : ''))
+            : '';
+          kDesv.textContent = signo + desvRed + ' L vs teórico' + razonSinRend;
           kDesv.className = 'block text-[11px] font-mono font-semibold ' + (s.desvioL < -25 ? 'text-rose-400' : (s.desvioL < -15 ? 'text-amber-300' : (s.desvioL > 15 ? 'text-sky-300' : 'text-emerald-400')));
         }
         if (banDesv) {
@@ -5491,7 +5695,10 @@ lineaD + lineaA +
           banDesv.classList.remove('hidden');
         }
       } else {
-        if (kRend) kRend.textContent = '--';
+        if (kRend) {
+          kRend.textContent = '--';
+          kRend.className = 'text-sm sm:text-base font-black font-mono text-amber-300';
+        }
         if (kDesv) {
           kDesv.textContent = 'Requiere % tablero';
           kDesv.className = 'block text-[11px] text-slate-400 font-mono';
@@ -5537,7 +5744,11 @@ lineaD + lineaA +
           }
         }
         if (notaProy) {
-          if (s.dieselRutaPendRealL !== null && s.rendRealKmL !== null && Math.abs(s.rendRealKmL - s.rendD) >= 0.15) {
+          if (s.modoNivel === 'simulado' && s.usaBloque2ComoSalida) {
+            const pSimTxt = s.saldoTeoricoL < 0 ? '0%' : ('~' + Math.round(s.pctRestanteSimDClamped) + '%');
+            notaProy.innerHTML = '🧪 <strong>Proyección simulada:</strong> la autorización en ruta se calcula partiendo desde el nivel restante estimado (<strong>' + pSimTxt + ' Diésel</strong> tras ' + s.kmRecorridos.toLocaleString('es-CL') + ' km).';
+            notaProy.classList.remove('hidden');
+          } else if (s.dieselRutaPendRealL !== null && s.rendRealKmL !== null && Math.abs(s.rendRealKmL - s.rendD) >= 0.15) {
             const difPend = s.dieselRutaPendRealL - s.dieselPlanificadoL;
             const sg = difPend >= 0 ? '+' : '';
             notaProy.innerHTML = 'ℹ️ A rendimiento real actual (<strong>' + s.rendRealKmL.toFixed(2).replace('.', ',') + ' km/L</strong>), la ruta pendiente consumiría <strong>~' + s.dieselRutaPendRealL.toFixed(1).replace('.', ',') + ' L</strong> (vs ' + s.dieselPlanificadoL.toFixed(1).replace('.', ',') + ' L teórico · <strong>' + sg + Math.round(difPend) + ' L</strong>).';
@@ -5662,7 +5873,10 @@ lineaD + lineaA +
       const iRec = document.getElementById('inputOdoRecargaL');
       if (iIni) iIni.value = (estado.inicio !== null && estado.inicio !== undefined) ? String(estado.inicio) : '';
       if (iAct) iAct.value = (estado.actual !== null && estado.actual !== undefined) ? String(estado.actual) : '';
-      if (iPct) iPct.value = (estado.pctSalida !== null && estado.pctSalida !== undefined) ? String(estado.pctSalida) : '100';
+      if (iPct) {
+        delete iPct.dataset.odoManualVal;
+        iPct.value = (estado.pctSalida !== null && estado.pctSalida !== undefined) ? String(estado.pctSalida) : '100';
+      }
       if (iRec) iRec.value = (estado.recargaL !== null && estado.recargaL !== undefined) ? String(estado.recargaL) : '0';
       if (estado.modoRuta === 'avance' || estado.modoRuta === 'proyeccion') {
         odometroModoRuta = estado.modoRuta;
@@ -5681,16 +5895,25 @@ lineaD + lineaA +
         '• *Lectura:* ' + s.odoInicio.toLocaleString('es-CL') + ' → ' + s.odoActual.toLocaleString('es-CL') + ' km (*' + s.kmRecorridos.toLocaleString('es-CL') + ' km*)',
         '• *Consumo est. (@ ' + s.rendD.toFixed(2).replace('.', ',') + ' km/L):* ' + s.dieselEstimadoL.toFixed(1).replace('.', ',') + ' L Diésel · ' + s.adblueEstimadoL.toFixed(1).replace('.', ',') + ' L AdBlue'
       ];
-      if (s.pctSalida < 100) {
-        lineas.push('• *Base salida:* ' + s.pctSalida + '%');
-      }
-      if (s.recargaL > 0) {
-        lineas.push('• *Recargas previas en ruta:* +' + Math.round(s.recargaL) + ' L Diésel');
-      }
-      if (s.tieneTableroD) {
-        const signo = s.desvioL >= 0 ? '+' : '';
-        const rendTxt = s.rendRealKmL !== null ? (' | Rend. real: ' + s.rendRealKmL.toFixed(2).replace('.', ',') + ' km/L') : '';
-        lineas.push('• *Cruce tablero:* ' + signo + Math.round(s.desvioL) + ' L vs teórico' + rendTxt);
+      if (s.modoNivel === 'simulado' && s.usaBloque2ComoSalida) {
+        const pctSimTxt = s.saldoTeoricoL < 0 ? '0% (déficit)' : ('~' + Math.round(s.pctRestanteSimDClamped) + '% (' + s.saldoTeoricoL.toFixed(1).replace('.', ',') + ' L teóricos)');
+        lineas.push('• *Base salida (simulada):* ' + s.pctSalida + '%');
+        if (s.recargaL > 0) {
+          lineas.push('• *Recargas previas en ruta:* +' + Math.round(s.recargaL) + ' L Diésel');
+        }
+        lineas.push('• *Nivel estimado actual (sim.):* ' + pctSimTxt);
+      } else {
+        if (s.pctSalida < 100) {
+          lineas.push('• *Base salida:* ' + s.pctSalida + '%');
+        }
+        if (s.recargaL > 0) {
+          lineas.push('• *Recargas previas en ruta:* +' + Math.round(s.recargaL) + ' L Diésel');
+        }
+        if (s.tieneTableroD) {
+          const signo = s.desvioL >= 0 ? '+' : '';
+          const rendTxt = s.rendRealKmL !== null ? (' | Rend. real: ' + s.rendRealKmL.toFixed(2).replace('.', ',') + ' km/L') : '';
+          lineas.push('• *Cruce tablero:* ' + signo + Math.round(s.desvioL) + ' L vs teórico' + rendTxt);
+        }
       }
       if (s.tieneRuta && s.modoRuta === 'proyeccion') {
         lineas.push('• *Proyección (+ ruta pendiente):* +' + Math.round(s.kmPlanificados).toLocaleString('es-CL') + ' km → Odóm. final *' + s.odoProyectadoFinal.toLocaleString('es-CL') + ' km* (Total: *' + s.totalKmProyectado.toLocaleString('es-CL') + ' km*)');
@@ -5715,6 +5938,7 @@ lineaD + lineaA +
       if (srcEl && dstEl) dstEl.src = srcEl.src;
     })();
     cargarTemaSimulador();
+    cargarPreferenciaModoNivel();
     cargarPreferenciaOdometro();
     cargarConfigModoRealScania();
     inicializarPlanificadorRuta();
